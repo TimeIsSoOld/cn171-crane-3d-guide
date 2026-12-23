@@ -249,14 +249,62 @@ body::before {
   display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px;
 }
 .pick-pill {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: rgba(5, 11, 22, 0.88); border: 1px solid rgba(0, 212, 255, 0.45);
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(5, 11, 22, 0.88); border: 1px solid rgba(0, 212, 255, 0.42);
   padding: 4px 10px 4px 5px; border-radius: 8px; font-size: 12.5px; font-weight: 700; color: #fff;
+  cursor: pointer; transition: all 0.15s;
+}
+.pick-pill:hover { border-color: var(--amber); background: rgba(245, 158, 11, 0.14); }
+.pick-pill.spotlight {
+  border-color: #ff9f1c; background: rgba(255, 159, 28, 0.24);
+  box-shadow: 0 0 14px rgba(255, 159, 28, 0.45);
+}
+.pick-color-bar {
+  width: 5px; height: 24px; border-radius: 3px; flex-shrink: 0;
 }
 .pick-thumb {
   width: 32px; height: 32px; border-radius: 5px;
   background: radial-gradient(circle at 50% 45%, rgba(28, 46, 74, 0.9), rgba(6, 12, 22, 0.95));
   border: 1px solid rgba(0, 212, 255, 0.25); object-fit: contain; flex-shrink: 0;
+}
+
+/* 3D 视口底部选中零件浮卡（iPad 手指点击积木直接看规格） */
+.selected-brick-bar {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+  background: rgba(5, 12, 24, 0.94); border: 1px solid #ff9f1c;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-radius: 10px; padding: 8px 14px; display: none; align-items: center; gap: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65); z-index: 32; max-width: 92%;
+}
+.selected-brick-bar.show { display: inline-flex; }
+.selected-brick-bar img { width: 38px; height: 38px; border-radius: 6px; background: #0c182c; border: 1px solid rgba(255,159,28,0.4); object-fit: contain; }
+.selected-brick-bar strong { color: #ffbe0b; font-size: 13.5px; display: block; }
+.selected-brick-bar span { font-family: var(--mono); font-size: 11.5px; color: #cbd5e1; }
+.selected-brick-close {
+  background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #cbd5e1;
+  width: 26px; height: 26px; border-radius: 6px; cursor: pointer; font-size: 12px; flex-shrink: 0;
+}
+
+.visual-tools-box {
+  pointer-events: auto; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;
+}
+.vtool-btn {
+  height: 32px; padding: 0 10px; border-radius: 8px;
+  background: rgba(6, 12, 22, 0.88);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid var(--border); color: #e2e8f0;
+  font-size: 12px; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s;
+}
+.vtool-btn:hover { border-color: var(--cyan); color: #fff; }
+.vtool-btn.active {
+  background: rgba(0, 212, 255, 0.22); border-color: var(--cyan); color: #7dd3fc;
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.3);
+}
+.vtool-btn.rainbow-on {
+  background: linear-gradient(135deg, rgba(255,107,53,0.28), rgba(46,196,182,0.28));
+  border-color: #ffbe0b; color: #fde68a;
+  box-shadow: 0 0 14px rgba(255, 190, 11, 0.32);
 }
 .pick-pill strong { color: var(--amber); font-family: var(--mono); font-size: 13.5px; }
 

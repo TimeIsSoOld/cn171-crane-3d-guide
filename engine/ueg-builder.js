@@ -43,15 +43,41 @@
     sticker: "编号/警示贴纸"
   };
 
+  const SHORT_SHAPES = {
+    plate: "", brick: "高砖", tile: "光面", slope: "坡", inv_slope: "倒坡",
+    corner: "L角", t_plate: "T板", step_brick: "阶梯", snot: "侧扣", curve: "弧坡",
+    axle_holder: "轴座", axle: "车轴", wheel: "宽胎", turntable: "转盘",
+    cylinder_rod: "液压杆", hook: "吊钩", sticker: "贴纸"
+  };
+
+  // 高对比度分色识别调色板（专治同色深灰砖边界粘连看不清！）
+  const CODE_PALETTE = [
+    { hex: 0xff6b35, css: "#ff6b35" },
+    { hex: 0x2ec4b6, css: "#2ec4b6" },
+    { hex: 0xffbe0b, css: "#ffbe0b" },
+    { hex: 0xa855f7, css: "#a855f7" },
+    { hex: 0x38bdf8, css: "#38bdf8" },
+    { hex: 0xf43f5e, css: "#f43f5e" },
+    { hex: 0x84cc16, css: "#84cc16" },
+    { hex: 0xec4899, css: "#ec4899" },
+    { hex: 0x14b8a6, css: "#14b8a6" },
+    { hex: 0xfb923c, css: "#fb923c" }
+  ];
+
   let scene, camera, renderer, controls, raycaster, mouse;
-  let baseGroup, stepGroup, guideLinesGroup;
-  let placedRecords = []; // { id, part, meshGrp, microIdx, origPos }
+  let baseGroup, stepGroup, guideLinesGroup, labelsGroup;
+  let placedRecords = []; // { id, part, grp, microIdx, origPos, specKey }
   let baseRecords = [];   // { part, grp, origPos }
   let interactiveMeshes = [];
   let activeMicro = 0; // 0 .. DATA.microSteps.length - 1
   let baseMode = "dim"; // "normal" | "dim" | "hide"
   let ghostPrevMicro = false;
-  let layerSplit = 0; // 0 .. 1 垂直分层展开比例（默认 0 严丝合缝，拉大即可像原图一样分层 + 显示红色对位线！）
+  let colorCodeMode = true;   // 默认开启「🌈 零件分色」：相邻同色砖立即可分辨边界！
+  let showSpecLabels = false; // 「🏷️ 3D 规格标牌」一键开关
+  let focusSpecKey = null;    // 点击右侧拿件胶囊时单独聚光某种零件
+  let selectedRecId = null;   // 手指/鼠标点选某颗具体积木的 ID
+  let currentSpecColorMap = new Map(); // specKey -> { hex, css }
+  let layerSplit = 0;
   let animStart = 0;
   let camGoal = null, targetGoal = null;
   const thumbCache = new Map(); // specKey -> dataURL (真实 3D 渲染零件缩略图)
@@ -146,7 +172,7 @@
     const edges = new THREE.EdgesGeometry(geo, 18);
     const norm = new THREE.LineSegments(
       edges,
-      new THREE.LineBasicMaterial({ color: 0x03070e, transparent: true, opacity: 0.62 })
+      new THREE.LineBasicMaterial({ color: 0x02050a, transparent: true, opacity: 0.88 })
     );
     norm.userData.isEdgeNorm = true;
     grp.add(norm);
@@ -155,7 +181,7 @@
       edges,
       new THREE.LineBasicMaterial({ color: 0x00d4ff, transparent: true, opacity: 1.0 })
     );
-    hl.scale.set(1.02, 1.05, 1.02);
+    hl.scale.set(1.018, 1.045, 1.018);
     hl.visible = false;
     hl.userData.isEdgeHl = true;
     grp.add(hl);
@@ -388,11 +414,14 @@
     return new THREE.Vector3(cx, cy, cz);
   }
 
-  function styleBrick(grp, state, pulse = 0) {
+  function styleBrick(grp, state, pulse = 0, overrideHex = null, hlColorHex = 0x00d4ff) {
     grp.traverse(c => {
       if (c.userData.isEdgeHl) {
-        c.visible = (state === "active");
-        if (c.material) c.material.opacity = 0.72 + pulse * 0.28;
+        c.visible = (state === "active" || state === "spotlight");
+        if (c.material) {
+          c.material.color.setHex(hlColorHex);
+          c.material.opacity = state === "spotlight" ? 1.0 : (0.78 + pulse * 0.22);
+        }
         return;
       }
       if (c.userData.isEdgeNorm) {
@@ -401,18 +430,26 @@
       }
       if (!c.isMesh || !c.material || c.userData.baseColor === undefined) return;
       const m = c.material;
-      if (state === "active") {
+      const targetColor = (overrideHex !== null && overrideHex !== undefined) ? overrideHex : c.userData.baseColor;
+      if (state === "spotlight") {
+        m.transparent = false;
+        m.opacity = 1.0;
+        m.color.setHex(targetColor);
+        if (m.emissive) {
+          m.emissive.setHex(0xff9f1c);
+          m.emissiveIntensity = 0.16 + pulse * 0.16;
+        }
+      } else if (state === "active") {
         m.transparent = !!c.userData.baseTrans;
         m.opacity = c.userData.baseOp;
-        m.color.setHex(c.userData.baseColor);
+        m.color.setHex(targetColor);
         if (m.emissive) {
-          // 绝不把深灰/棕黄积木染成天蓝色！仅保留极微弱暖白提亮，全靠青色霓虹外边框高亮！
           m.emissive.setHex(0xffffff);
-          m.emissiveIntensity = 0.03 + pulse * 0.04;
+          m.emissiveIntensity = 0.04 + pulse * 0.04;
         }
       } else if (state === "ghost" || state === "base_dim") {
         m.transparent = true;
-        m.opacity = state === "base_dim" ? 0.24 : 0.28;
+        m.opacity = state === "base_dim" ? 0.22 : 0.25;
         m.color.setHex(c.userData.baseColor);
         if (m.emissive) m.emissiveIntensity = 0;
       } else {
@@ -422,6 +459,24 @@
         if (m.emissive) m.emissiveIntensity = 0;
       }
     });
+  }
+
+  function createMiniTagSprite(text, borderHexCss = "#00d4ff") {
+    const cv = document.createElement("canvas");
+    cv.width = 160; cv.height = 56;
+    const ctx = cv.getContext("2d");
+    ctx.fillStyle = "rgba(4, 10, 20, 0.90)";
+    ctx.fillRect(4, 4, 152, 48);
+    ctx.strokeStyle = borderHexCss; ctx.lineWidth = 4;
+    ctx.strokeRect(4, 4, 152, 48);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 24px ui-monospace, monospace";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(text, 80, 29);
+    const tex = new THREE.CanvasTexture(cv);
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
+    sp.scale.set(1.65, 0.58, 1);
+    return sp;
   }
 
   function createLabelSprite(text, color) {
@@ -487,9 +542,11 @@
     baseGroup = new THREE.Group();
     stepGroup = new THREE.Group();
     guideLinesGroup = new THREE.Group();
+    labelsGroup = new THREE.Group();
     scene.add(baseGroup);
     scene.add(stepGroup);
     scene.add(guideLinesGroup);
+    scene.add(labelsGroup);
 
     // 1) 构建前序步骤底座（若有）
     if (Array.isArray(DATA.basePlacements)) {
@@ -515,27 +572,56 @@
       grp.position.copy(pos);
       stepGroup.add(grp);
 
-      const rec = { id: p.id, part: p, grp, microIdx: mIdx, origPos: pos, effW, effD, hUnit };
+      const rec = { id: p.id, part: p, grp, microIdx: mIdx, origPos: pos, effW, effD, hUnit, specKey: getSpecKey(p) };
       placedRecords.push(rec);
 
       const cName = (PALETTE[p.color] || PALETTE.darkGrey).name;
       const sName = SHAPE_NAMES[p.type || "plate"] || "积木";
       const label = `${cName} ${p.w}×${p.d} ${sName}`;
-      const coordInfo = `坐标: 列 X=${p.x + 1}..${p.x + effW}, 行 Z=${p.z + 1}..${p.z + effD}, 层 L=${p.layer}`;
+      const coordInfo = `列 X=${p.x + 1}..${p.x + effW}, 行 Z=${p.z + 1}..${p.z + effD}, 层 L=${p.layer}`;
+      rec.label = label;
+      rec.coordInfo = coordInfo;
 
       grp.traverse(ch => {
         if (ch.isMesh && ch.userData.baseColor !== undefined) {
           ch.userData.tipTitle = label;
           ch.userData.tipSub = `${coordInfo} · 第 ${mIdx + 1} 小步`;
+          ch.userData.recId = p.id;
           interactiveMeshes.push(ch);
         }
       });
     });
 
-    // 悬停查规格与坐标
+    // 悬停查规格 + 兼容 iPad 手指轻点任意积木选中弹窗！
     raycaster = new THREE.Raycaster();
     mouse = new THREE.Vector2(-99, -99);
     const tip = document.getElementById("brickTooltip");
+    let downPt = null;
+
+    canvas.addEventListener("pointerdown", (e) => { downPt = { x: e.clientX, y: e.clientY }; });
+    canvas.addEventListener("pointerup", (e) => {
+      if (!downPt) return;
+      const moved = Math.hypot(e.clientX - downPt.x, e.clientY - downPt.y);
+      downPt = null;
+      if (moved > 7) return; // 旋转拖动不触发点选
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(mouse, camera);
+      const vis = interactiveMeshes.filter(m => {
+        let cur = m; while (cur) { if (!cur.visible) return false; cur = cur.parent; } return true;
+      });
+      const hits = raycaster.intersectObjects(vis, false);
+      if (hits.length > 0 && hits[0].object.userData.recId) {
+        selectedRecId = hits[0].object.userData.recId;
+        showSelectedBrickBar(selectedRecId);
+      } else {
+        selectedRecId = null;
+        showSelectedBrickBar(null);
+      }
+      syncState(false);
+    });
+
     canvas.addEventListener("pointermove", (e) => {
       if (e.pointerType === "touch") return;
       const rect = canvas.getBoundingClientRect();
@@ -625,17 +711,20 @@
       ctx.strokeRect(px + 0.5, py + 0.5, pw - 1, ph - 1);
     });
 
-    // 再高亮画当前微步骤要放的砖块（亮青色发光框 + 真实砖色填充）
+    // 再高亮画当前微步骤要放的砖块（支持分色模式与单种零件聚光高亮！）
     placedRecords.forEach(r => {
       if (r.microIdx !== activeMicro) return;
       const px = ox + r.part.z * cell;
       const py = oy + r.part.x * cell;
       const pw = r.effD * cell, ph = r.effW * cell;
+      const isSpot = (focusSpecKey && r.specKey === focusSpecKey) || (selectedRecId && r.id === selectedRecId);
+      const isDimmed = (focusSpecKey && r.specKey !== focusSpecKey);
       const pal = PALETTE[r.part.color] || PALETTE.darkGrey;
-      ctx.fillStyle = pal.css;
+      const cc = colorCodeMode ? currentSpecColorMap.get(r.specKey) : null;
+      ctx.fillStyle = isDimmed ? "rgba(71, 85, 105, 0.25)" : (isSpot ? "#ff9f1c" : (cc ? cc.css : pal.css));
       ctx.fillRect(px + 1, py + 1, Math.max(2, pw - 2), Math.max(2, ph - 2));
-      ctx.strokeStyle = "#00d4ff";
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = isSpot ? "#ffffff" : (isDimmed ? "rgba(148,163,184,0.3)" : "#00d4ff");
+      ctx.lineWidth = isSpot ? 2.4 : 1.6;
       ctx.strokeRect(px + 0.5, py + 0.5, Math.max(2, pw - 1), Math.max(2, ph - 1));
     });
 
@@ -746,8 +835,92 @@
     });
   }
 
+  function rebuildSpecColorMap() {
+    currentSpecColorMap.clear();
+    const ms = DATA.microSteps[activeMicro];
+    if (!ms) return;
+    let cIdx = 0;
+    (ms.placeIds || []).forEach(pid => {
+      const r = placedRecords.find(x => x.id === pid);
+      if (!r || currentSpecColorMap.has(r.specKey)) return;
+      currentSpecColorMap.set(r.specKey, CODE_PALETTE[cIdx % CODE_PALETTE.length]);
+      cIdx++;
+    });
+  }
+
+  function rebuildSpecLabels() {
+    if (!labelsGroup) return;
+    while (labelsGroup.children.length > 0) {
+      const ch = labelsGroup.children[0];
+      if (ch.material && ch.material.map) ch.material.map.dispose();
+      if (ch.material) ch.material.dispose();
+      labelsGroup.remove(ch);
+    }
+    if (!showSpecLabels) return;
+
+    placedRecords.forEach(r => {
+      if (!r.grp.visible || r.microIdx !== activeMicro) return;
+      if (focusSpecKey && r.specKey !== focusSpecKey) return;
+      const p = r.part;
+      const sh = SHORT_SHAPES[p.type || "plate"] || "";
+      const txt = `${p.w}×${p.d}${sh ? " " + sh : ""}`;
+      const cc = colorCodeMode ? currentSpecColorMap.get(r.specKey) : null;
+      const sp = createMiniTagSprite(txt, cc ? cc.css : "#00d4ff");
+      const splitY = getLayerOffset(p.layer);
+      sp.position.set(r.origPos.x, r.origPos.y + splitY + (r.hUnit * H) / 2 + 0.65, r.origPos.z);
+      labelsGroup.add(sp);
+    });
+  }
+
+  function showSelectedBrickBar(recId) {
+    let bar = document.getElementById("selectedBrickBar");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "selectedBrickBar";
+      bar.className = "selected-brick-bar";
+      document.getElementById("stage3d").appendChild(bar);
+    }
+    if (!recId) { bar.classList.remove("show"); return; }
+    const rec = placedRecords.find(r => r.id === recId);
+    if (!rec) { bar.classList.remove("show"); return; }
+    const tUrl = thumbCache.get(rec.specKey) || "";
+    bar.innerHTML = `
+      ${tUrl ? `<img src="${tUrl}" alt="${rec.label}" />` : ""}
+      <div>
+        <strong>🧱 ${rec.label}</strong>
+        <span>${rec.coordInfo} · 第 ${rec.microIdx + 1} 小步</span>
+      </div>
+      <button class="selected-brick-close" id="btnCloseSelBar" title="取消选中">✕</button>
+    `;
+    bar.classList.add("show");
+    bar.querySelector("#btnCloseSelBar").onclick = () => {
+      selectedRecId = null;
+      bar.classList.remove("show");
+      syncState(false);
+    };
+  }
+
+  function getBrickVisualStyle(r) {
+    if (selectedRecId && r.id === selectedRecId) {
+      return { state: "spotlight", overrideHex: 0xff9f1c, hlHex: 0xffffff, lift: 0.25 };
+    }
+    if (r.microIdx === activeMicro) {
+      if (focusSpecKey) {
+        if (r.specKey === focusSpecKey) {
+          const cc = colorCodeMode ? currentSpecColorMap.get(r.specKey) : null;
+          return { state: "spotlight", overrideHex: cc ? cc.hex : 0xff9f1c, hlHex: 0xffbe0b, lift: 0.28 };
+        }
+        return { state: "ghost", overrideHex: null, hlHex: 0x00d4ff, lift: 0 };
+      }
+      const cc = colorCodeMode ? currentSpecColorMap.get(r.specKey) : null;
+      return { state: "active", overrideHex: cc ? cc.hex : null, hlHex: cc ? 0xffffff : 0x00d4ff, lift: 0 };
+    }
+    return { state: ghostPrevMicro ? "ghost" : "normal", overrideHex: null, hlHex: 0x00d4ff, lift: 0 };
+  }
+
   function syncState(focusActive = true) {
     animStart = performance.now();
+    rebuildSpecColorMap();
 
     // 底座可见性
     baseGroup.visible = (baseMode !== "hide");
@@ -758,17 +931,17 @@
     placedRecords.forEach(r => {
       if (r.microIdx > activeMicro) {
         r.grp.visible = false;
-      } else if (r.microIdx === activeMicro) {
-        r.grp.visible = true;
-        styleBrick(r.grp, "active", 1);
-        activePositions.push(r.origPos.clone().add(new THREE.Vector3(0, getLayerOffset(r.part.layer), 0)));
       } else {
         r.grp.visible = true;
-        styleBrick(r.grp, ghostPrevMicro ? "ghost" : "normal", 0);
+        const vs = getBrickVisualStyle(r);
+        styleBrick(r.grp, vs.state, 1, vs.overrideHex, vs.hlHex);
+        if (r.microIdx === activeMicro && (!focusSpecKey || r.specKey === focusSpecKey)) {
+          activePositions.push(r.origPos.clone().add(new THREE.Vector3(0, getLayerOffset(r.part.layer), 0)));
+        }
       }
     });
 
-    // 相机平滑对焦当前微步骤的积木中心
+    // 相机平滑对焦当前微步骤（或聚光零件）的中心
     if (focusActive && activePositions.length > 0 && controls) {
       const center = new THREE.Vector3();
       activePositions.forEach(v => center.add(v));
@@ -777,6 +950,7 @@
     }
 
     rebuildRedGuideLines();
+    rebuildSpecLabels();
     renderBOM();
     renderGuide();
     draw2DRadar();
@@ -796,12 +970,14 @@
     placedRecords.forEach(r => {
       if (!r.grp.visible) return;
       const splitY = getLayerOffset(r.part.layer);
+      const vs = getBrickVisualStyle(r);
       if (r.microIdx === activeMicro) {
         const dropOffset = (1 - ease) * (DATA.flipBottom ? -3.2 : 3.2);
-        r.grp.position.set(r.origPos.x, r.origPos.y + splitY + dropOffset, r.origPos.z);
-        styleBrick(r.grp, "active", pulse);
+        r.grp.position.set(r.origPos.x, r.origPos.y + splitY + dropOffset + vs.lift, r.origPos.z);
+        styleBrick(r.grp, vs.state, pulse, vs.overrideHex, vs.hlHex);
       } else {
-        r.grp.position.set(r.origPos.x, r.origPos.y + splitY, r.origPos.z);
+        r.grp.position.set(r.origPos.x, r.origPos.y + splitY + vs.lift, r.origPos.z);
+        if (selectedRecId && r.id === selectedRecId) styleBrick(r.grp, vs.state, pulse, vs.overrideHex, vs.hlHex);
       }
     });
 
@@ -896,21 +1072,34 @@
     const picksHtml = [...counts.entries()].map(([k, cnt]) => {
       const [sk, css, label] = k.split("||");
       const tUrl = thumbCache.get(sk);
+      const cc = colorCodeMode ? currentSpecColorMap.get(sk) : null;
+      const isSpot = (focusSpecKey === sk);
+      const barHtml = cc ? `<span class="pick-color-bar" style="background:${cc.css}"></span>` : "";
       const imgTag = tUrl
         ? `<img class="pick-thumb" src="${tUrl}" alt="${label}" />`
         : `<span class="bom-swatch" style="width:14px;height:14px;background:${css}"></span>`;
-      return `<span class="pick-pill">${imgTag}<span>${label}</span> <strong>×${cnt}</strong></span>`;
+      return `<span class="pick-pill ${isSpot ? "spotlight" : ""}" data-sk="${sk}" title="点击在 3D 里单独聚光定位此种零件">${barHtml}${imgTag}<span>${label}</span> <strong>×${cnt}</strong></span>`;
     }).join("");
 
     document.getElementById("microHero").innerHTML = `
       <div class="micro-badge-row">
         <span>STEP ${String(DATA.step).padStart(2, "0")} // 第 ${activeMicro + 1} / ${totalM} 小步</span>
-        <span>本小步放 ${(ms.placeIds || []).length} 颗</span>
+        <span>${focusSpecKey ? "🎯 已聚光单种零件(再点恢复)" : "点下方零件可单独定位"}</span>
       </div>
       <div class="micro-title">${ms.title}</div>
       <div class="micro-instruction">${ms.instruction}</div>
       <div class="pick-box">${picksHtml}</div>
     `;
+
+    document.querySelectorAll("#microHero .pick-pill").forEach(pill => {
+      pill.onclick = () => {
+        const sk = pill.dataset.sk;
+        focusSpecKey = (focusSpecKey === sk) ? null : sk;
+        selectedRecId = null;
+        showSelectedBrickBar(null);
+        syncState(true);
+      };
+    });
 
     const tl = document.getElementById("microTimeline");
     tl.innerHTML = DATA.microSteps.map((item, idx) => `
@@ -922,7 +1111,11 @@
     `).join("");
 
     tl.querySelectorAll(".micro-row").forEach(row => {
-      row.onclick = () => { activeMicro = Number(row.dataset.midx); syncState(true); };
+      row.onclick = () => {
+        activeMicro = Number(row.dataset.midx);
+        focusSpecKey = null; selectedRecId = null; showSelectedBrickBar(null);
+        syncState(true);
+      };
     });
     const curRow = tl.querySelector(".micro-row.current");
     if (curRow) curRow.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -1017,9 +1210,30 @@
       syncState(false);
     };
 
-    // 动态注入「📊 垂直分层展开 + 红色落点引导线」控制条到 3D 视口顶部
+    // 替换左上角静态提示，放上「🌈 分色看边界」+「🏷️ 规格标签」+「🔴 分层对位」三大实操工具！
     const hudTop = document.querySelector(".hud-overlay-top");
     if (hudTop) {
+      hudTop.innerHTML = "";
+      const leftTools = document.createElement("div");
+      leftTools.className = "visual-tools-box";
+      leftTools.innerHTML = `
+        <button class="vtool-btn rainbow-on" id="btnColorCode" title="用不同颜色区分当前小步的每种零件，边界一清二楚">🌈 分色看边界: 开</button>
+        <button class="vtool-btn" id="btnSpecLabels" title="在每块当前零件上方悬浮显示尺寸规格">🏷️ 规格标签</button>
+      `;
+      hudTop.appendChild(leftTools);
+
+      leftTools.querySelector("#btnColorCode").onclick = (e) => {
+        colorCodeMode = !colorCodeMode;
+        e.currentTarget.classList.toggle("rainbow-on", colorCodeMode);
+        e.currentTarget.textContent = colorCodeMode ? "🌈 分色看边界: 开" : "🌈 分色看边界: 关";
+        syncState(false);
+      };
+      leftTools.querySelector("#btnSpecLabels").onclick = (e) => {
+        showSpecLabels = !showSpecLabels;
+        e.currentTarget.classList.toggle("active", showSpecLabels);
+        rebuildSpecLabels();
+      };
+
       const ctrl = document.createElement("div");
       ctrl.className = "layer-ctrl-box";
       ctrl.innerHTML = `
@@ -1040,6 +1254,7 @@
         toggleBtn.classList.toggle("active", pct > 0);
         toggleBtn.textContent = pct > 0 ? "🔴 已分层 (合体)" : "🔴 分层对位";
         rebuildRedGuideLines();
+        rebuildSpecLabels();
       };
 
       slider.oninput = (e) => applySplit(Number(e.target.value));
@@ -1063,7 +1278,7 @@
 
     document.getElementById("btnPrevMicro").onclick = () => {
       if (activeMicro > 0) {
-        activeMicro--; syncState(true);
+        activeMicro--; focusSpecKey = null; selectedRecId = null; showSelectedBrickBar(null); syncState(true);
       } else if (DATA.step > 1) {
         window.location.href = `./step_${String(DATA.step - 1).padStart(2, "0")}.html`;
       }
@@ -1071,7 +1286,7 @@
 
     document.getElementById("btnNextMicro").onclick = () => {
       if (activeMicro < DATA.microSteps.length - 1) {
-        activeMicro++; syncState(true);
+        activeMicro++; focusSpecKey = null; selectedRecId = null; showSelectedBrickBar(null); syncState(true);
       } else {
         markStepDoneInStorage(DATA.step);
         if (DATA.step < 45) {
