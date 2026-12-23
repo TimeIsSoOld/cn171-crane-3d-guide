@@ -1,0 +1,265 @@
+{
+  "step": 25,
+  "title": "塔台第 4 层两侧平滑装甲与侧凸点挂座",
+  "phaseName": "PHASE 04 // 吊臂旋转塔台底座",
+  "summary": "在塔台第 4 层（L=6）两侧翼铺设棕黄光面装甲板，右侧凹槽嵌入 2 颗侧凸点转接砖（供下一步外挂设备箱），并将后端半圆配重墙同步加高一层。",
+  "zone": "turret",
+  "gridSize": {
+    "w": 12,
+    "d": 14
+  },
+  "frontLabel": "▲ 吊臂开口前端",
+  "rearLabel": "塔台配重后端 ▼",
+  "flipBottom": false,
+  "bom": [
+    {
+      "key": "s25_tan_p1x1",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 1,
+      "qty": 2,
+      "name": "棕黄 1×1 平板"
+    },
+    {
+      "key": "s25_tan_snot1x1",
+      "color": "tan",
+      "type": "snot",
+      "w": 1,
+      "d": 1,
+      "qty": 2,
+      "name": "棕黄 1×1 侧凸点转接砖"
+    },
+    {
+      "key": "s25_tan_t1x2",
+      "color": "tan",
+      "type": "tile",
+      "w": 1,
+      "d": 2,
+      "qty": 3,
+      "name": "棕黄 1×2 光面砖"
+    },
+    {
+      "key": "s25_tan_c2x2",
+      "color": "tan",
+      "type": "curve",
+      "w": 2,
+      "d": 2,
+      "qty": 2,
+      "name": "棕黄 2×2 弧形转角砖"
+    },
+    {
+      "key": "s25_tan_t1x3",
+      "color": "tan",
+      "type": "tile",
+      "w": 1,
+      "d": 3,
+      "qty": 1,
+      "name": "棕黄 1×3 光面砖"
+    },
+    {
+      "key": "s25_tan_p1x3",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 3,
+      "qty": 1,
+      "name": "棕黄 1×3 平板"
+    },
+    {
+      "key": "s25_tan_t2x4",
+      "color": "tan",
+      "type": "tile",
+      "w": 2,
+      "d": 4,
+      "qty": 1,
+      "name": "棕黄 2×4 光面砖"
+    }
+  ],
+  "placements": [
+    {
+      "id": "s25_p1",
+      "bomKey": "s25_tan_t2x4",
+      "color": "tan",
+      "type": "tile",
+      "w": 2,
+      "d": 4,
+      "x": 2,
+      "z": 3,
+      "layer": 6,
+      "rot": 0
+    },
+    {
+      "id": "s25_p2",
+      "bomKey": "s25_tan_t1x2",
+      "color": "tan",
+      "type": "tile",
+      "w": 1,
+      "d": 2,
+      "x": 3,
+      "z": 7,
+      "layer": 6,
+      "rot": 0
+    },
+    {
+      "id": "s25_p3",
+      "bomKey": "s25_tan_snot1x1",
+      "color": "tan",
+      "type": "snot",
+      "w": 1,
+      "d": 1,
+      "h": 1,
+      "x": 8,
+      "z": 5,
+      "layer": 6,
+      "rot": 3
+    },
+    {
+      "id": "s25_p4",
+      "bomKey": "s25_tan_snot1x1",
+      "color": "tan",
+      "type": "snot",
+      "w": 1,
+      "d": 1,
+      "h": 1,
+      "x": 8,
+      "z": 6,
+      "layer": 6,
+      "rot": 3
+    },
+    {
+      "id": "s25_p5",
+      "bomKey": "s25_tan_t1x2",
+      "color": "tan",
+      "type": "tile",
+      "w": 1,
+      "d": 2,
+      "x": 8,
+      "z": 3,
+      "layer": 6,
+      "rot": 0
+    },
+    {
+      "id": "s25_p6",
+      "bomKey": "s25_tan_t1x2",
+      "color": "tan",
+      "type": "tile",
+      "w": 1,
+      "d": 2,
+      "x": 8,
+      "z": 7,
+      "layer": 6,
+      "rot": 0
+    },
+    {
+      "id": "s25_p7",
+      "bomKey": "s25_tan_t1x3",
+      "color": "tan",
+      "type": "tile",
+      "w": 1,
+      "d": 3,
+      "x": 9,
+      "z": 6,
+      "layer": 6,
+      "rot": 0
+    },
+    {
+      "id": "s25_p8",
+      "bomKey": "s25_tan_p1x1",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 1,
+      "x": 2,
+      "z": 10,
+      "layer": 6,
+      "rot": 0
+    },
+    {
+      "id": "s25_p9",
+      "bomKey": "s25_tan_c2x2",
+      "color": "tan",
+      "type": "curve",
+      "w": 2,
+      "d": 2,
+      "x": 2,
+      "z": 11,
+      "layer": 6,
+      "rot": 3
+    },
+    {
+      "id": "s25_p10",
+      "bomKey": "s25_tan_p1x3",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 3,
+      "x": 4,
+      "z": 12,
+      "layer": 6,
+      "rot": 1
+    },
+    {
+      "id": "s25_p11",
+      "bomKey": "s25_tan_c2x2",
+      "color": "tan",
+      "type": "curve",
+      "w": 2,
+      "d": 2,
+      "x": 7,
+      "z": 11,
+      "layer": 6,
+      "rot": 1
+    },
+    {
+      "id": "s25_p12",
+      "bomKey": "s25_tan_p1x1",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 1,
+      "x": 8,
+      "z": 10,
+      "layer": 6,
+      "rot": 0
+    }
+  ],
+  "microSteps": [
+    {
+      "title": "铺设左侧翼棕黄光面盖板",
+      "instruction": "在塔台左侧翼顶面（列 X=3..4，行 Z=4..7）平铺 1 块棕黄 2×4 光面砖，紧接其后内侧（列 X=4，行 Z=8..9）补上 1 块棕黄 1×2 光面砖。",
+      "placeIds": [
+        "s25_p1",
+        "s25_p2"
+      ]
+    },
+    {
+      "title": "嵌入右侧壁 2 颗侧凸点挂座砖",
+      "instruction": "在塔台右侧墙中段凹口（列 X=9，行 Z=6..7）并排装入 2 颗棕黄 1×1 侧凸点转接砖，务必使侧面凸点朝右外侧伸出，用于第 26 步挂载深棕设备箱。",
+      "placeIds": [
+        "s25_p3",
+        "s25_p4"
+      ]
+    },
+    {
+      "title": "铺设右侧翼前后光面装甲",
+      "instruction": "在右侧侧凸点砖前方（列 X=9，行 Z=4..5）扣 1 块 1×2 光面砖；后方内侧（列 X=9，行 Z=8..9）扣 1 块 1×2 光面砖，外沿（列 X=10，行 Z=7..9）扣 1 块 1×3 光面砖。",
+      "placeIds": [
+        "s25_p5",
+        "s25_p6",
+        "s25_p7"
+      ]
+    },
+    {
+      "title": "叠高后端半圆配重围墙",
+      "instruction": "沿塔台尾部半圆弧（行 Z=11..13）：两端尖角各放 1 颗 1×1 平板，左右转角对称扣上 2 块 2×2 弧形转角砖，正后方中央横向扣入 1 块 1×3 平板压缝。",
+      "placeIds": [
+        "s25_p8",
+        "s25_p9",
+        "s25_p10",
+        "s25_p11",
+        "s25_p12"
+      ]
+    }
+  ]
+}

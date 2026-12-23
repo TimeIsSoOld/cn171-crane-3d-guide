@@ -1,0 +1,299 @@
+{
+  "step": 10,
+  "title": "车头前端散热格栅总成（1→2）与车底棕黄防撞护板",
+  "phaseName": "PHASE 02 // 驾驶舱与车体封顶",
+  "summary": "拼装两组黄框前脸模块：先做纯黑底板配 4 块棕黄格栅的车底前护板，再做双 2×2 侧凸点转接架配 6 块深灰格栅的车头正脸模块，共 5 种 15 颗零件。",
+  "zone": "chassis",
+  "gridSize": {
+    "w": 16,
+    "d": 36
+  },
+  "frontLabel": "▲ FRONT 车头",
+  "rearLabel": "REAR 车尾 ▼",
+  "flipBottom": false,
+  "bom": [
+    {
+      "key": "dg_tile_1x2",
+      "color": "darkGrey",
+      "type": "tile",
+      "w": 1,
+      "d": 2,
+      "qty": 6,
+      "name": "深灰 1×2 格栅光面砖"
+    },
+    {
+      "key": "tan_tile_1x2",
+      "color": "tan",
+      "type": "tile",
+      "w": 1,
+      "d": 2,
+      "qty": 4,
+      "name": "棕黄 1×2 格栅光面砖"
+    },
+    {
+      "key": "dg_snot_2x2",
+      "color": "darkGrey",
+      "type": "snot",
+      "w": 2,
+      "d": 2,
+      "qty": 2,
+      "name": "深灰 2×2 侧凸点转接架"
+    },
+    {
+      "key": "bk_plate_2x4",
+      "color": "black",
+      "type": "plate",
+      "w": 2,
+      "d": 4,
+      "qty": 1,
+      "name": "纯黑 2×4 底板"
+    },
+    {
+      "key": "dg_plate_1x6",
+      "color": "darkGrey",
+      "type": "plate",
+      "w": 1,
+      "d": 6,
+      "qty": 2,
+      "name": "深灰 1×6 长条板"
+    }
+  ],
+  "placements": [
+    {
+      "id": "s10_1",
+      "bomKey": "bk_plate_2x4",
+      "color": "black",
+      "type": "plate",
+      "w": 2,
+      "d": 4,
+      "h": 1,
+      "x": 6,
+      "z": 1,
+      "layer": 1,
+      "rot": 1
+    },
+    {
+      "id": "s10_2",
+      "bomKey": "tan_tile_1x2",
+      "color": "tan",
+      "type": "tile",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 6,
+      "z": 1,
+      "layer": 2,
+      "rot": 0
+    },
+    {
+      "id": "s10_3",
+      "bomKey": "tan_tile_1x2",
+      "color": "tan",
+      "type": "tile",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 7,
+      "z": 1,
+      "layer": 2,
+      "rot": 0
+    },
+    {
+      "id": "s10_4",
+      "bomKey": "tan_tile_1x2",
+      "color": "tan",
+      "type": "tile",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 8,
+      "z": 1,
+      "layer": 2,
+      "rot": 0
+    },
+    {
+      "id": "s10_5",
+      "bomKey": "tan_tile_1x2",
+      "color": "tan",
+      "type": "tile",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 9,
+      "z": 1,
+      "layer": 2,
+      "rot": 0
+    },
+    {
+      "id": "s10_6",
+      "bomKey": "dg_snot_2x2",
+      "color": "darkGrey",
+      "type": "snot",
+      "w": 2,
+      "d": 2,
+      "h": 2,
+      "x": 5,
+      "z": 2,
+      "layer": 3,
+      "rot": 2
+    },
+    {
+      "id": "s10_7",
+      "bomKey": "dg_snot_2x2",
+      "color": "darkGrey",
+      "type": "snot",
+      "w": 2,
+      "d": 2,
+      "h": 2,
+      "x": 9,
+      "z": 2,
+      "layer": 3,
+      "rot": 2
+    },
+    {
+      "id": "s10_8",
+      "bomKey": "dg_plate_1x6",
+      "color": "darkGrey",
+      "type": "plate",
+      "w": 1,
+      "d": 6,
+      "h": 1,
+      "x": 5,
+      "z": 2,
+      "layer": 5,
+      "rot": 1
+    },
+    {
+      "id": "s10_9",
+      "bomKey": "dg_plate_1x6",
+      "color": "darkGrey",
+      "type": "plate",
+      "w": 1,
+      "d": 6,
+      "h": 1,
+      "x": 5,
+      "z": 3,
+      "layer": 5,
+      "rot": 1
+    },
+    {
+      "id": "s10_10",
+      "bomKey": "dg_tile_1x2",
+      "color": "darkGrey",
+      "type": "tile",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 5,
+      "z": 1,
+      "layer": 3,
+      "rot": 1
+    },
+    {
+      "id": "s10_11",
+      "bomKey": "dg_tile_1x2",
+      "color": "darkGrey",
+      "type": "tile",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 7,
+      "z": 1,
+      "layer": 3,
+      "rot": 1
+    },
+    {
+      "id": "s10_12",
+      "bomKey": "dg_tile_1x2",
+      "color": "darkGrey",
+      "type": "tile",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 9,
+      "z": 1,
+      "layer": 3,
+      "rot": 1
+    },
+    {
+      "id": "s10_13",
+      "bomKey": "dg_tile_1x2",
+      "color": "darkGrey",
+      "type": "tile",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 5,
+      "z": 1,
+      "layer": 4,
+      "rot": 1
+    },
+    {
+      "id": "s10_14",
+      "bomKey": "dg_tile_1x2",
+      "color": "darkGrey",
+      "type": "tile",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 7,
+      "z": 1,
+      "layer": 4,
+      "rot": 1
+    },
+    {
+      "id": "s10_15",
+      "bomKey": "dg_tile_1x2",
+      "color": "darkGrey",
+      "type": "tile",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 9,
+      "z": 1,
+      "layer": 4,
+      "rot": 1
+    }
+  ],
+  "microSteps": [
+    {
+      "title": "黄框子件①（步1）：定位纯黑 2×4 前底护板座",
+      "instruction": "取 1 块纯黑 2×4 底板横向放置在车头最前端底部（L=1，列 X=7..10，行 Z=2..3），准备承接棕黄下格栅。",
+      "placeIds": [
+        "s10_1"
+      ]
+    },
+    {
+      "title": "黄框子件①（步2）：并排扣满 4 块棕黄 1×2 格栅砖",
+      "instruction": "在纯黑 2×4 底板顶面（L=2，列 X=7..10，行 Z=2..3）纵向并排扣上 4 块棕黄 1×2 格栅光面砖，按左侧红线推入车头保险杠正下方。",
+      "placeIds": [
+        "s10_2",
+        "s10_3",
+        "s10_4",
+        "s10_5"
+      ]
+    },
+    {
+      "title": "黄框子件②（步1）：组装车头正脸 SNOT 骨架",
+      "instruction": "取 2 颗深灰 2×2 侧凸点转接架使侧凸点朝正前方（rot=2，L=3..4，列 X=6..7 与 X=10..11，行 Z=3..4），顶面（L=5）横向扣上 2 根深灰 1×6 长条板（列 X=6..11）将其锁成一体式车头桥架。",
+      "placeIds": [
+        "s10_6",
+        "s10_7",
+        "s10_8",
+        "s10_9"
+      ]
+    },
+    {
+      "title": "黄框子件②（步2）：贴合车头正面 6 块散热格栅并落位",
+      "instruction": "在车头 SNOT 桥架正前立面（行 Z=2，列 X=6..11，分上下两排 L=3 与 L=4）对称扣满 6 块深灰 1×2 格栅光面砖，随整个前脸总成推入车头前端凹槽。",
+      "placeIds": [
+        "s10_10",
+        "s10_11",
+        "s10_12",
+        "s10_13",
+        "s10_14",
+        "s10_15"
+      ]
+    }
+  ]
+}

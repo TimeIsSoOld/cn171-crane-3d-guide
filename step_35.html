@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>第 35 步 · 第三节细长伸缩芯杆与内臂光面滑条封顶 | CN171-11 3D 逐颗拼装</title>
+<link rel="stylesheet" href="./engine/ueg-builder.css" />
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="top-left">
+      <a class="nav-link-btn" href="./index.html" title="返回 45 步总控大厅">⊞ 总目录</a>
+      <button class="chip-btn" id="btnToggleBom" title="展开/收起本步零件清单">🧱 零件表</button>
+      <span class="step-tag-box" id="stepTagBox">STEP 35 / 45</span>
+      <div class="title-wrap">
+        <h1 id="stepTitleH1">第三节细长伸缩芯杆与内臂光面滑条封顶</h1>
+        <p id="stepPhaseP">PHASE 05 // 主吊臂外筒与伸缩内臂</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="chip-btn" id="btnBaseToggle">🧱 底座: 半透明</button>
+      <button class="chip-btn" id="btnGhostMicro">👻 旧小步半透</button>
+      <button class="chip-btn" id="btnReplay">▶ 重播落位</button>
+      <button class="chip-btn amber" id="btnRefImg">🖼️ 原图核对</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- 左侧：本步蓝色零件清单 -->
+    <aside class="bom-panel" id="bomPanel">
+      <div class="panel-head">
+        <span>PARTS BOM // 本步零件表</span>
+        <small id="bomSummary">0种 / 0颗</small>
+      </div>
+      <div class="bom-list" id="bomList"></div>
+    </aside>
+
+    <!-- 中间：3D 逐颗落位舞台 -->
+    <section class="stage-3d" id="stage3d">
+      <canvas id="canvas3d"></canvas>
+      <div class="brick-tooltip" id="brickTooltip"></div>
+
+      <div class="hud-overlay-top">
+        <div class="hud-pill"><span class="dot-cyan"></span><span>青色发光框 = 当前小步要拼的零件（单指旋转 · 双指缩放）</span></div>
+      </div>
+
+      <!-- 原图纸悬浮核对窗 -->
+      <div class="ref-drawer" id="refDrawer">
+        <div class="ref-head">
+          <span>原厂图纸核对 · STEP 35</span>
+          <div style="display:flex;gap:6px;">
+            <button class="chip-btn" id="btnEnhanceRef" style="height:26px;font-size:11px;">☀ 增强清晰度</button>
+            <button class="chip-btn" id="btnCloseRef" style="height:26px;font-size:11px;">✕ 关闭</button>
+          </div>
+        </div>
+        <div class="ref-body">
+          <img id="refStepImg" src="./steps/step_35.jpg" alt="Step 35 原图" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 右侧：当前微步骤口诀 + 2D 俯视网格雷达 + 小步时间轴 -->
+    <aside class="guide-panel">
+      <div class="guide-scroll">
+        <div class="micro-hero" id="microHero"></div>
+
+        <div class="radar-card">
+          <div class="radar-head">
+            <span>📡 2D 俯视网格定位图（1格 = 1凸点）</span>
+            <span style="color:#00d4ff;">青色块 = 当前落位</span>
+          </div>
+          <canvas id="gridMapCanvas"></canvas>
+        </div>
+
+        <div class="radar-card" style="padding-bottom:8px;">
+          <div class="radar-head">
+            <span>📋 本步微步骤拆解列表（点击任意小步切换）</span>
+            <span>共 6 小步</span>
+          </div>
+          <div class="micro-list" id="microTimeline"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="bottom-bar">
+    <button class="big-btn" id="btnPrevMicro">← 上一小步</button>
+    <div class="progress-center">
+      <div class="micro-prog-text" id="microProgText">小步进度 1 / 6</div>
+      <div class="micro-prog-bar"><div class="micro-prog-fill" id="microProgFill"></div></div>
+    </div>
+    <button class="big-btn primary" id="btnNextMicro">下一小步 →</button>
+  </footer>
+</div>
+
+<script>window.STEP_DATA = {"step":35,"title":"第三节细长伸缩芯杆与内臂光面滑条封顶","phaseName":"PHASE 05 // 主吊臂外筒与伸缩内臂","summary":"先按右侧大黄框拼出带前端挂钩卡口与尾端防脱凸块的细长伸缩芯杆，嵌入内臂中央凹槽后，在两侧导轨顶面铺满黑色光面滑条并扣上前端锁箍！","zone":"inner_boom","gridSize":{"w":10,"d":24},"frontLabel":"▲ 吊钩连接前端","rearLabel":"内臂限位尾端 ▼","flipBottom":false,"bom":[{"key":"s35_blk_t1x2","color":"black","type":"tile","w":1,"d":2,"qty":1,"name":"纯黑 1×2 光面砖"},{"key":"s35_blk_p1x2","color":"black","type":"plate","w":1,"d":2,"qty":1,"name":"纯黑 1×2 平板"},{"key":"s35_blk_t1x3","color":"black","type":"tile","w":1,"d":3,"qty":3,"name":"纯黑 1×3 光面砖"},{"key":"s35_tan_t1x3","color":"tan","type":"tile","w":1,"d":3,"qty":3,"name":"棕黄 1×3 光面砖"},{"key":"s35_tan_tip1x3","color":"tan","type":"snot","w":1,"d":3,"qty":1,"name":"棕黄 1×3 前端挂钩连接板"},{"key":"s35_blk_t1x4","color":"black","type":"tile","w":1,"d":4,"qty":12,"name":"纯黑 1×4 光面砖"},{"key":"s35_blk_p1x8","color":"black","type":"plate","w":1,"d":8,"qty":2,"name":"纯黑 1×8 长条板"},{"key":"s35_blk_p1x3","color":"black","type":"plate","w":1,"d":3,"qty":1,"name":"纯黑 1×3 平板"}],"placements":[{"id":"s35_p1","bomKey":"s35_tan_tip1x3","color":"tan","type":"snot","w":1,"d":3,"h":1,"x":4,"z":0,"layer":3,"rot":2},{"id":"s35_p2","bomKey":"s35_blk_p1x8","color":"black","type":"plate","w":1,"d":8,"x":4,"z":3,"layer":3,"rot":0},{"id":"s35_p3","bomKey":"s35_blk_p1x8","color":"black","type":"plate","w":1,"d":8,"x":4,"z":11,"layer":3,"rot":0},{"id":"s35_p4","bomKey":"s35_blk_p1x3","color":"black","type":"plate","w":1,"d":3,"x":4,"z":19,"layer":3,"rot":0},{"id":"s35_p5","bomKey":"s35_tan_t1x3","color":"tan","type":"tile","w":1,"d":3,"x":4,"z":1,"layer":4,"rot":0},{"id":"s35_p6","bomKey":"s35_blk_t1x4","color":"black","type":"tile","w":1,"d":4,"x":4,"z":4,"layer":4,"rot":0},{"id":"s35_p7","bomKey":"s35_blk_t1x4","color":"black","type":"tile","w":1,"d":4,"x":4,"z":8,"layer":4,"rot":0},{"id":"s35_p8","bomKey":"s35_blk_t1x4","color":"black","type":"tile","w":1,"d":4,"x":4,"z":12,"layer":4,"rot":0},{"id":"s35_p9","bomKey":"s35_blk_t1x4","color":"black","type":"tile","w":1,"d":4,"x":4,"z":16,"layer":4,"rot":0},{"id":"s35_p10","bomKey":"s35_blk_p1x2","color":"black","type":"plate","w":1,"d":2,"x":4,"z":20,"layer":4,"rot":0},{"id":"s35_p11","bomKey":"s35_blk_t1x2","color":"black","type":"tile","w":1,"d":2,"x":4,"z":20,"layer":5,"rot":0},{"id":"s35_p12","bomKey":"s35_blk_t1x4","color":"black","type":"tile","w":1,"d":4,"x":3,"z":6,"layer":5,"rot":0},{"id":"s35_p13","bomKey":"s35_blk_t1x4","color":"black","type":"tile","w":1,"d":4,"x":3,"z":10,"layer":5,"rot":0},{"id":"s35_p14","bomKey":"s35_blk_t1x4","color":"black","type":"tile","w":1,"d":4,"x":3,"z":14,"layer":5,"rot":0},{"id":"s35_p15","bomKey":"s35_blk_t1x4","color":"black","type":"tile","w":1,"d":4,"x":3,"z":18,"layer":5,"rot":0},{"id":"s35_p16","bomKey":"s35_blk_t1x4","color":"black","type":"tile","w":1,"d":4,"x":5,"z":6,"layer":5,"rot":0},{"id":"s35_p17","bomKey":"s35_blk_t1x4","color":"black","type":"tile","w":1,"d":4,"x":5,"z":10,"layer":5,"rot":0},{"id":"s35_p18","bomKey":"s35_blk_t1x4","color":"black","type":"tile","w":1,"d":4,"x":5,"z":14,"layer":5,"rot":0},{"id":"s35_p19","bomKey":"s35_blk_t1x4","color":"black","type":"tile","w":1,"d":4,"x":5,"z":18,"layer":5,"rot":0},{"id":"s35_p20","bomKey":"s35_blk_t1x3","color":"black","type":"tile","w":1,"d":3,"x":3,"z":22,"layer":5,"rot":1},{"id":"s35_p21","bomKey":"s35_blk_t1x3","color":"black","type":"tile","w":1,"d":3,"x":3,"z":23,"layer":5,"rot":1},{"id":"s35_p22","bomKey":"s35_tan_t1x3","color":"tan","type":"tile","w":1,"d":3,"x":3,"z":3,"layer":5,"rot":1},{"id":"s35_p23","bomKey":"s35_tan_t1x3","color":"tan","type":"tile","w":1,"d":3,"x":3,"z":4,"layer":5,"rot":1},{"id":"s35_p24","bomKey":"s35_blk_t1x3","color":"black","type":"tile","w":1,"d":3,"x":3,"z":5,"layer":5,"rot":1}],"microSteps":[{"title":"【右侧黄框】排布细长伸缩芯杆底层长条","instruction":"沿中心列（列 X=5，L=3）从最前端往后排成 22 格细长杆：最前头放 1 块棕黄 1×3 前端挂钩连接板（卡口朝正前方，行 Z=1..3），往后依次接 2 条纯黑 1×8 长条板（行 Z=4..19）和 1 块纯黑 1×3 平板（行 Z=20..22）。","placeIds":["s35_p1","s35_p2","s35_p3","s35_p4"]},{"title":"【右侧黄框】压缝铺满芯杆顶面光面滑条","instruction":"在芯杆上方（列 X=5，L=4）退后 1 格（留出最前端挂钩卡口），先扣 1 块棕黄 1×3 光面砖（行 Z=2..4）跨缝锁住前头，再连续往后扣上 4 块纯黑 1×4 光面砖（行 Z=5..20）锁紧整根芯杆！","placeIds":["s35_p5","s35_p6","s35_p7","s35_p8","s35_p9"]},{"title":"【右侧黄框】加装芯杆尾端双层防脱限位块","instruction":"在芯杆最尾端剩余 2 颗凸点上（列 X=5，行 Z=21..22），先扣 1 块纯黑 1×2 平板（L=4），再在其顶上叠 1 块纯黑 1×2 光面砖（L=5），形成向上凸起 1 层的滑动防脱卡榫，随后将整根芯杆放入第 34 步双导轨的中间凹槽内！","placeIds":["s35_p10","s35_p11"]},{"title":"铺装内臂左侧导轨 4 块 1×4 光面滑条","instruction":"沿着第 34 步内臂左侧导轨顶面（列 X=4，行 Z=7..22，前头留出 3 格凸点不铺），从前往后连续扣上 4 块纯黑 1×4 光面砖。","placeIds":["s35_p12","s35_p13","s35_p14","s35_p15"]},{"title":"铺装内臂右侧导轨 4 块 1×4 光面滑条","instruction":"对称沿着内臂右侧导轨顶面（列 X=6，行 Z=7..22，前头同样留出 3 格），从前往后连续扣上 4 块纯黑 1×4 光面砖，中间留出供芯杆尾端凸块前后滑动的限位轨道槽。","placeIds":["s35_p16","s35_p17","s35_p18","s35_p19"]},{"title":"横扣首尾光面锁箍（可活动双节内臂合拢！）","instruction":"在导轨最后端（行 Z=23..24，列 X=4..6）横向并排扣 2 块纯黑 1×3 光面砖封住尾槽；在导轨最前端（行 Z=4..6，列 X=4..6）横跨中心芯杆依次扣上 2 块棕黄 1×3 光面砖与 1 块纯黑 1×3 光面砖！试着前后抽拉前端芯杆，顺滑伸缩且绝不脱出！","placeIds":["s35_p20","s35_p21","s35_p22","s35_p23","s35_p24"]}],"basePlacements":[{"color":"tan","type":"plate","w":4,"d":2,"x":3,"z":21,"layer":0,"rot":0},{"color":"tan","type":"plate","w":2,"d":1,"x":3,"z":21,"layer":1,"rot":0},{"color":"tan","type":"plate","w":2,"d":1,"x":5,"z":21,"layer":1,"rot":0},{"color":"tan","type":"plate","w":2,"d":1,"x":3,"z":22,"layer":1,"rot":0},{"color":"tan","type":"plate","w":2,"d":1,"x":5,"z":22,"layer":1,"rot":0},{"color":"black","type":"plate","w":3,"d":2,"x":3,"z":2,"layer":1,"rot":0},{"color":"black","type":"t_plate","w":3,"d":2,"x":3,"z":2,"layer":2,"rot":0},{"color":"black","type":"plate","w":1,"d":6,"x":3,"z":3,"layer":2,"rot":0},{"color":"black","type":"plate","w":1,"d":6,"x":5,"z":3,"layer":2,"rot":0},{"color":"black","type":"plate","w":1,"d":6,"x":3,"z":9,"layer":2,"rot":0},{"color":"black","type":"plate","w":1,"d":6,"x":5,"z":9,"layer":2,"rot":0},{"color":"black","type":"plate","w":1,"d":6,"x":3,"z":15,"layer":2,"rot":0},{"color":"black","type":"plate","w":1,"d":6,"x":5,"z":15,"layer":2,"rot":0},{"color":"tan","type":"plate","w":1,"d":2,"x":3,"z":21,"layer":2,"rot":0},{"color":"tan","type":"plate","w":1,"d":2,"x":5,"z":21,"layer":2,"rot":0},{"color":"black","type":"plate","w":1,"d":4,"x":3,"z":2,"layer":3,"rot":0},{"color":"black","type":"plate","w":1,"d":2,"x":4,"z":2,"layer":3,"rot":0},{"color":"black","type":"plate","w":1,"d":4,"x":5,"z":2,"layer":3,"rot":0},{"color":"black","type":"plate","w":1,"d":8,"x":3,"z":6,"layer":3,"rot":0},{"color":"black","type":"plate","w":1,"d":8,"x":5,"z":6,"layer":3,"rot":0},{"color":"black","type":"plate","w":1,"d":6,"x":3,"z":14,"layer":3,"rot":0},{"color":"black","type":"plate","w":1,"d":6,"x":5,"z":14,"layer":3,"rot":0},{"color":"tan","type":"plate","w":1,"d":3,"x":3,"z":20,"layer":3,"rot":0},{"color":"tan","type":"plate","w":1,"d":3,"x":5,"z":20,"layer":3,"rot":0}]};</script>
+<script src="./three.min.js"></script>
+<script src="./OrbitControls.js"></script>
+<script src="./engine/ueg-builder.js"></script>
+</body>
+</html>

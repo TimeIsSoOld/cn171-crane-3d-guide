@@ -1,0 +1,349 @@
+{
+  "step": 23,
+  "title": "塔台第 2 层液压支耳、侧窗条与圆角配重墙",
+  "phaseName": "PHASE 04 // 吊臂旋转塔台底座",
+  "summary": "升至塔台层 L=4，在左右两壁最前端装上 2 颗带前伸球头的液压连接砖，向后砌起棕黄侧墙与纯黑侧窗窄条，并在塔台尾端围起圆弧转角配重后墙。",
+  "zone": "turret",
+  "gridSize": {
+    "w": 12,
+    "d": 14
+  },
+  "frontLabel": "▲ 吊臂开口前端",
+  "rearLabel": "塔台配重后端 ▼",
+  "flipBottom": false,
+  "bom": [
+    {
+      "key": "tan_plate_1x1",
+      "name": "棕黄 1×1 平板",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 1,
+      "qty": 3
+    },
+    {
+      "key": "blk_plate_1x1",
+      "name": "纯黑 1×1 平板",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 1,
+      "qty": 1
+    },
+    {
+      "key": "tan_plate_1x2",
+      "name": "棕黄 1×2 平板",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 2,
+      "qty": 2
+    },
+    {
+      "key": "tan_rcorner_2x2",
+      "name": "棕黄 2×2 圆角转角砖",
+      "color": "tan",
+      "type": "corner",
+      "w": 2,
+      "d": 2,
+      "qty": 2
+    },
+    {
+      "key": "tan_corner_2x2",
+      "name": "棕黄 2×2 L形缺角板",
+      "color": "tan",
+      "type": "corner",
+      "w": 2,
+      "d": 2,
+      "qty": 1
+    },
+    {
+      "key": "tan_ball_2x1",
+      "name": "棕黄 2×1 前伸球头支耳",
+      "color": "tan",
+      "type": "snot",
+      "w": 2,
+      "d": 1,
+      "qty": 2
+    },
+    {
+      "key": "tan_plate_1x3",
+      "name": "棕黄 1×3 平板",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 3,
+      "qty": 2
+    },
+    {
+      "key": "blk_plate_1x4",
+      "name": "纯黑 1×4 侧窗长条板",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 4,
+      "qty": 2
+    },
+    {
+      "key": "tan_plate_2x3",
+      "name": "棕黄 2×3 平板",
+      "color": "tan",
+      "type": "plate",
+      "w": 2,
+      "d": 3,
+      "qty": 1
+    }
+  ],
+  "placements": [
+    {
+      "id": "s23_tan_ball_2x1_1",
+      "bomKey": "tan_ball_2x1",
+      "color": "tan",
+      "type": "snot",
+      "w": 2,
+      "d": 1,
+      "h": 1,
+      "x": 2,
+      "z": 2,
+      "layer": 4,
+      "rot": 2
+    },
+    {
+      "id": "s23_tan_ball_2x1_2",
+      "bomKey": "tan_ball_2x1",
+      "color": "tan",
+      "type": "snot",
+      "w": 2,
+      "d": 1,
+      "h": 1,
+      "x": 8,
+      "z": 2,
+      "layer": 4,
+      "rot": 2
+    },
+    {
+      "id": "s23_tan_plate_2x3_1",
+      "bomKey": "tan_plate_2x3",
+      "color": "tan",
+      "type": "plate",
+      "w": 2,
+      "d": 3,
+      "h": 1,
+      "x": 2,
+      "z": 3,
+      "layer": 4,
+      "rot": 0
+    },
+    {
+      "id": "s23_tan_plate_1x1_1",
+      "bomKey": "tan_plate_1x1",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 1,
+      "h": 1,
+      "x": 8,
+      "z": 3,
+      "layer": 4,
+      "rot": 0
+    },
+    {
+      "id": "s23_tan_corner_2x2_1",
+      "bomKey": "tan_corner_2x2",
+      "color": "tan",
+      "type": "corner",
+      "w": 2,
+      "d": 2,
+      "h": 1,
+      "x": 8,
+      "z": 4,
+      "layer": 4,
+      "rot": 3
+    },
+    {
+      "id": "s23_blk_plate_1x4_1",
+      "bomKey": "blk_plate_1x4",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 4,
+      "h": 1,
+      "x": 2,
+      "z": 6,
+      "layer": 4,
+      "rot": 0
+    },
+    {
+      "id": "s23_tan_plate_1x3_1",
+      "bomKey": "tan_plate_1x3",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 3,
+      "z": 6,
+      "layer": 4,
+      "rot": 0
+    },
+    {
+      "id": "s23_blk_plate_1x1_1",
+      "bomKey": "blk_plate_1x1",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 1,
+      "h": 1,
+      "x": 9,
+      "z": 6,
+      "layer": 4,
+      "rot": 0
+    },
+    {
+      "id": "s23_blk_plate_1x4_2",
+      "bomKey": "blk_plate_1x4",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 4,
+      "h": 1,
+      "x": 9,
+      "z": 7,
+      "layer": 4,
+      "rot": 0
+    },
+    {
+      "id": "s23_tan_plate_1x2_1",
+      "bomKey": "tan_plate_1x2",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 8,
+      "z": 6,
+      "layer": 4,
+      "rot": 0
+    },
+    {
+      "id": "s23_tan_plate_1x1_2",
+      "bomKey": "tan_plate_1x1",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 1,
+      "h": 1,
+      "x": 8,
+      "z": 8,
+      "layer": 4,
+      "rot": 0
+    },
+    {
+      "id": "s23_tan_rcorner_2x2_1",
+      "bomKey": "tan_rcorner_2x2",
+      "color": "tan",
+      "type": "corner",
+      "w": 2,
+      "d": 2,
+      "h": 1,
+      "x": 2,
+      "z": 12,
+      "layer": 4,
+      "rot": 1
+    },
+    {
+      "id": "s23_tan_rcorner_2x2_2",
+      "bomKey": "tan_rcorner_2x2",
+      "color": "tan",
+      "type": "corner",
+      "w": 2,
+      "d": 2,
+      "h": 1,
+      "x": 8,
+      "z": 12,
+      "layer": 4,
+      "rot": 0
+    },
+    {
+      "id": "s23_tan_plate_1x3_2",
+      "bomKey": "tan_plate_1x3",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 4,
+      "z": 13,
+      "layer": 4,
+      "rot": 1
+    },
+    {
+      "id": "s23_tan_plate_1x1_3",
+      "bomKey": "tan_plate_1x1",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 1,
+      "h": 1,
+      "x": 7,
+      "z": 13,
+      "layer": 4,
+      "rot": 0
+    },
+    {
+      "id": "s23_tan_plate_1x2_2",
+      "bomKey": "tan_plate_1x2",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 5,
+      "z": 12,
+      "layer": 4,
+      "rot": 1
+    }
+  ],
+  "microSteps": [
+    {
+      "title": "安装左右前端 2 颗液压杆球头支耳",
+      "instruction": "在层 L=4 左右侧墙最前缘（行 Z=3，左列 X=3..4、右列 X=9..10）各扣入 1 块棕黄 2×1 球头支耳砖，确保球头朝正前方（▲ 吊臂开口前端）伸出，后续第 39 步将在此挂载白色液压推杆。",
+      "placeIds": [
+        "s23_tan_ball_2x1_1",
+        "s23_tan_ball_2x1_2"
+      ]
+    },
+    {
+      "title": "砌筑左右侧墙前段棕黄护甲",
+      "instruction": "紧接球头支耳后方（层 L=4，行 Z=4..6）：左壁列 X=3..4 纵向扣 1 块 2×3 棕黄平板；右壁贴着侧凹口先在列 X=9、行 Z=4 放 1 颗 1×1 棕黄板，后方行 Z=5..6 扣入 1 块 2×2 棕黄 L形缺角板（绕过侧凹口锁向列 X=10）。",
+      "placeIds": [
+        "s23_tan_plate_2x3_1",
+        "s23_tan_plate_1x1_1",
+        "s23_tan_corner_2x2_1"
+      ]
+    },
+    {
+      "title": "嵌入左右纯黑侧窗条与内衬板",
+      "instruction": "在层 L=4 中段外沿装入黑色观察窗条：左外沿列 X=3、行 Z=7..10 扣 1 条 1×4 纯黑板，其内侧列 X=4、行 Z=7..9 贴 1 条 1×3 棕黄板；右外沿列 X=10 先在行 Z=7 扣 1 颗 1×1 纯黑板、再接 1 条 1×4 纯黑板（行 Z=8..11），内侧列 X=9、行 Z=7..9 补 1×2 与 1×1 棕黄板。",
+      "placeIds": [
+        "s23_blk_plate_1x4_1",
+        "s23_tan_plate_1x3_1",
+        "s23_blk_plate_1x1_1",
+        "s23_blk_plate_1x4_2",
+        "s23_tan_plate_1x2_1",
+        "s23_tan_plate_1x1_2"
+      ]
+    },
+    {
+      "title": "合围塔台尾端圆弧配重墙",
+      "instruction": "在层 L=4 尾端（行 Z=13..14）：左右两后角（列 X=3..4 与列 X=9..10）各扣 1 块 2×2 棕黄圆角转角砖，中间列 X=5..8 双排错缝扣入 1 条 1×3 棕黄板、1 块 1×2 棕黄板与 1 颗 1×1 棕黄板，围出厚实的弧形配重尾墙。",
+      "placeIds": [
+        "s23_tan_rcorner_2x2_1",
+        "s23_tan_rcorner_2x2_2",
+        "s23_tan_plate_1x3_2",
+        "s23_tan_plate_1x1_3",
+        "s23_tan_plate_1x2_2"
+      ]
+    }
+  ]
+}

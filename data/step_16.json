@@ -1,0 +1,313 @@
+{
+  "step": 16,
+  "title": "车顶前段天窗雷达小斜坡与细节",
+  "phaseName": "PHASE 02 // 驾驶舱与车体封顶",
+  "summary": "在驾驶舱顶部（行 Z=6..12, 列 X=4..11, 层 L=10..11）用 4 块 L 形缺角板围出中央雷达天窗框，加装 4 颗小斜坡护角、5 条光面装甲与左侧传感器底座。",
+  "zone": "chassis",
+  "gridSize": {
+    "w": 16,
+    "d": 36
+  },
+  "frontLabel": "▲ 车头前端",
+  "rearLabel": "车尾后端 ▼",
+  "flipBottom": false,
+  "bom": [
+    {
+      "key": "blk_plate_1x1",
+      "name": "纯黑 1×1 平板",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 1,
+      "qty": 1
+    },
+    {
+      "key": "blk_plate_1x2",
+      "name": "纯黑 1×2 平板",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 2,
+      "qty": 2
+    },
+    {
+      "key": "blk_slope_1x2",
+      "name": "纯黑 1×2 斜坡砖",
+      "color": "black",
+      "type": "slope",
+      "w": 1,
+      "d": 2,
+      "qty": 4
+    },
+    {
+      "key": "blk_corner_2x2",
+      "name": "纯黑 2×2 L形缺角板",
+      "color": "black",
+      "type": "corner",
+      "w": 2,
+      "d": 2,
+      "qty": 4
+    },
+    {
+      "key": "blk_tile_1x3",
+      "name": "纯黑 1×3 光面砖",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 3,
+      "qty": 5
+    }
+  ],
+  "placements": [
+    {
+      "id": "s16_blk_plate_1x1_1",
+      "bomKey": "blk_plate_1x1",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 1,
+      "h": 1,
+      "x": 3,
+      "z": 5,
+      "layer": 10,
+      "rot": 0
+    },
+    {
+      "id": "s16_blk_plate_1x2_1",
+      "bomKey": "blk_plate_1x2",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 3,
+      "z": 7,
+      "layer": 10,
+      "rot": 0
+    },
+    {
+      "id": "s16_blk_tile_1x3_1",
+      "bomKey": "blk_tile_1x3",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 5,
+      "z": 5,
+      "layer": 10,
+      "rot": 0
+    },
+    {
+      "id": "s16_blk_tile_1x3_2",
+      "bomKey": "blk_tile_1x3",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 6,
+      "z": 5,
+      "layer": 10,
+      "rot": 0
+    },
+    {
+      "id": "s16_blk_tile_1x3_3",
+      "bomKey": "blk_tile_1x3",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 7,
+      "z": 5,
+      "layer": 10,
+      "rot": 0
+    },
+    {
+      "id": "s16_blk_tile_1x3_4",
+      "bomKey": "blk_tile_1x3",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 5,
+      "z": 8,
+      "layer": 10,
+      "rot": 0
+    },
+    {
+      "id": "s16_blk_tile_1x3_5",
+      "bomKey": "blk_tile_1x3",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 6,
+      "z": 8,
+      "layer": 10,
+      "rot": 0
+    },
+    {
+      "id": "s16_blk_corner_2x2_1",
+      "bomKey": "blk_corner_2x2",
+      "color": "black",
+      "type": "corner",
+      "w": 2,
+      "d": 2,
+      "h": 1,
+      "x": 7,
+      "z": 8,
+      "layer": 10,
+      "rot": 0
+    },
+    {
+      "id": "s16_blk_corner_2x2_2",
+      "bomKey": "blk_corner_2x2",
+      "color": "black",
+      "type": "corner",
+      "w": 2,
+      "d": 2,
+      "h": 1,
+      "x": 9,
+      "z": 8,
+      "layer": 10,
+      "rot": 1
+    },
+    {
+      "id": "s16_blk_corner_2x2_3",
+      "bomKey": "blk_corner_2x2",
+      "color": "black",
+      "type": "corner",
+      "w": 2,
+      "d": 2,
+      "h": 1,
+      "x": 7,
+      "z": 10,
+      "layer": 10,
+      "rot": 3
+    },
+    {
+      "id": "s16_blk_corner_2x2_4",
+      "bomKey": "blk_corner_2x2",
+      "color": "black",
+      "type": "corner",
+      "w": 2,
+      "d": 2,
+      "h": 1,
+      "x": 9,
+      "z": 10,
+      "layer": 10,
+      "rot": 2
+    },
+    {
+      "id": "s16_blk_plate_1x2_2",
+      "bomKey": "blk_plate_1x2",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 8,
+      "z": 9,
+      "layer": 10,
+      "rot": 1
+    },
+    {
+      "id": "s16_blk_slope_1x2_1",
+      "bomKey": "blk_slope_1x2",
+      "color": "black",
+      "type": "slope",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 7,
+      "z": 8,
+      "layer": 11,
+      "rot": 0
+    },
+    {
+      "id": "s16_blk_slope_1x2_2",
+      "bomKey": "blk_slope_1x2",
+      "color": "black",
+      "type": "slope",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 10,
+      "z": 8,
+      "layer": 11,
+      "rot": 0
+    },
+    {
+      "id": "s16_blk_slope_1x2_3",
+      "bomKey": "blk_slope_1x2",
+      "color": "black",
+      "type": "slope",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 7,
+      "z": 10,
+      "layer": 11,
+      "rot": 2
+    },
+    {
+      "id": "s16_blk_slope_1x2_4",
+      "bomKey": "blk_slope_1x2",
+      "color": "black",
+      "type": "slope",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 10,
+      "z": 10,
+      "layer": 11,
+      "rot": 2
+    }
+  ],
+  "microSteps": [
+    {
+      "title": "安装车顶左侧传感器底座",
+      "instruction": "对准第 15 步左前转接板与左边缘（层 L=10，列 X=4）：在行 Z=6 扣入 1 颗 1×1 纯黑平板，后方行 Z=8..9 纵向扣入 1 块 1×2 纯黑平板。",
+      "placeIds": [
+        "s16_blk_plate_1x1_1",
+        "s16_blk_plate_1x2_1"
+      ]
+    },
+    {
+      "title": "铺设车顶前中 5 条光滑导流条",
+      "instruction": "在层 L=10 车顶前中区：先在列 X=6..8、行 Z=6..8 纵向并排铺 3 块 1×3 光面砖组成 3×3 光滑方阵，再在紧后方列 X=6..7、行 Z=9..11 纵向并排铺 2 块 1×3 光面砖。",
+      "placeIds": [
+        "s16_blk_tile_1x3_1",
+        "s16_blk_tile_1x3_2",
+        "s16_blk_tile_1x3_3",
+        "s16_blk_tile_1x3_4",
+        "s16_blk_tile_1x3_5"
+      ]
+    },
+    {
+      "title": "围合中央雷达天窗四角底座",
+      "instruction": "在车顶中后部（层 L=10，列 X=8..11，行 Z=9..12）四角对称扣入 4 块 2×2 L形缺角板，缺口全部朝向中心围成方形天窗框，并在中心空腔行 Z=10 横扣第 2 块 1×2 平板。",
+      "placeIds": [
+        "s16_blk_corner_2x2_1",
+        "s16_blk_corner_2x2_2",
+        "s16_blk_corner_2x2_3",
+        "s16_blk_corner_2x2_4",
+        "s16_blk_plate_1x2_2"
+      ]
+    },
+    {
+      "title": "加装天窗两侧 4 颗雷达小斜坡",
+      "instruction": "升至层 L=11，在天窗框左右外沿（列 X=8 与列 X=11，行 Z=9..12）前段斜面朝前、后段斜面朝后对称扣入 4 颗 1×2 纯黑斜坡砖，中间留出 2 格宽凹槽给第 17 步扣顶盖。",
+      "placeIds": [
+        "s16_blk_slope_1x2_1",
+        "s16_blk_slope_1x2_2",
+        "s16_blk_slope_1x2_3",
+        "s16_blk_slope_1x2_4"
+      ]
+    }
+  ]
+}

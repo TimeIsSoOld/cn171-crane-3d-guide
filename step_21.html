@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>第 21 步 · 【新模块】塔台双层底座与圆形旋转转盘 | CN171-11 3D 逐颗拼装</title>
+<link rel="stylesheet" href="./engine/ueg-builder.css" />
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="top-left">
+      <a class="nav-link-btn" href="./index.html" title="返回 45 步总控大厅">⊞ 总目录</a>
+      <button class="chip-btn" id="btnToggleBom" title="展开/收起本步零件清单">🧱 零件表</button>
+      <span class="step-tag-box" id="stepTagBox">STEP 21 / 45</span>
+      <div class="title-wrap">
+        <h1 id="stepTitleH1">【新模块】塔台双层底座与圆形旋转转盘</h1>
+        <p id="stepPhaseP">PHASE 04 // 吊臂旋转塔台底座</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="chip-btn" id="btnBaseToggle">🧱 底座: 半透明</button>
+      <button class="chip-btn" id="btnGhostMicro">👻 旧小步半透</button>
+      <button class="chip-btn" id="btnReplay">▶ 重播落位</button>
+      <button class="chip-btn amber" id="btnRefImg">🖼️ 原图核对</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- 左侧：本步蓝色零件清单 -->
+    <aside class="bom-panel" id="bomPanel">
+      <div class="panel-head">
+        <span>PARTS BOM // 本步零件表</span>
+        <small id="bomSummary">0种 / 0颗</small>
+      </div>
+      <div class="bom-list" id="bomList"></div>
+    </aside>
+
+    <!-- 中间：3D 逐颗落位舞台 -->
+    <section class="stage-3d" id="stage3d">
+      <canvas id="canvas3d"></canvas>
+      <div class="brick-tooltip" id="brickTooltip"></div>
+
+      <div class="hud-overlay-top">
+        <div class="hud-pill"><span class="dot-cyan"></span><span>青色发光框 = 当前小步要拼的零件（单指旋转 · 双指缩放）</span></div>
+      </div>
+
+      <!-- 原图纸悬浮核对窗 -->
+      <div class="ref-drawer" id="refDrawer">
+        <div class="ref-head">
+          <span>原厂图纸核对 · STEP 21</span>
+          <div style="display:flex;gap:6px;">
+            <button class="chip-btn" id="btnEnhanceRef" style="height:26px;font-size:11px;">☀ 增强清晰度</button>
+            <button class="chip-btn" id="btnCloseRef" style="height:26px;font-size:11px;">✕ 关闭</button>
+          </div>
+        </div>
+        <div class="ref-body">
+          <img id="refStepImg" src="./steps/step_21.jpg" alt="Step 21 原图" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 右侧：当前微步骤口诀 + 2D 俯视网格雷达 + 小步时间轴 -->
+    <aside class="guide-panel">
+      <div class="guide-scroll">
+        <div class="micro-hero" id="microHero"></div>
+
+        <div class="radar-card">
+          <div class="radar-head">
+            <span>📡 2D 俯视网格定位图（1格 = 1凸点）</span>
+            <span style="color:#00d4ff;">青色块 = 当前落位</span>
+          </div>
+          <canvas id="gridMapCanvas"></canvas>
+        </div>
+
+        <div class="radar-card" style="padding-bottom:8px;">
+          <div class="radar-head">
+            <span>📋 本步微步骤拆解列表（点击任意小步切换）</span>
+            <span>共 6 小步</span>
+          </div>
+          <div class="micro-list" id="microTimeline"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="bottom-bar">
+    <button class="big-btn" id="btnPrevMicro">← 上一小步</button>
+    <div class="progress-center">
+      <div class="micro-prog-text" id="microProgText">小步进度 1 / 6</div>
+      <div class="micro-prog-bar"><div class="micro-prog-fill" id="microProgFill"></div></div>
+    </div>
+    <button class="big-btn primary" id="btnNextMicro">下一小步 →</button>
+  </footer>
+</div>
+
+<script>window.STEP_DATA = {"step":21,"title":"【新模块】塔台双层底座与圆形旋转转盘","phaseName":"PHASE 04 // 吊臂旋转塔台底座","summary":"先把拼好的十轮车体放一旁，开始独立拼装吊臂旋转塔台（12×14 专属网格）：底部正中装 4×4 圆形旋转转盘（层 L=0），上方叠合下层（L=1）与带侧边倒斜坡的上层（L=2）「前棕黄+后深灰」复合承重底板。","zone":"turret","gridSize":{"w":12,"d":14},"frontLabel":"▲ 吊臂开口前端","rearLabel":"塔台配重后端 ▼","flipBottom":false,"bom":[{"key":"dg_plate_1x1","name":"深灰 1×1 平板","color":"darkGrey","type":"plate","w":1,"d":1,"qty":1},{"key":"dg_invslope_1x2","name":"深灰 1×2 倒斜坡砖","color":"darkGrey","type":"inv_slope","w":1,"d":2,"qty":8},{"key":"tan_plate_1x2","name":"棕黄 1×2 平板","color":"tan","type":"plate","w":1,"d":2,"qty":1},{"key":"dg_plate_1x2","name":"深灰 1×2 平板","color":"darkGrey","type":"plate","w":1,"d":2,"qty":1},{"key":"tan_tile_2x2","name":"棕黄 2×2 光面砖","color":"tan","type":"tile","w":2,"d":2,"qty":2},{"key":"dg_plate_2x2","name":"深灰 2×2 平板","color":"darkGrey","type":"plate","w":2,"d":2,"qty":1},{"key":"dg_plate_1x3","name":"深灰 1×3 平板","color":"darkGrey","type":"plate","w":1,"d":3,"qty":2},{"key":"tan_plate_1x3","name":"棕黄 1×3 平板","color":"tan","type":"plate","w":1,"d":3,"qty":3},{"key":"tan_plate_1x4","name":"棕黄 1×4 平板","color":"tan","type":"plate","w":1,"d":4,"qty":1},{"key":"dg_plate_2x3","name":"深灰 2×3 平板","color":"darkGrey","type":"plate","w":2,"d":3,"qty":3},{"key":"tan_plate_2x3","name":"棕黄 2×3 平板","color":"tan","type":"plate","w":2,"d":3,"qty":2},{"key":"tan_plate_2x4","name":"棕黄 2×4 平板","color":"tan","type":"plate","w":2,"d":4,"qty":2},{"key":"dg_plate_2x4","name":"深灰 2×4 平板","color":"darkGrey","type":"plate","w":2,"d":4,"qty":1},{"key":"dg_plate_1x6","name":"深灰 1×6 平板","color":"darkGrey","type":"plate","w":1,"d":6,"qty":4},{"key":"tan_plate_1x6","name":"棕黄 1×6 平板","color":"tan","type":"plate","w":1,"d":6,"qty":1},{"key":"dg_plate_2x6","name":"深灰 2×6 平板","color":"darkGrey","type":"plate","w":2,"d":6,"qty":4},{"key":"dg_turntable_4x4","name":"深灰 4×4 圆形旋转转盘","color":"darkGrey","type":"turntable","w":4,"d":4,"qty":1}],"placements":[{"id":"s21_dg_turntable_4x4_1","bomKey":"dg_turntable_4x4","color":"darkGrey","type":"turntable","w":4,"d":4,"h":1,"x":4,"z":5,"layer":0,"rot":0},{"id":"s21_tan_plate_1x6_1","bomKey":"tan_plate_1x6","color":"tan","type":"plate","w":1,"d":6,"h":1,"x":2,"z":0,"layer":1,"rot":1},{"id":"s21_tan_plate_2x4_1","bomKey":"tan_plate_2x4","color":"tan","type":"plate","w":2,"d":4,"h":1,"x":2,"z":1,"layer":1,"rot":1},{"id":"s21_tan_plate_1x4_1","bomKey":"tan_plate_1x4","color":"tan","type":"plate","w":1,"d":4,"h":1,"x":2,"z":3,"layer":1,"rot":1},{"id":"s21_tan_plate_1x3_1","bomKey":"tan_plate_1x3","color":"tan","type":"plate","w":1,"d":3,"h":1,"x":6,"z":1,"layer":1,"rot":0},{"id":"s21_tan_plate_1x3_2","bomKey":"tan_plate_1x3","color":"tan","type":"plate","w":1,"d":3,"h":1,"x":7,"z":1,"layer":1,"rot":0},{"id":"s21_tan_plate_2x4_2","bomKey":"tan_plate_2x4","color":"tan","type":"plate","w":2,"d":4,"h":1,"x":8,"z":0,"layer":1,"rot":0},{"id":"s21_dg_plate_1x6_1","bomKey":"dg_plate_1x6","color":"darkGrey","type":"plate","w":1,"d":6,"h":1,"x":3,"z":4,"layer":1,"rot":1},{"id":"s21_dg_plate_1x6_2","bomKey":"dg_plate_1x6","color":"darkGrey","type":"plate","w":1,"d":6,"h":1,"x":3,"z":5,"layer":1,"rot":0},{"id":"s21_dg_plate_2x6_1","bomKey":"dg_plate_2x6","color":"darkGrey","type":"plate","w":2,"d":6,"h":1,"x":4,"z":5,"layer":1,"rot":0},{"id":"s21_dg_plate_2x6_2","bomKey":"dg_plate_2x6","color":"darkGrey","type":"plate","w":2,"d":6,"h":1,"x":6,"z":5,"layer":1,"rot":0},{"id":"s21_dg_plate_2x3_1","bomKey":"dg_plate_2x3","color":"darkGrey","type":"plate","w":2,"d":3,"h":1,"x":4,"z":11,"layer":1,"rot":1},{"id":"s21_dg_plate_1x2_1","bomKey":"dg_plate_1x2","color":"darkGrey","type":"plate","w":1,"d":2,"h":1,"x":7,"z":11,"layer":1,"rot":0},{"id":"s21_tan_tile_2x2_1","bomKey":"tan_tile_2x2","color":"tan","type":"tile","w":2,"d":2,"h":1,"x":2,"z":0,"layer":2,"rot":0},{"id":"s21_tan_tile_2x2_2","bomKey":"tan_tile_2x2","color":"tan","type":"tile","w":2,"d":2,"h":1,"x":8,"z":0,"layer":2,"rot":0},{"id":"s21_tan_plate_2x3_1","bomKey":"tan_plate_2x3","color":"tan","type":"plate","w":2,"d":3,"h":1,"x":2,"z":2,"layer":2,"rot":0},{"id":"s21_tan_plate_2x3_2","bomKey":"tan_plate_2x3","color":"tan","type":"plate","w":2,"d":3,"h":1,"x":4,"z":0,"layer":2,"rot":0},{"id":"s21_tan_plate_1x3_3","bomKey":"tan_plate_1x3","color":"tan","type":"plate","w":1,"d":3,"h":1,"x":6,"z":0,"layer":2,"rot":0},{"id":"s21_tan_plate_1x2_1","bomKey":"tan_plate_1x2","color":"tan","type":"plate","w":1,"d":2,"h":1,"x":7,"z":0,"layer":2,"rot":0},{"id":"s21_dg_plate_1x3_1","bomKey":"dg_plate_1x3","color":"darkGrey","type":"plate","w":1,"d":3,"h":1,"x":7,"z":2,"layer":2,"rot":1},{"id":"s21_dg_plate_2x3_2","bomKey":"dg_plate_2x3","color":"darkGrey","type":"plate","w":2,"d":3,"h":1,"x":4,"z":3,"layer":2,"rot":1},{"id":"s21_dg_plate_2x2_1","bomKey":"dg_plate_2x2","color":"darkGrey","type":"plate","w":2,"d":2,"h":1,"x":7,"z":3,"layer":2,"rot":0},{"id":"s21_dg_invslope_1x2_1","bomKey":"dg_invslope_1x2","color":"darkGrey","type":"inv_slope","w":1,"d":2,"h":1,"x":2,"z":5,"layer":2,"rot":3},{"id":"s21_dg_invslope_1x2_2","bomKey":"dg_invslope_1x2","color":"darkGrey","type":"inv_slope","w":1,"d":2,"h":1,"x":2,"z":6,"layer":2,"rot":3},{"id":"s21_dg_invslope_1x2_3","bomKey":"dg_invslope_1x2","color":"darkGrey","type":"inv_slope","w":1,"d":2,"h":1,"x":2,"z":7,"layer":2,"rot":3},{"id":"s21_dg_invslope_1x2_4","bomKey":"dg_invslope_1x2","color":"darkGrey","type":"inv_slope","w":1,"d":2,"h":1,"x":2,"z":8,"layer":2,"rot":3},{"id":"s21_dg_invslope_1x2_5","bomKey":"dg_invslope_1x2","color":"darkGrey","type":"inv_slope","w":1,"d":2,"h":1,"x":8,"z":5,"layer":2,"rot":1},{"id":"s21_dg_invslope_1x2_6","bomKey":"dg_invslope_1x2","color":"darkGrey","type":"inv_slope","w":1,"d":2,"h":1,"x":8,"z":6,"layer":2,"rot":1},{"id":"s21_dg_invslope_1x2_7","bomKey":"dg_invslope_1x2","color":"darkGrey","type":"inv_slope","w":1,"d":2,"h":1,"x":8,"z":7,"layer":2,"rot":1},{"id":"s21_dg_invslope_1x2_8","bomKey":"dg_invslope_1x2","color":"darkGrey","type":"inv_slope","w":1,"d":2,"h":1,"x":8,"z":8,"layer":2,"rot":1},{"id":"s21_dg_plate_2x6_3","bomKey":"dg_plate_2x6","color":"darkGrey","type":"plate","w":2,"d":6,"h":1,"x":4,"z":5,"layer":2,"rot":0},{"id":"s21_dg_plate_2x6_4","bomKey":"dg_plate_2x6","color":"darkGrey","type":"plate","w":2,"d":6,"h":1,"x":6,"z":5,"layer":2,"rot":0},{"id":"s21_dg_plate_2x4_1","bomKey":"dg_plate_2x4","color":"darkGrey","type":"plate","w":2,"d":4,"h":1,"x":2,"z":9,"layer":2,"rot":0},{"id":"s21_dg_plate_2x3_3","bomKey":"dg_plate_2x3","color":"darkGrey","type":"plate","w":2,"d":3,"h":1,"x":8,"z":9,"layer":2,"rot":0},{"id":"s21_dg_plate_1x3_2","bomKey":"dg_plate_1x3","color":"darkGrey","type":"plate","w":1,"d":3,"h":1,"x":4,"z":11,"layer":2,"rot":1},{"id":"s21_dg_plate_1x1_1","bomKey":"dg_plate_1x1","color":"darkGrey","type":"plate","w":1,"d":1,"h":1,"x":7,"z":11,"layer":2,"rot":0},{"id":"s21_dg_plate_1x6_3","bomKey":"dg_plate_1x6","color":"darkGrey","type":"plate","w":1,"d":6,"h":1,"x":4,"z":12,"layer":2,"rot":1},{"id":"s21_dg_plate_1x6_4","bomKey":"dg_plate_1x6","color":"darkGrey","type":"plate","w":1,"d":6,"h":1,"x":3,"z":13,"layer":2,"rot":1}],"microSteps":[{"title":"放置塔台底部中心圆形旋转转盘","instruction":"在塔台工作区正中心（层 L=0，列 X=5..8，行 Z=6..9）平放 1 个深灰 4×4 圆形旋转转盘，作为整个吊臂塔台与车体后甲板对接的 360° 旋转轴心。","placeIds":["s21_dg_turntable_4x4_1"]},{"title":"【下层前段】拼装棕黄前探基板 (8×4)","instruction":"在层 L=1 前端（列 X=3..10，行 Z=1..4）：前排左起横放 1×6 棕黄板（列 X=3..8），其后方横放 2×4 与 1×4 棕黄板（列 X=3..6，行 Z=2..4），中间列 X=7、8 各竖放 1 条 1×3 棕黄板，最右侧列 X=9..10 竖放第 2 块 2×4 棕黄板。","placeIds":["s21_tan_plate_1x6_1","s21_tan_plate_2x4_1","s21_tan_plate_1x4_1","s21_tan_plate_1x3_1","s21_tan_plate_1x3_2","s21_tan_plate_2x4_2"]},{"title":"【下层中后段】锁紧转盘上方深灰承重基板","instruction":"仍在层 L=1，紧接棕黄前段后方（行 Z=5..13）：先在行 Z=5 列 X=4..9 横扣 1 条 1×6 深灰板，正中转盘上方纵向并排扣 2 块 2×6 深灰大板（列 X=5..8，行 Z=6..11）与左侧 1 条 1×6 深灰板（列 X=4），尾端行 Z=12..13 用 2×3 与 1×2 深灰板收口。","placeIds":["s21_dg_plate_1x6_1","s21_dg_plate_1x6_2","s21_dg_plate_2x6_1","s21_dg_plate_2x6_2","s21_dg_plate_2x3_1","s21_dg_plate_1x2_1"]},{"title":"【上层前段】压缝扣合棕黄前甲板与两角光面阶梯","instruction":"升至层 L=2 前端（列 X=3..10，行 Z=1..5）：左右最前两角（列 X=3..4 与 X=9..10，行 Z=1..2）各扣 1 块 2×2 棕黄光面砖；左后侧（列 X=3..4，行 Z=3..5）扣 1 块 2×3 棕黄板，中央（列 X=5..8，行 Z=1..3）依次填满 2×3、1×3 与 1×2 棕黄平板，将上下两层前段跨缝锁死。","placeIds":["s21_tan_tile_2x2_1","s21_tan_tile_2x2_2","s21_tan_plate_2x3_1","s21_tan_plate_2x3_2","s21_tan_plate_1x3_3","s21_tan_plate_1x2_1"]},{"title":"【上层侧翼】安装左右 8 颗外悬倒斜坡底边砖","instruction":"在层 L=2 中段左右外侧（行 Z=6..9）：左侧列 X=3..4 扣入 4 颗深灰 1×2 倒斜坡砖（底面斜角朝左外悬），右侧列 X=9..10 对称扣入 4 颗深灰 1×2 倒斜坡砖（底面斜角朝右外悬）；右前侧凹口（列 X=10，行 Z=4..5）内侧补齐 1×3、2×3 与 2×2 深灰平板。","placeIds":["s21_dg_plate_1x3_1","s21_dg_plate_2x3_2","s21_dg_plate_2x2_1","s21_dg_invslope_1x2_1","s21_dg_invslope_1x2_2","s21_dg_invslope_1x2_3","s21_dg_invslope_1x2_4","s21_dg_invslope_1x2_5","s21_dg_invslope_1x2_6","s21_dg_invslope_1x2_7","s21_dg_invslope_1x2_8"]},{"title":"【上层后段】铺满深灰主甲板并压实双层底座","instruction":"在层 L=2 中后部（行 Z=6..14）：中央列 X=5..8 并排压入 2 块 2×6 深灰大板，左后侧扣 1 块 2×4 深灰板（列 X=3..4，行 Z=10..13），右后侧扣 1 块 2×3 深灰板（列 X=9..10，行 Z=10..12），行 Z=12 中缝补 1×3 与 1×1 深灰板，尾端行 Z=13..14 横扣 2 条 1×6 深灰长板收出尾部倒角轮廓。","placeIds":["s21_dg_plate_2x6_3","s21_dg_plate_2x6_4","s21_dg_plate_2x4_1","s21_dg_plate_2x3_3","s21_dg_plate_1x3_2","s21_dg_plate_1x1_1","s21_dg_plate_1x6_3","s21_dg_plate_1x6_4"]}],"basePlacements":[]};</script>
+<script src="./three.min.js"></script>
+<script src="./OrbitControls.js"></script>
+<script src="./engine/ueg-builder.js"></script>
+</body>
+</html>

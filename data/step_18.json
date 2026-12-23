@@ -1,0 +1,350 @@
+{
+  "step": 18,
+  "title": "车头重型弧形防撞杠",
+  "phaseName": "PHASE 03 // 防撞杠与 5 轴 10 轮",
+  "summary": "按黄框先单独拼出宽 13 格、深 3 格的纯黑弧形重型前防撞杠（9×3 底板层 + 两侧各 3 块弧形护角与中部光面装甲层），再整体居中扣合到车头最前端（行 Z=1..3, 列 X=2..14, 层 L=2..3）。",
+  "zone": "chassis",
+  "gridSize": {
+    "w": 16,
+    "d": 36
+  },
+  "frontLabel": "▲ 车头前端",
+  "rearLabel": "车尾后端 ▼",
+  "flipBottom": false,
+  "bom": [
+    {
+      "key": "blk_tile_1x3",
+      "name": "纯黑 1×3 光面砖",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 3,
+      "qty": 3
+    },
+    {
+      "key": "blk_plate_1x3",
+      "name": "纯黑 1×3 平板",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 3,
+      "qty": 5
+    },
+    {
+      "key": "blk_curve_1x3",
+      "name": "纯黑 1×3 弧形斜坡砖",
+      "color": "black",
+      "type": "curve",
+      "w": 1,
+      "d": 3,
+      "qty": 6
+    },
+    {
+      "key": "blk_tile_1x4",
+      "name": "纯黑 1×4 光面砖",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 4,
+      "qty": 1
+    },
+    {
+      "key": "blk_plate_2x3",
+      "name": "纯黑 2×3 平板",
+      "color": "black",
+      "type": "plate",
+      "w": 2,
+      "d": 3,
+      "qty": 2
+    },
+    {
+      "key": "blk_tile_2x4",
+      "name": "纯黑 2×4 光面砖",
+      "color": "black",
+      "type": "tile",
+      "w": 2,
+      "d": 4,
+      "qty": 1
+    }
+  ],
+  "placements": [
+    {
+      "id": "s18_blk_plate_2x3_1",
+      "bomKey": "blk_plate_2x3",
+      "color": "black",
+      "type": "plate",
+      "w": 2,
+      "d": 3,
+      "h": 1,
+      "x": 3,
+      "z": 0,
+      "layer": 2,
+      "rot": 0
+    },
+    {
+      "id": "s18_blk_plate_1x3_1",
+      "bomKey": "blk_plate_1x3",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 5,
+      "z": 0,
+      "layer": 2,
+      "rot": 0
+    },
+    {
+      "id": "s18_blk_plate_1x3_2",
+      "bomKey": "blk_plate_1x3",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 6,
+      "z": 0,
+      "layer": 2,
+      "rot": 0
+    },
+    {
+      "id": "s18_blk_plate_1x3_3",
+      "bomKey": "blk_plate_1x3",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 7,
+      "z": 0,
+      "layer": 2,
+      "rot": 0
+    },
+    {
+      "id": "s18_blk_plate_1x3_4",
+      "bomKey": "blk_plate_1x3",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 8,
+      "z": 0,
+      "layer": 2,
+      "rot": 0
+    },
+    {
+      "id": "s18_blk_plate_1x3_5",
+      "bomKey": "blk_plate_1x3",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 9,
+      "z": 0,
+      "layer": 2,
+      "rot": 0
+    },
+    {
+      "id": "s18_blk_plate_2x3_2",
+      "bomKey": "blk_plate_2x3",
+      "color": "black",
+      "type": "plate",
+      "w": 2,
+      "d": 3,
+      "h": 1,
+      "x": 10,
+      "z": 0,
+      "layer": 2,
+      "rot": 0
+    },
+    {
+      "id": "s18_blk_tile_2x4_1",
+      "bomKey": "blk_tile_2x4",
+      "color": "black",
+      "type": "tile",
+      "w": 2,
+      "d": 4,
+      "h": 1,
+      "x": 4,
+      "z": 0,
+      "layer": 3,
+      "rot": 1
+    },
+    {
+      "id": "s18_blk_tile_1x3_1",
+      "bomKey": "blk_tile_1x3",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 8,
+      "z": 0,
+      "layer": 3,
+      "rot": 1
+    },
+    {
+      "id": "s18_blk_tile_1x3_2",
+      "bomKey": "blk_tile_1x3",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 8,
+      "z": 1,
+      "layer": 3,
+      "rot": 1
+    },
+    {
+      "id": "s18_blk_tile_1x3_3",
+      "bomKey": "blk_tile_1x3",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 4,
+      "z": 2,
+      "layer": 3,
+      "rot": 1
+    },
+    {
+      "id": "s18_blk_tile_1x4_1",
+      "bomKey": "blk_tile_1x4",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 4,
+      "h": 1,
+      "x": 7,
+      "z": 2,
+      "layer": 3,
+      "rot": 1
+    },
+    {
+      "id": "s18_blk_curve_1x3_1",
+      "bomKey": "blk_curve_1x3",
+      "color": "black",
+      "type": "curve",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 1,
+      "z": 0,
+      "layer": 3,
+      "rot": 3
+    },
+    {
+      "id": "s18_blk_curve_1x3_2",
+      "bomKey": "blk_curve_1x3",
+      "color": "black",
+      "type": "curve",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 1,
+      "z": 1,
+      "layer": 3,
+      "rot": 3
+    },
+    {
+      "id": "s18_blk_curve_1x3_3",
+      "bomKey": "blk_curve_1x3",
+      "color": "black",
+      "type": "curve",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 1,
+      "z": 2,
+      "layer": 3,
+      "rot": 3
+    },
+    {
+      "id": "s18_blk_curve_1x3_4",
+      "bomKey": "blk_curve_1x3",
+      "color": "black",
+      "type": "curve",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 11,
+      "z": 0,
+      "layer": 3,
+      "rot": 1
+    },
+    {
+      "id": "s18_blk_curve_1x3_5",
+      "bomKey": "blk_curve_1x3",
+      "color": "black",
+      "type": "curve",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 11,
+      "z": 1,
+      "layer": 3,
+      "rot": 1
+    },
+    {
+      "id": "s18_blk_curve_1x3_6",
+      "bomKey": "blk_curve_1x3",
+      "color": "black",
+      "type": "curve",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 11,
+      "z": 2,
+      "layer": 3,
+      "rot": 1
+    }
+  ],
+  "microSteps": [
+    {
+      "title": "【黄框底板】排布防撞杠 9×3 核心基板",
+      "instruction": "在车头最前端行 Z=1..3、层 L=2：左右两端（列 X=4..5 与列 X=11..12）各纵向放 1 块 2×3 平板，中间列 X=6..10 纵向紧密并排摆入 5 块 1×3 平板，组成 9 格宽 × 3 格深的底板。",
+      "placeIds": [
+        "s18_blk_plate_2x3_1",
+        "s18_blk_plate_1x3_1",
+        "s18_blk_plate_1x3_2",
+        "s18_blk_plate_1x3_3",
+        "s18_blk_plate_1x3_4",
+        "s18_blk_plate_1x3_5",
+        "s18_blk_plate_2x3_2"
+      ]
+    },
+    {
+      "title": "【黄框中段】压缝铺设防撞杠正面光面装甲",
+      "instruction": "升至层 L=3 中部（列 X=5..11，行 Z=1..3）：左前铺 1 块 2×4 光面砖（列 X=5..8，行 Z=1..2），右前上下并排铺 2 块 1×3 光面砖（列 X=9..11，行 Z=1..2）；后排错缝铺 1 块 1×3 光面砖（列 X=5..7）与 1 块 1×4 光面砖（列 X=8..11），将底板牢牢锁为一体。",
+      "placeIds": [
+        "s18_blk_tile_2x4_1",
+        "s18_blk_tile_1x3_1",
+        "s18_blk_tile_1x3_2",
+        "s18_blk_tile_1x3_3",
+        "s18_blk_tile_1x4_1"
+      ]
+    },
+    {
+      "title": "【黄框左翼】扣装左端 3 联弧形护角",
+      "instruction": "在防撞杠左端（层 L=3，列 X=2..4，行 Z=1..3）横向并排扣入 3 块 1×3 弧形斜坡砖，弧面朝左外侧倾斜下垂，内侧 1 格紧咬在底板左沿上。",
+      "placeIds": [
+        "s18_blk_curve_1x3_1",
+        "s18_blk_curve_1x3_2",
+        "s18_blk_curve_1x3_3"
+      ]
+    },
+    {
+      "title": "【黄框右翼】扣装右端 3 联弧形护角并合体",
+      "instruction": "在防撞杠右端（层 L=3，列 X=12..14，行 Z=1..3）对称横向扣入另外 3 块 1×3 弧形斜坡砖（弧面朝右外侧倾斜），将整条防撞杠居中扣紧在车头前下沿接口。",
+      "placeIds": [
+        "s18_blk_curve_1x3_4",
+        "s18_blk_curve_1x3_5",
+        "s18_blk_curve_1x3_6"
+      ]
+    }
+  ]
+}

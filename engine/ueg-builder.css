@@ -1,0 +1,398 @@
+:root {
+  --bg: #040810;
+  --grid-line: rgba(0, 212, 255, 0.05);
+  --panel: rgba(9, 16, 28, 0.88);
+  --panel-2: rgba(15, 26, 44, 0.92);
+  --panel-3: rgba(20, 35, 58, 0.78);
+  --border: rgba(0, 212, 255, 0.24);
+  --border-dim: rgba(148, 163, 184, 0.15);
+  --cyan: #00d4ff;
+  --cyan-glow: rgba(0, 212, 255, 0.22);
+  --amber: #f59e0b;
+  --amber-glow: rgba(245, 158, 11, 0.18);
+  --green: #10b981;
+  --green-glow: rgba(16, 185, 129, 0.2);
+  --red: #ef4444;
+  --text: #eef6ff;
+  --muted: #8ca3bf;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body {
+  width: 100%; height: 100%; height: var(--app-h, 100dvh); overflow: hidden;
+  background: var(--bg); color: var(--text); font-family: var(--sans);
+  user-select: none; -webkit-user-select: none; touch-action: manipulation;
+  position: fixed; inset: 0;
+}
+
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    radial-gradient(ellipse at 50% 0%, rgba(0, 212, 255, 0.12), transparent 65%);
+  background-size: 26px 26px, 26px 26px, 100% 100%;
+}
+
+.app {
+  position: relative; z-index: 1; display: flex; flex-direction: column;
+  width: 100%; height: 100%; padding-top: var(--safe-t); padding-bottom: var(--safe-b);
+}
+
+/* 顶部科幻战术导航栏 */
+.topbar {
+  height: 56px; flex-shrink: 0;
+  background: linear-gradient(180deg, rgba(10, 18, 32, 0.96), rgba(6, 11, 20, 0.92));
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 14px; gap: 10px; position: relative;
+}
+.topbar::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent); opacity: 0.6;
+}
+
+.top-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.nav-link-btn {
+  height: 38px; padding: 0 12px; border-radius: 8px;
+  background: var(--panel-2); border: 1px solid var(--border);
+  color: var(--cyan); font-size: 12.5px; font-weight: 700; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+  transition: all 0.15s; flex-shrink: 0;
+}
+.nav-link-btn:hover { background: var(--cyan-glow); box-shadow: 0 0 14px var(--cyan-glow); color: #fff; }
+
+.step-tag-box {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(245, 158, 11, 0.06));
+  border: 1px solid rgba(245, 158, 11, 0.6); color: #fbbf24;
+  font-family: var(--mono); font-weight: 800; font-size: 12px;
+  padding: 4px 10px; letter-spacing: 0.8px; flex-shrink: 0;
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+}
+.title-wrap { min-width: 0; }
+.title-wrap h1 { font-size: 14.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.title-wrap p { font-family: var(--mono); font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.top-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+.chip-btn {
+  height: 36px; padding: 0 11px; border-radius: 7px;
+  background: var(--panel-2); border: 1px solid var(--border-dim);
+  color: #dbeafe; font-size: 12px; font-weight: 600; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s;
+  white-space: nowrap;
+}
+.chip-btn:hover { border-color: var(--cyan); color: #fff; }
+.chip-btn.active { background: var(--cyan-glow); border-color: var(--cyan); color: var(--cyan); }
+.chip-btn.amber { border-color: rgba(245, 158, 11, 0.5); color: #fbbf24; background: var(--amber-glow); }
+
+/* 主工作区：左零件清单 | 中 3D 逐块拼装视口 | 右微步骤指导+2D俯视网格雷达 */
+.workspace {
+  flex: 1; display: flex;
+  overflow: hidden; min-height: 0; position: relative;
+}
+
+/* 左侧：本步蓝色零件清单 (BOM) */
+.bom-panel {
+  width: 276px; min-width: 276px; flex-shrink: 0;
+  background: var(--panel); border-right: 1px solid var(--border);
+  display: flex; flex-direction: column; overflow: hidden; min-height: 0;
+  z-index: 28; transition: margin-left 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bom-panel.collapsed { margin-left: -276px; }
+
+/* 平板抽屉打开时的遮罩 */
+.bom-backdrop {
+  display: none; position: absolute; inset: 0; background: rgba(2, 6, 14, 0.55);
+  backdrop-filter: blur(2px); z-index: 25;
+}
+.bom-backdrop.show { display: block; }
+.panel-head {
+  padding: 11px 13px; border-bottom: 1px solid var(--border-dim);
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(6, 12, 22, 0.75);
+}
+.panel-head span { font-family: var(--mono); font-size: 11px; font-weight: 800; color: var(--cyan); letter-spacing: 0.6px; }
+.panel-head small { font-family: var(--mono); font-size: 11px; color: var(--green); font-weight: 700; }
+
+.bom-list {
+  flex: 1; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 6px;
+  -webkit-overflow-scrolling: touch;
+}
+.bom-item {
+  display: flex; align-items: center; gap: 9px; padding: 6px 9px;
+  background: rgba(16, 28, 46, 0.58); border: 1px solid var(--border-dim);
+  border-radius: 8px; font-size: 12px; transition: all 0.15s; cursor: pointer;
+}
+.bom-item.active-part {
+  background: rgba(0, 212, 255, 0.16); border-color: var(--cyan);
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.18);
+}
+.bom-item.placed-part { opacity: 0.55; border-color: rgba(16, 185, 129, 0.35); }
+.bom-thumb {
+  width: 46px; height: 46px; border-radius: 7px; flex-shrink: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(28, 46, 74, 0.9), rgba(6, 12, 22, 0.95));
+  border: 1px solid rgba(0, 212, 255, 0.22);
+  display: inline-flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.bom-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.bom-swatch {
+  width: 22px; height: 22px; border-radius: 5px; flex-shrink: 0;
+  border: 1px solid rgba(255,255,255,0.3); position: relative;
+  box-shadow: inset 0 2px 4px rgba(255,255,255,0.22);
+}
+.bom-info { flex: 1; min-width: 0; }
+.bom-name { font-weight: 700; color: #f1f5f9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bom-spec { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+.bom-qty {
+  font-family: var(--mono); font-size: 13px; font-weight: 800; color: var(--amber);
+  background: rgba(245, 158, 11, 0.14); padding: 2px 7px; border-radius: 5px;
+}
+.bom-item.placed-part .bom-qty { color: var(--green); background: var(--green-glow); }
+
+/* 中间：3D 全息逐颗拼装舞台 */
+.stage-3d {
+  flex: 1; min-width: 0; min-height: 0;
+  position: relative; overflow: hidden; touch-action: none;
+  background: radial-gradient(circle at 50% 42%, #102038 0%, #040810 80%);
+}
+#canvas3d { width: 100%; height: 100%; display: block; }
+
+.hud-overlay-top {
+  position: absolute; top: 12px; left: 12px; right: 12px; pointer-events: none;
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap;
+}
+.layer-ctrl-box {
+  pointer-events: auto;
+  background: rgba(6, 12, 22, 0.88);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid rgba(239, 68, 68, 0.48); border-radius: 9px;
+  padding: 6px 11px; display: inline-flex; align-items: center; gap: 9px;
+  font-size: 11.5px; color: #fecaca;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+.layer-ctrl-box input[type="range"] {
+  width: 96px; accent-color: #ef4444; cursor: pointer;
+}
+.layer-toggle-btn {
+  height: 26px; padding: 0 9px; border-radius: 6px; border: 1px solid rgba(239, 68, 68, 0.65);
+  background: rgba(239, 68, 68, 0.2); color: #fca5a5; font-size: 11px; font-weight: 700;
+  cursor: pointer; white-space: nowrap;
+}
+.layer-toggle-btn.active {
+  background: #ef4444; color: #fff; box-shadow: 0 0 12px rgba(239, 68, 68, 0.6);
+}
+.hud-pill {
+  pointer-events: auto;
+  background: rgba(6, 12, 22, 0.84);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border: 1px solid var(--border); border-radius: 8px;
+  padding: 6px 11px; font-size: 12px; color: #e2e8f0;
+  display: inline-flex; align-items: center; gap: 7px;
+}
+.dot-cyan { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+
+/* 3D 悬停零件提示 */
+.brick-tooltip {
+  position: absolute; pointer-events: none; display: none; z-index: 30;
+  background: rgba(4, 10, 20, 0.94); border: 1px solid var(--cyan);
+  border-radius: 8px; padding: 7px 11px; font-size: 12px; color: #fff;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.65); white-space: nowrap;
+}
+.brick-tooltip strong { color: var(--cyan); display: block; margin-bottom: 2px; }
+.brick-tooltip span { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+
+/* 原图纸悬浮对照窗 */
+.ref-drawer {
+  position: absolute; right: 12px; top: 54px; width: min(440px, 88%); max-height: calc(100% - 70px);
+  background: rgba(6, 12, 22, 0.95); border: 1px solid var(--amber); border-radius: 11px;
+  box-shadow: 0 18px 48px rgba(0,0,0,0.75); display: none; flex-direction: column; overflow: hidden; z-index: 35;
+}
+.ref-drawer.open { display: flex; }
+.ref-head {
+  padding: 8px 12px; border-bottom: 1px solid var(--border-dim);
+  display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; color: #fbbf24;
+}
+.ref-body { overflow: auto; padding: 8px; background: #02050a; text-align: center; -webkit-overflow-scrolling: touch; }
+.ref-body img { max-width: 100%; height: auto; border-radius: 6px; transition: filter 0.2s; }
+.ref-body img.enhanced { filter: contrast(1.25) brightness(1.08); }
+
+/* 右侧：当前微步骤特写 + 2D 俯视网格定位图 + 口诀指导 */
+.guide-panel {
+  width: 365px; min-width: 365px; flex-shrink: 0;
+  background: var(--panel); border-left: 1px solid var(--border);
+  display: flex; flex-direction: column; overflow: hidden; min-height: 0;
+}
+.guide-scroll {
+  flex: 1; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 11px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 当前微步骤大卡 */
+.micro-hero {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.14), rgba(12, 24, 44, 0.92));
+  border: 1px solid var(--cyan); border-radius: 10px; padding: 12px; position: relative;
+  box-shadow: inset 0 0 22px rgba(0, 212, 255, 0.08);
+}
+.micro-badge-row {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;
+  font-family: var(--mono); font-size: 11px; color: var(--cyan); font-weight: 800;
+}
+.micro-title { font-size: 15.5px; font-weight: 800; color: #fff; line-height: 1.35; margin-bottom: 6px; }
+.micro-instruction { font-size: 13px; color: #dbeafe; line-height: 1.6; }
+
+/* 当前要拿的零件列表 */
+.pick-box {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px;
+}
+.pick-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(5, 11, 22, 0.88); border: 1px solid rgba(0, 212, 255, 0.45);
+  padding: 4px 10px 4px 5px; border-radius: 8px; font-size: 12.5px; font-weight: 700; color: #fff;
+}
+.pick-thumb {
+  width: 32px; height: 32px; border-radius: 5px;
+  background: radial-gradient(circle at 50% 45%, rgba(28, 46, 74, 0.9), rgba(6, 12, 22, 0.95));
+  border: 1px solid rgba(0, 212, 255, 0.25); object-fit: contain; flex-shrink: 0;
+}
+.pick-pill strong { color: var(--amber); font-family: var(--mono); font-size: 13.5px; }
+
+/* 2D 俯视网格坐标雷达图（救命神器：直接数第几行第几列！） */
+.radar-card {
+  background: rgba(8, 15, 27, 0.85); border: 1px solid var(--border-dim);
+  border-radius: 10px; padding: 10px 12px;
+}
+.radar-head {
+  display: flex; align-items: center; justify-content: space-between;
+  font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 7px;
+}
+#gridMapCanvas {
+  width: 100%; height: 175px; display: block; background: #050a14;
+  border: 1px solid rgba(0, 212, 255, 0.2); border-radius: 7px;
+}
+
+/* 微步骤时间轴列表 */
+.micro-list { display: flex; flex-direction: column; gap: 5px; }
+.micro-row {
+  display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+  background: rgba(16, 27, 45, 0.55); border: 1px solid transparent;
+  border-radius: 7px; cursor: pointer; font-size: 12px; color: #cbd5e1;
+  transition: all 0.14s;
+}
+.micro-row:hover { background: rgba(0, 212, 255, 0.08); }
+.micro-row.current {
+  background: rgba(0, 212, 255, 0.16); border-color: var(--cyan); color: #fff; font-weight: 700;
+}
+.micro-row.done { color: var(--muted); }
+.m-idx {
+  font-family: var(--mono); font-size: 11px; font-weight: 800;
+  min-width: 42px; padding: 2px 6px; border-radius: 4px; text-align: center;
+  background: #1a2639; color: #94a3b8;
+}
+.micro-row.current .m-idx { background: var(--cyan); color: #02131f; }
+.micro-row.done .m-idx { background: var(--green-glow); color: var(--green); }
+
+/* 底部 iPad 大触控操作栏 */
+.bottom-bar {
+  height: 64px; flex-shrink: 0;
+  background: rgba(6, 11, 20, 0.96); border-top: 1px solid var(--border);
+  padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.big-btn {
+  height: 46px; padding: 0 18px; border-radius: 10px;
+  background: var(--panel-2); border: 1px solid var(--border-dim);
+  color: #fff; font-size: 14px; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  transition: all 0.14s; text-decoration: none; white-space: nowrap;
+}
+.big-btn:hover:not(:disabled) { border-color: var(--cyan); background: var(--cyan-glow); }
+.big-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.big-btn.primary {
+  background: linear-gradient(135deg, #00d4ff, #0284c7); color: #02131f;
+  border-color: #38bdf8; font-weight: 800; min-width: 156px;
+  box-shadow: 0 4px 18px rgba(0, 212, 255, 0.28);
+}
+.big-btn.next-file {
+  background: linear-gradient(135deg, #10b981, #059669); color: #022c22;
+  border-color: #34d399; font-weight: 800;
+}
+
+.progress-center {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1; max-width: 320px;
+}
+.micro-prog-text { font-family: var(--mono); font-size: 12.5px; font-weight: 800; color: #fff; }
+.micro-prog-bar { width: 100%; height: 7px; background: #0c1626; border-radius: 99px; overflow: hidden; border: 1px solid var(--border-dim); }
+.micro-prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--cyan), var(--green)); transition: width 0.22s; }
+
+/* ==================== iPad 横屏 & 竖屏原生级自适应（含 iPad Pro 2017 10.5" 834x1112 & 12.9" 1024x1366） ==================== */
+/* 平板横屏及以下 (<= 1366px 或任意竖屏)：零件表改为默认收起的悬浮抽屉，绝不挤压或遮挡 3D 视口 */
+@media (max-width: 1366px), (orientation: portrait) {
+  .bom-panel {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 290px; min-width: 290px;
+    margin-left: 0 !important;
+    transform: translateX(-105%);
+    background: rgba(8, 15, 28, 0.96);
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    box-shadow: 18px 0 48px rgba(0, 0, 0, 0.75);
+  }
+  .bom-panel.drawer-open { transform: translateX(0); }
+  .title-wrap p { display: none; }
+  .guide-panel { width: 325px; min-width: 325px; }
+}
+
+/* iPad Pro 10.5" 横屏 (1112x834) 紧凑高度优化 */
+@media (max-height: 860px) and (orientation: landscape) {
+  .topbar { height: 48px; }
+  .bottom-bar { height: 56px; padding: 6px 12px; }
+  .big-btn { height: 42px; }
+  #gridMapCanvas { height: 140px; }
+}
+
+/* iPad Pro 2017 12.9" 竖屏 (1024x1366)、10.5" 竖屏 (834x1112) 及宽度 <= 1080px：黄金上下布局！ */
+@media (orientation: portrait), (max-width: 1080px) {
+  .topbar { height: 52px; padding: 0 10px; gap: 6px; }
+  .step-tag-box { padding: 3px 7px; font-size: 11px; }
+  .title-wrap h1 { font-size: 13.5px; }
+  .chip-btn, .nav-link-btn { height: 34px; padding: 0 9px; font-size: 11.5px; }
+
+  .workspace { flex-direction: column; }
+  .stage-3d { flex: 1.3; width: 100%; min-height: 320px; }
+  .guide-panel {
+    flex: 0.95; width: 100%; min-width: 0;
+    border-left: none; border-top: 1px solid var(--border);
+  }
+  .guide-scroll {
+    display: grid; grid-template-columns: 1.05fr 0.95fr; grid-template-rows: auto 1fr;
+    gap: 10px; padding: 10px 12px; align-items: start;
+  }
+  .micro-hero { grid-column: 1; grid-row: 1 / span 2; height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .guide-scroll > .radar-card:nth-of-type(2) { grid-column: 2; grid-row: 1; }
+  .guide-scroll > .radar-card:nth-of-type(3) { grid-column: 2; grid-row: 2; max-height: 210px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  #gridMapCanvas { height: 138px; }
+  .bottom-bar { height: 60px; padding: 6px 12px; }
+  .big-btn { height: 44px; padding: 0 15px; font-size: 13.5px; }
+}
+
+/* iPad Pro 2017 10.5" 竖屏 (834px 宽) 顶栏防溢出精简 */
+@media (max-width: 880px) {
+  .step-tag-box { display: none; }
+  .top-left { gap: 6px; }
+  .top-actions { gap: 4px; }
+  .chip-btn, .nav-link-btn { padding: 0 8px; font-size: 11px; }
+  .title-wrap h1 { max-width: 170px; font-size: 13px; }
+  .hud-pill { font-size: 11px; padding: 4px 8px; }
+  .guide-scroll > .radar-card:nth-of-type(3) { max-height: 175px; }
+}
+
+/* 手机 / 极窄竖屏 (<= 680px)：下方恢复单列纵向滚动 */
+@media (max-width: 680px) {
+  .title-wrap { display: none; }
+  .guide-scroll { display: flex; flex-direction: column; }
+  .micro-hero { height: auto; overflow: visible; }
+  .guide-scroll > .radar-card:nth-of-type(3) { max-height: none; }
+  .big-btn { padding: 0 11px; font-size: 12.5px; }
+  .big-btn.primary { min-width: 118px; }
+}

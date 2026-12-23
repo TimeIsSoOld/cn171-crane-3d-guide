@@ -1,0 +1,121 @@
+{
+  "step": 33,
+  "title": "主吊臂外筒顶端深棕收口环与光面压边（外筒完工）",
+  "phaseName": "PHASE 05 // 主吊臂外筒与伸缩内臂",
+  "summary": "在主吊臂外筒最顶端（L=24..25）装上 3 块深棕 1×4 平板与 2 块深棕 1×4 光面压条，预留前端臂口卡位，主吊臂外筒独立模块完工！",
+  "zone": "boom_tower",
+  "gridSize": {
+    "w": 10,
+    "d": 10
+  },
+  "frontLabel": "▲ U型开口朝前",
+  "rearLabel": "U型封背朝后 ▼",
+  "flipBottom": false,
+  "bom": [
+    {
+      "key": "s33_dtan_t1x4",
+      "color": "darkTan",
+      "type": "tile",
+      "w": 1,
+      "d": 4,
+      "qty": 2,
+      "name": "深棕 1×4 光面砖"
+    },
+    {
+      "key": "s33_dtan_p1x4",
+      "color": "darkTan",
+      "type": "plate",
+      "w": 1,
+      "d": 4,
+      "qty": 3,
+      "name": "深棕 1×4 平板"
+    }
+  ],
+  "placements": [
+    {
+      "id": "s33_p1",
+      "bomKey": "s33_dtan_p1x4",
+      "color": "darkTan",
+      "type": "plate",
+      "w": 1,
+      "d": 4,
+      "x": 2,
+      "z": 2,
+      "layer": 24,
+      "rot": 0
+    },
+    {
+      "id": "s33_p2",
+      "bomKey": "s33_dtan_p1x4",
+      "color": "darkTan",
+      "type": "plate",
+      "w": 1,
+      "d": 4,
+      "x": 2,
+      "z": 6,
+      "layer": 24,
+      "rot": 1
+    },
+    {
+      "id": "s33_p3",
+      "bomKey": "s33_dtan_p1x4",
+      "color": "darkTan",
+      "type": "plate",
+      "w": 1,
+      "d": 4,
+      "x": 6,
+      "z": 3,
+      "layer": 24,
+      "rot": 0
+    },
+    {
+      "id": "s33_p4",
+      "bomKey": "s33_dtan_t1x4",
+      "color": "darkTan",
+      "type": "tile",
+      "w": 1,
+      "d": 4,
+      "x": 2,
+      "z": 3,
+      "layer": 25,
+      "rot": 0
+    },
+    {
+      "id": "s33_p5",
+      "bomKey": "s33_dtan_t1x4",
+      "color": "darkTan",
+      "type": "tile",
+      "w": 1,
+      "d": 4,
+      "x": 3,
+      "z": 6,
+      "layer": 25,
+      "rot": 1
+    }
+  ],
+  "microSteps": [
+    {
+      "title": "铺装顶端第 24 层左壁与后壁 1×4 平板",
+      "instruction": "在筒顶（L=24）左壁前起（列 X=3，行 Z=3..6）压 1 块深棕 1×4 平板；后背壁左起（行 Z=7，列 X=3..6）横向压第 2 块深棕 1×4 平板。",
+      "placeIds": [
+        "s33_p1",
+        "s33_p2"
+      ]
+    },
+    {
+      "title": "铺装顶端第 24 层右壁 1×4 平板（前尖留空 1 格）",
+      "instruction": "在右壁靠后（列 X=7，行 Z=4..7）纵向压第 3 块深棕 1×4 平板。注意核对原图：右壁最前端尖角（列 X=7，行 Z=3）故意留空 1 颗下层凸点，供第 37 步臂头护箍咬合！",
+      "placeIds": [
+        "s33_p3"
+      ]
+    },
+    {
+      "title": "扣合最顶层 L 形双光面收口条",
+      "instruction": "在最顶层（L=25）：左壁后 4 格（列 X=3，行 Z=4..7）扣 1 块深棕 1×4 光面砖，后背壁右 4 格（行 Z=7，列 X=4..7）横向扣第 2 块深棕 1×4 光面砖拼成 L 形光滑封顶。外筒完工，先放一旁备用！",
+      "placeIds": [
+        "s33_p4",
+        "s33_p5"
+      ]
+    }
+  ]
+}

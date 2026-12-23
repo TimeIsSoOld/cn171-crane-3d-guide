@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>第 37 步 · 核心合体：黑色伸缩内臂穿入棕黄主吊臂外筒 | CN171-11 3D 逐颗拼装</title>
+<link rel="stylesheet" href="./engine/ueg-builder.css" />
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="top-left">
+      <a class="nav-link-btn" href="./index.html" title="返回 45 步总控大厅">⊞ 总目录</a>
+      <button class="chip-btn" id="btnToggleBom" title="展开/收起本步零件清单">🧱 零件表</button>
+      <span class="step-tag-box" id="stepTagBox">STEP 37 / 45</span>
+      <div class="title-wrap">
+        <h1 id="stepTitleH1">核心合体：黑色伸缩内臂穿入棕黄主吊臂外筒</h1>
+        <p id="stepPhaseP">PHASE 05 // 主吊臂外筒与伸缩内臂</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="chip-btn" id="btnBaseToggle">🧱 底座: 半透明</button>
+      <button class="chip-btn" id="btnGhostMicro">👻 旧小步半透</button>
+      <button class="chip-btn" id="btnReplay">▶ 重播落位</button>
+      <button class="chip-btn amber" id="btnRefImg">🖼️ 原图核对</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- 左侧：本步蓝色零件清单 -->
+    <aside class="bom-panel" id="bomPanel">
+      <div class="panel-head">
+        <span>PARTS BOM // 本步零件表</span>
+        <small id="bomSummary">0种 / 0颗</small>
+      </div>
+      <div class="bom-list" id="bomList"></div>
+    </aside>
+
+    <!-- 中间：3D 逐颗落位舞台 -->
+    <section class="stage-3d" id="stage3d">
+      <canvas id="canvas3d"></canvas>
+      <div class="brick-tooltip" id="brickTooltip"></div>
+
+      <div class="hud-overlay-top">
+        <div class="hud-pill"><span class="dot-cyan"></span><span>青色发光框 = 当前小步要拼的零件（单指旋转 · 双指缩放）</span></div>
+      </div>
+
+      <!-- 原图纸悬浮核对窗 -->
+      <div class="ref-drawer" id="refDrawer">
+        <div class="ref-head">
+          <span>原厂图纸核对 · STEP 37</span>
+          <div style="display:flex;gap:6px;">
+            <button class="chip-btn" id="btnEnhanceRef" style="height:26px;font-size:11px;">☀ 增强清晰度</button>
+            <button class="chip-btn" id="btnCloseRef" style="height:26px;font-size:11px;">✕ 关闭</button>
+          </div>
+        </div>
+        <div class="ref-body">
+          <img id="refStepImg" src="./steps/step_37.jpg" alt="Step 37 原图" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 右侧：当前微步骤口诀 + 2D 俯视网格雷达 + 小步时间轴 -->
+    <aside class="guide-panel">
+      <div class="guide-scroll">
+        <div class="micro-hero" id="microHero"></div>
+
+        <div class="radar-card">
+          <div class="radar-head">
+            <span>📡 2D 俯视网格定位图（1格 = 1凸点）</span>
+            <span style="color:#00d4ff;">青色块 = 当前落位</span>
+          </div>
+          <canvas id="gridMapCanvas"></canvas>
+        </div>
+
+        <div class="radar-card" style="padding-bottom:8px;">
+          <div class="radar-head">
+            <span>📋 本步微步骤拆解列表（点击任意小步切换）</span>
+            <span>共 3 小步</span>
+          </div>
+          <div class="micro-list" id="microTimeline"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="bottom-bar">
+    <button class="big-btn" id="btnPrevMicro">← 上一小步</button>
+    <div class="progress-center">
+      <div class="micro-prog-text" id="microProgText">小步进度 1 / 3</div>
+      <div class="micro-prog-bar"><div class="micro-prog-fill" id="microProgFill"></div></div>
+    </div>
+    <button class="big-btn primary" id="btnNextMicro">下一小步 →</button>
+  </footer>
+</div>
+
+<script>window.STEP_DATA = {"step":37,"title":"核心合体：黑色伸缩内臂穿入棕黄主吊臂外筒","phaseName":"PHASE 05 // 主吊臂外筒与伸缩内臂","summary":"本步无额外零散小件，是将前序完成的「黑色伸缩内臂+红色吊钩总成」沿导轨滑槽顺滑插入「棕黄主吊臂外筒总成」的核心机械合体步！","zone":"boom_assy","gridSize":{"w":10,"d":26},"frontLabel":"▲ 红色吊钩前端","rearLabel":"吊臂铰接尾端 ▼","flipBottom":false,"basePlacements":[],"bom":[{"key":"s37_m1","name":"【主吊臂外筒】棕黄滑槽底板模块 (6×6)","color":"tan","type":"plate","w":6,"d":6,"qty":3},{"key":"s37_m2","name":"【主吊臂外筒】双侧滑槽高墙模块 (1×9)","color":"tan","type":"brick","w":1,"d":9,"qty":8},{"key":"s37_m3","name":"【主吊臂外筒】尾端封口挡墙模块 (4×1)","color":"darkTan","type":"brick","w":4,"d":1,"qty":2},{"key":"s37_m4","name":"【伸缩内臂】纯黑双轨长梁模块 (2×8)","color":"black","type":"brick","w":2,"d":8,"qty":4},{"key":"s37_m5","name":"【伸缩内臂】前端棕黄导向滑套 (4×2)","color":"tan","type":"brick","w":4,"d":2,"qty":1},{"key":"s37_m6","name":"【伸缩内臂】滑套顶盖光面砖 (4×2)","color":"tan","type":"tile","w":4,"d":2,"qty":1},{"key":"s37_m7","name":"【伸缩内臂】前端棕黄吊耳伸杆 (2×1)","color":"darkTan","type":"plate","w":2,"d":1,"qty":1},{"key":"s37_m8","name":"【工程吊钩】红色 C 型吊钩底脊 (1×3)","color":"red","type":"plate","w":1,"d":3,"qty":1},{"key":"s37_m9","name":"【工程吊钩】红色钩尖斜坡与顶盖","color":"red","type":"slope","w":1,"d":1,"qty":1},{"key":"s37_m10","name":"【工程吊钩】红色挂柄与顶面光面砖","color":"red","type":"hook","w":1,"d":1,"qty":1},{"key":"s37_m11","name":"【工程吊钩】红色顶锁光面砖 (1×2)","color":"red","type":"tile","w":1,"d":2,"qty":1}],"placements":[{"id":"s37_p1","bomKey":"s37_m1","color":"tan","type":"plate","w":6,"d":6,"x":2,"z":6,"layer":0,"rot":0},{"id":"s37_p2","bomKey":"s37_m1","color":"tan","type":"plate","w":6,"d":6,"x":2,"z":12,"layer":0,"rot":0},{"id":"s37_p3","bomKey":"s37_m1","color":"tan","type":"plate","w":6,"d":6,"x":2,"z":18,"layer":0,"rot":0},{"id":"s37_p4","bomKey":"s37_m2","color":"tan","type":"brick","w":1,"d":9,"h":2,"x":2,"z":6,"layer":1,"rot":0},{"id":"s37_p5","bomKey":"s37_m2","color":"tan","type":"brick","w":1,"d":9,"h":2,"x":2,"z":15,"layer":1,"rot":0},{"id":"s37_p6","bomKey":"s37_m2","color":"tan","type":"brick","w":1,"d":9,"h":2,"x":7,"z":6,"layer":1,"rot":0},{"id":"s37_p7","bomKey":"s37_m2","color":"tan","type":"brick","w":1,"d":9,"h":2,"x":7,"z":15,"layer":1,"rot":0},{"id":"s37_p8","bomKey":"s37_m2","color":"tan","type":"brick","w":1,"d":9,"h":2,"x":2,"z":6,"layer":3,"rot":0},{"id":"s37_p9","bomKey":"s37_m2","color":"tan","type":"brick","w":1,"d":9,"h":2,"x":2,"z":15,"layer":3,"rot":0},{"id":"s37_p10","bomKey":"s37_m2","color":"tan","type":"brick","w":1,"d":9,"h":2,"x":7,"z":6,"layer":3,"rot":0},{"id":"s37_p11","bomKey":"s37_m2","color":"tan","type":"brick","w":1,"d":9,"h":2,"x":7,"z":15,"layer":3,"rot":0},{"id":"s37_p12","bomKey":"s37_m3","color":"darkTan","type":"brick","w":4,"d":1,"h":2,"x":3,"z":23,"layer":1,"rot":0},{"id":"s37_p13","bomKey":"s37_m3","color":"darkTan","type":"brick","w":4,"d":1,"h":2,"x":3,"z":23,"layer":3,"rot":0},{"id":"s37_p14","bomKey":"s37_m4","color":"black","type":"brick","w":2,"d":8,"h":2,"x":3,"z":6,"layer":1,"rot":0},{"id":"s37_p15","bomKey":"s37_m4","color":"black","type":"brick","w":2,"d":8,"h":2,"x":5,"z":6,"layer":1,"rot":0},{"id":"s37_p16","bomKey":"s37_m4","color":"black","type":"brick","w":2,"d":8,"h":2,"x":3,"z":14,"layer":1,"rot":0},{"id":"s37_p17","bomKey":"s37_m4","color":"black","type":"brick","w":2,"d":8,"h":2,"x":5,"z":14,"layer":1,"rot":0},{"id":"s37_p18","bomKey":"s37_m5","color":"tan","type":"brick","w":4,"d":2,"h":2,"x":3,"z":4,"layer":1,"rot":0},{"id":"s37_p19","bomKey":"s37_m6","color":"tan","type":"tile","w":4,"d":2,"x":3,"z":4,"layer":3,"rot":0},{"id":"s37_p20","bomKey":"s37_m7","color":"darkTan","type":"plate","w":2,"d":1,"x":4,"z":3,"layer":2,"rot":0},{"id":"s37_p21","bomKey":"s37_m8","color":"red","type":"plate","w":1,"d":3,"x":4,"z":0,"layer":0,"rot":0},{"id":"s37_p22","bomKey":"s37_m9","color":"red","type":"slope","w":1,"d":1,"x":4,"z":0,"layer":1,"rot":2},{"id":"s37_p23","bomKey":"s37_m10","color":"red","type":"hook","w":1,"d":1,"h":2,"x":4,"z":2,"layer":1,"rot":0},{"id":"s37_p24","bomKey":"s37_m11","color":"red","type":"tile","w":1,"d":2,"x":4,"z":1,"layer":3,"rot":0}],"microSteps":[{"title":"放平棕黄主吊臂外筒总成（确认滑槽敞口方向）","instruction":"拿起第 29~33 步拼好的「棕黄主吊臂外筒」（对应网格列 X=3..8、行 Z=7..24），使 U 型未封口的一端朝前（▲ 红色吊钩前端）、带斜坡封口的一端朝后（吊臂铰接尾端 ▼），同时确认右侧外壁的单个侧凸点完好朝外。","placeIds":["s37_p1","s37_p2","s37_p3","s37_p4","s37_p5","s37_p6","s37_p7","s37_p8","s37_p9","s37_p10","s37_p11","s37_p12","s37_p13"]},{"title":"将黑色伸缩内臂沿外筒通道顺滑推入","instruction":"拿起第 34~36 步拼好的「黑色伸缩内臂」，注意上下朝向：内臂尾端底部的凸起限位块必须朝下贴合外筒内底面！将黑色内臂尾部对准外筒前端 4 格宽中空滑道（X=4..7 列、Z=7..22 行）平直推入到底。","placeIds":["s37_p14","s37_p15","s37_p16","s37_p17","s37_p18","s37_p19"]},{"title":"确认前端红色吊钩露出并测试前后抽拉","instruction":"确认内臂最前端的棕黄导向套（Z=5..6 行）与红色 C 型工程吊钩（Z=1..3 行）自然垂在主吊臂外筒正前方（钩口与外筒底部同侧朝下），轻轻前后抽拉内臂 2~3 次，确保滑动顺畅无卡滞后再进入下一步锁限位梁！","placeIds":["s37_p20","s37_p21","s37_p22","s37_p23","s37_p24"]}]};</script>
+<script src="./three.min.js"></script>
+<script src="./OrbitControls.js"></script>
+<script src="./engine/ueg-builder.js"></script>
+</body>
+</html>

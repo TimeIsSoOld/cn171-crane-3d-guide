@@ -1,0 +1,692 @@
+{
+  "step": 15,
+  "title": "驾驶舱顶部封顶与侧边格栅细节",
+  "phaseName": "PHASE 02 // 驾驶舱与车体封顶",
+  "summary": "使用纯黑光面砖、斜坡砖与后部双层加强横梁封平驾驶舱顶部（行 Z=6..15, 列 X=4..13, 层 L=9..10），并在右侧肩部嵌入 3 块散热格栅砖。",
+  "zone": "chassis",
+  "gridSize": {
+    "w": 16,
+    "d": 36
+  },
+  "frontLabel": "▲ 车头前端",
+  "rearLabel": "车尾后端 ▼",
+  "flipBottom": false,
+  "bom": [
+    {
+      "key": "blk_tile_1x1",
+      "name": "纯黑 1×1 光面砖",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 1,
+      "qty": 1
+    },
+    {
+      "key": "blk_tile_1x2",
+      "name": "纯黑 1×2 光面砖",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 2,
+      "qty": 2
+    },
+    {
+      "key": "blk_plate_1x2",
+      "name": "纯黑 1×2 平板",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 2,
+      "qty": 2
+    },
+    {
+      "key": "blk_jplate_1x3",
+      "name": "纯黑 1×3 双凸点转接板",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 3,
+      "qty": 3
+    },
+    {
+      "key": "blk_tile_1x3",
+      "name": "纯黑 1×3 光面砖",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 3,
+      "qty": 9
+    },
+    {
+      "key": "blk_grille_1x2",
+      "name": "纯黑 1×2 格栅光面砖",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 2,
+      "qty": 3
+    },
+    {
+      "key": "blk_jplate_2x2",
+      "name": "纯黑 2×2 单凸点转接板",
+      "color": "black",
+      "type": "plate",
+      "w": 2,
+      "d": 2,
+      "qty": 1
+    },
+    {
+      "key": "blk_plate_2x2",
+      "name": "纯黑 2×2 平板",
+      "color": "black",
+      "type": "plate",
+      "w": 2,
+      "d": 2,
+      "qty": 1
+    },
+    {
+      "key": "blk_plate_1x3",
+      "name": "纯黑 1×3 平板",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 3,
+      "qty": 1
+    },
+    {
+      "key": "blk_tile_1x4",
+      "name": "纯黑 1×4 光面砖",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 4,
+      "qty": 3
+    },
+    {
+      "key": "blk_slope_2x2",
+      "name": "纯黑 2×2 斜坡砖",
+      "color": "black",
+      "type": "slope",
+      "w": 2,
+      "d": 2,
+      "qty": 2
+    },
+    {
+      "key": "blk_plate_2x3",
+      "name": "纯黑 2×3 平板",
+      "color": "black",
+      "type": "plate",
+      "w": 2,
+      "d": 3,
+      "qty": 1
+    },
+    {
+      "key": "blk_tile_2x4",
+      "name": "纯黑 2×4 光面砖",
+      "color": "black",
+      "type": "tile",
+      "w": 2,
+      "d": 4,
+      "qty": 6
+    },
+    {
+      "key": "blk_plate_2x6",
+      "name": "纯黑 2×6 平板",
+      "color": "black",
+      "type": "plate",
+      "w": 2,
+      "d": 6,
+      "qty": 1
+    }
+  ],
+  "placements": [
+    {
+      "id": "s15_blk_jplate_2x2_1",
+      "bomKey": "blk_jplate_2x2",
+      "color": "black",
+      "type": "plate",
+      "w": 2,
+      "d": 2,
+      "h": 1,
+      "x": 3,
+      "z": 5,
+      "layer": 9,
+      "rot": 0
+    },
+    {
+      "id": "s15_blk_tile_2x4_1",
+      "bomKey": "blk_tile_2x4",
+      "color": "black",
+      "type": "tile",
+      "w": 2,
+      "d": 4,
+      "h": 1,
+      "x": 5,
+      "z": 5,
+      "layer": 9,
+      "rot": 1
+    },
+    {
+      "id": "s15_blk_tile_2x4_2",
+      "bomKey": "blk_tile_2x4",
+      "color": "black",
+      "type": "tile",
+      "w": 2,
+      "d": 4,
+      "h": 1,
+      "x": 9,
+      "z": 5,
+      "layer": 9,
+      "rot": 1
+    },
+    {
+      "id": "s15_blk_plate_1x2_1",
+      "bomKey": "blk_plate_1x2",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 3,
+      "z": 7,
+      "layer": 9,
+      "rot": 0
+    },
+    {
+      "id": "s15_blk_plate_2x3_1",
+      "bomKey": "blk_plate_2x3",
+      "color": "black",
+      "type": "plate",
+      "w": 2,
+      "d": 3,
+      "h": 1,
+      "x": 4,
+      "z": 7,
+      "layer": 9,
+      "rot": 0
+    },
+    {
+      "id": "s15_blk_plate_2x2_1",
+      "bomKey": "blk_plate_2x2",
+      "color": "black",
+      "type": "plate",
+      "w": 2,
+      "d": 2,
+      "h": 1,
+      "x": 6,
+      "z": 8,
+      "layer": 9,
+      "rot": 0
+    },
+    {
+      "id": "s15_blk_plate_1x2_2",
+      "bomKey": "blk_plate_1x2",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 8,
+      "z": 8,
+      "layer": 9,
+      "rot": 1
+    },
+    {
+      "id": "s15_blk_tile_1x3_1",
+      "bomKey": "blk_tile_1x3",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 6,
+      "z": 7,
+      "layer": 9,
+      "rot": 1
+    },
+    {
+      "id": "s15_blk_tile_1x3_2",
+      "bomKey": "blk_tile_1x3",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 9,
+      "z": 7,
+      "layer": 9,
+      "rot": 1
+    },
+    {
+      "id": "s15_blk_tile_1x1_1",
+      "bomKey": "blk_tile_1x1",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 1,
+      "h": 1,
+      "x": 12,
+      "z": 7,
+      "layer": 9,
+      "rot": 0
+    },
+    {
+      "id": "s15_blk_tile_1x3_3",
+      "bomKey": "blk_tile_1x3",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 10,
+      "z": 8,
+      "layer": 9,
+      "rot": 1
+    },
+    {
+      "id": "s15_blk_slope_2x2_1",
+      "bomKey": "blk_slope_2x2",
+      "color": "black",
+      "type": "slope",
+      "w": 2,
+      "d": 2,
+      "h": 1,
+      "x": 9,
+      "z": 9,
+      "layer": 9,
+      "rot": 1
+    },
+    {
+      "id": "s15_blk_slope_2x2_2",
+      "bomKey": "blk_slope_2x2",
+      "color": "black",
+      "type": "slope",
+      "w": 2,
+      "d": 2,
+      "h": 1,
+      "x": 6,
+      "z": 10,
+      "layer": 9,
+      "rot": 0
+    },
+    {
+      "id": "s15_blk_grille_1x2_1",
+      "bomKey": "blk_grille_1x2",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 11,
+      "z": 9,
+      "layer": 9,
+      "rot": 1
+    },
+    {
+      "id": "s15_blk_grille_1x2_2",
+      "bomKey": "blk_grille_1x2",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 11,
+      "z": 10,
+      "layer": 9,
+      "rot": 1
+    },
+    {
+      "id": "s15_blk_grille_1x2_3",
+      "bomKey": "blk_grille_1x2",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 11,
+      "z": 11,
+      "layer": 9,
+      "rot": 1
+    },
+    {
+      "id": "s15_blk_tile_1x3_4",
+      "bomKey": "blk_tile_1x3",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 3,
+      "z": 9,
+      "layer": 9,
+      "rot": 0
+    },
+    {
+      "id": "s15_blk_tile_1x3_5",
+      "bomKey": "blk_tile_1x3",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 8,
+      "z": 9,
+      "layer": 9,
+      "rot": 0
+    },
+    {
+      "id": "s15_blk_plate_2x6_1",
+      "bomKey": "blk_plate_2x6",
+      "color": "black",
+      "type": "plate",
+      "w": 2,
+      "d": 6,
+      "h": 1,
+      "x": 5,
+      "z": 13,
+      "layer": 9,
+      "rot": 1
+    },
+    {
+      "id": "s15_blk_jplate_1x3_1",
+      "bomKey": "blk_jplate_1x3",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 3,
+      "z": 12,
+      "layer": 9,
+      "rot": 0
+    },
+    {
+      "id": "s15_blk_jplate_1x3_2",
+      "bomKey": "blk_jplate_1x3",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 4,
+      "z": 12,
+      "layer": 9,
+      "rot": 0
+    },
+    {
+      "id": "s15_blk_jplate_1x3_3",
+      "bomKey": "blk_jplate_1x3",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 11,
+      "z": 12,
+      "layer": 9,
+      "rot": 0
+    },
+    {
+      "id": "s15_blk_plate_1x3_1",
+      "bomKey": "blk_plate_1x3",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 12,
+      "z": 12,
+      "layer": 9,
+      "rot": 0
+    },
+    {
+      "id": "s15_blk_tile_1x4_1",
+      "bomKey": "blk_tile_1x4",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 4,
+      "h": 1,
+      "x": 5,
+      "z": 12,
+      "layer": 9,
+      "rot": 1
+    },
+    {
+      "id": "s15_blk_tile_1x2_1",
+      "bomKey": "blk_tile_1x2",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 9,
+      "z": 12,
+      "layer": 9,
+      "rot": 1
+    },
+    {
+      "id": "s15_blk_tile_2x4_3",
+      "bomKey": "blk_tile_2x4",
+      "color": "black",
+      "type": "tile",
+      "w": 2,
+      "d": 4,
+      "h": 1,
+      "x": 3,
+      "z": 13,
+      "layer": 10,
+      "rot": 1
+    },
+    {
+      "id": "s15_blk_tile_2x4_4",
+      "bomKey": "blk_tile_2x4",
+      "color": "black",
+      "type": "tile",
+      "w": 2,
+      "d": 4,
+      "h": 1,
+      "x": 7,
+      "z": 13,
+      "layer": 10,
+      "rot": 1
+    },
+    {
+      "id": "s15_blk_tile_1x2_2",
+      "bomKey": "blk_tile_1x2",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 11,
+      "z": 13,
+      "layer": 10,
+      "rot": 0
+    },
+    {
+      "id": "s15_blk_tile_1x3_6",
+      "bomKey": "blk_tile_1x3",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 12,
+      "z": 12,
+      "layer": 10,
+      "rot": 0
+    },
+    {
+      "id": "s15_blk_tile_1x4_2",
+      "bomKey": "blk_tile_1x4",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 4,
+      "h": 1,
+      "x": 7,
+      "z": 12,
+      "layer": 10,
+      "rot": 1
+    },
+    {
+      "id": "s15_blk_tile_2x4_5",
+      "bomKey": "blk_tile_2x4",
+      "color": "black",
+      "type": "tile",
+      "w": 2,
+      "d": 4,
+      "h": 1,
+      "x": 8,
+      "z": 5,
+      "layer": 10,
+      "rot": 1
+    },
+    {
+      "id": "s15_blk_tile_1x4_3",
+      "bomKey": "blk_tile_1x4",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 4,
+      "h": 1,
+      "x": 8,
+      "z": 7,
+      "layer": 10,
+      "rot": 1
+    },
+    {
+      "id": "s15_blk_tile_1x3_7",
+      "bomKey": "blk_tile_1x3",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 11,
+      "z": 8,
+      "layer": 10,
+      "rot": 0
+    },
+    {
+      "id": "s15_blk_tile_1x3_8",
+      "bomKey": "blk_tile_1x3",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 12,
+      "z": 8,
+      "layer": 10,
+      "rot": 0
+    },
+    {
+      "id": "s15_blk_tile_1x3_9",
+      "bomKey": "blk_tile_1x3",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 4,
+      "z": 7,
+      "layer": 10,
+      "rot": 0
+    },
+    {
+      "id": "s15_blk_tile_2x4_6",
+      "bomKey": "blk_tile_2x4",
+      "color": "black",
+      "type": "tile",
+      "w": 2,
+      "d": 4,
+      "h": 1,
+      "x": 3,
+      "z": 11,
+      "layer": 10,
+      "rot": 1
+    }
+  ],
+  "microSteps": [
+    {
+      "title": "铺设车顶前缘转接座与光面护板",
+      "instruction": "在驾驶舱顶层前缘（层 L=9，行 Z=6..7）：左前角列 X=4..5 扣入 1 块 2×2 单凸点转接板（中心凸点留给下一步装传感器），右侧列 X=6..13 横向并排铺 2 块 2×4 纯黑光面砖。",
+      "placeIds": [
+        "s15_blk_jplate_2x2_1",
+        "s15_blk_tile_2x4_1",
+        "s15_blk_tile_2x4_2"
+      ]
+    },
+    {
+      "title": "安装车顶中部天窗承托基板",
+      "instruction": "紧贴前缘后方（层 L=9，行 Z=8..10）：左侧外沿列 X=4 纵向放 1 块 1×2 平板，向内依次扣入 2×3 平板（列 X=5..6）、2×2 平板（列 X=7..8）与横向 1×2 平板（列 X=9..10）。",
+      "placeIds": [
+        "s15_blk_plate_1x2_1",
+        "s15_blk_plate_2x3_1",
+        "s15_blk_plate_2x2_1",
+        "s15_blk_plate_1x2_2"
+      ]
+    },
+    {
+      "title": "补齐中前段光面条与斜坡护肩",
+      "instruction": "在行 Z=8..9（层 L=9）右侧铺 3 块 1×3 光面砖与 1 颗 1×1 光面砖找平；随后在中部列 X=8..9 与右侧列 X=10..11 各装 1 块 2×2 斜坡砖。",
+      "placeIds": [
+        "s15_blk_tile_1x3_1",
+        "s15_blk_tile_1x3_2",
+        "s15_blk_tile_1x1_1",
+        "s15_blk_tile_1x3_3",
+        "s15_blk_slope_2x2_1",
+        "s15_blk_slope_2x2_2"
+      ]
+    },
+    {
+      "title": "嵌入右肩 3 联散热格栅与两侧光面砖",
+      "instruction": "在驾驶舱右后肩部（层 L=9，列 X=12..13，行 Z=10..12）横向并排扣入 3 块 1×2 黑色格栅光面砖；同时在左侧列 X=4 行 Z=10..12 与中部列 X=9 行 Z=10..12 各纵向铺入 1 块 1×3 光面砖。",
+      "placeIds": [
+        "s15_blk_grille_1x2_1",
+        "s15_blk_grille_1x2_2",
+        "s15_blk_grille_1x2_3",
+        "s15_blk_tile_1x3_4",
+        "s15_blk_tile_1x3_5"
+      ]
+    },
+    {
+      "title": "搭建驾驶舱后缘横向承重底梁",
+      "instruction": "在驾驶舱后缘（层 L=9，行 Z=13..15）：正中列 X=6..11 横放 1 块 2×6 大平板，左右两端纵向对称扣入 3 块 1×3 双凸点转接板与 1 块 1×3 平板，前缝补 1×4 与 1×2 光面砖。",
+      "placeIds": [
+        "s15_blk_plate_2x6_1",
+        "s15_blk_jplate_1x3_1",
+        "s15_blk_jplate_1x3_2",
+        "s15_blk_jplate_1x3_3",
+        "s15_blk_plate_1x3_1",
+        "s15_blk_tile_1x4_1",
+        "s15_blk_tile_1x2_1"
+      ]
+    },
+    {
+      "title": "加盖后横梁顶层光面装甲板",
+      "instruction": "升至层 L=10，沿驾驶舱后横梁上方（行 Z=13..15，列 X=4..13）横向压缝铺设 2 块 2×4 光面砖、1 块 1×4 光面砖、1 块 1×3 光面砖与 1 块 1×2 光面砖，将后横梁彻底封平。",
+      "placeIds": [
+        "s15_blk_tile_2x4_3",
+        "s15_blk_tile_2x4_4",
+        "s15_blk_tile_1x2_2",
+        "s15_blk_tile_1x3_6",
+        "s15_blk_tile_1x4_2"
+      ]
+    },
+    {
+      "title": "扣合车顶上层光面护盖子件",
+      "instruction": "在层 L=10 前右侧（列 X=9..12，行 Z=6..8）铺 1 块 2×4 光面砖与 1 块 1×4 光面砖，右外沿列 X=12..13 行 Z=9..11 并排铺 2 块 1×3 光面砖；左侧沿列 X=5 行 Z=8..10 扣 1 块 1×3 光面砖，左后列 X=4..7 行 Z=12..13 扣最后 1 块 2×4 光面砖。",
+      "placeIds": [
+        "s15_blk_tile_2x4_5",
+        "s15_blk_tile_1x4_3",
+        "s15_blk_tile_1x3_7",
+        "s15_blk_tile_1x3_8",
+        "s15_blk_tile_1x3_9",
+        "s15_blk_tile_2x4_6"
+      ]
+    }
+  ]
+}

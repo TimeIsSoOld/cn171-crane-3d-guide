@@ -1,0 +1,249 @@
+{
+  "step": 29,
+  "title": "【新模块】主吊臂外筒起始滑道座与首圈 U 型环",
+  "phaseName": "PHASE 05 // 主吊臂外筒与伸缩内臂",
+  "summary": "与原厂图纸视角 100% 一致，将主吊臂竖立在 10×10 网格中央（5×5 方柱，列 X=3..7，行 Z=3..7，开口朝前）：先铺底层 U 框与 4 条光面内滑道，再压缝叠上第 1 圈 U 型环。",
+  "zone": "boom_tower",
+  "gridSize": {
+    "w": 10,
+    "d": 10
+  },
+  "frontLabel": "▲ U型开口朝前",
+  "rearLabel": "U型封背朝后 ▼",
+  "flipBottom": false,
+  "bom": [
+    {
+      "key": "s29_tan_p1x2",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 2,
+      "qty": 3,
+      "name": "棕黄 1×2 平板"
+    },
+    {
+      "key": "s29_tan_t1x3",
+      "color": "tan",
+      "type": "tile",
+      "w": 1,
+      "d": 3,
+      "qty": 4,
+      "name": "棕黄 1×3 光面砖"
+    },
+    {
+      "key": "s29_tan_p1x3",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 3,
+      "qty": 4,
+      "name": "棕黄 1×3 平板"
+    },
+    {
+      "key": "s29_tan_p1x4",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 4,
+      "qty": 2,
+      "name": "棕黄 1×4 平板"
+    }
+  ],
+  "placements": [
+    {
+      "id": "s29_l1_a1",
+      "bomKey": "s29_tan_p1x2",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 2,
+      "x": 2,
+      "z": 2,
+      "layer": 1,
+      "rot": 0
+    },
+    {
+      "id": "s29_l1_a2",
+      "bomKey": "s29_tan_p1x3",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 3,
+      "x": 2,
+      "z": 4,
+      "layer": 1,
+      "rot": 0
+    },
+    {
+      "id": "s29_l1_a3",
+      "bomKey": "s29_tan_p1x3",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 3,
+      "x": 3,
+      "z": 6,
+      "layer": 1,
+      "rot": 1
+    },
+    {
+      "id": "s29_l1_a4",
+      "bomKey": "s29_tan_p1x3",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 3,
+      "x": 6,
+      "z": 4,
+      "layer": 1,
+      "rot": 0
+    },
+    {
+      "id": "s29_l1_a5",
+      "bomKey": "s29_tan_p1x2",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 2,
+      "x": 6,
+      "z": 2,
+      "layer": 1,
+      "rot": 0
+    },
+    {
+      "id": "s29_t1",
+      "bomKey": "s29_tan_t1x3",
+      "color": "tan",
+      "type": "tile",
+      "w": 1,
+      "d": 3,
+      "x": 3,
+      "z": 2,
+      "layer": 1,
+      "rot": 1
+    },
+    {
+      "id": "s29_t2",
+      "bomKey": "s29_tan_t1x3",
+      "color": "tan",
+      "type": "tile",
+      "w": 1,
+      "d": 3,
+      "x": 3,
+      "z": 3,
+      "layer": 1,
+      "rot": 1
+    },
+    {
+      "id": "s29_t3",
+      "bomKey": "s29_tan_t1x3",
+      "color": "tan",
+      "type": "tile",
+      "w": 1,
+      "d": 3,
+      "x": 3,
+      "z": 4,
+      "layer": 1,
+      "rot": 1
+    },
+    {
+      "id": "s29_t4",
+      "bomKey": "s29_tan_t1x3",
+      "color": "tan",
+      "type": "tile",
+      "w": 1,
+      "d": 3,
+      "x": 3,
+      "z": 5,
+      "layer": 1,
+      "rot": 1
+    },
+    {
+      "id": "s29_l2_b1",
+      "bomKey": "s29_tan_p1x4",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 4,
+      "x": 2,
+      "z": 2,
+      "layer": 2,
+      "rot": 0
+    },
+    {
+      "id": "s29_l2_b2",
+      "bomKey": "s29_tan_p1x3",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 3,
+      "x": 2,
+      "z": 6,
+      "layer": 2,
+      "rot": 1
+    },
+    {
+      "id": "s29_l2_b3",
+      "bomKey": "s29_tan_p1x2",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 2,
+      "x": 5,
+      "z": 6,
+      "layer": 2,
+      "rot": 1
+    },
+    {
+      "id": "s29_l2_b4",
+      "bomKey": "s29_tan_p1x4",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 4,
+      "x": 6,
+      "z": 2,
+      "layer": 2,
+      "rot": 0
+    }
+  ],
+  "microSteps": [
+    {
+      "title": "围出 5×5 底层棕黄 U 型外框",
+      "instruction": "在网格中央（列 X=3..7，行 Z=3..7，开口朝前）：左壁（列 X=3）前放 1×2、后放 1×3 平板；右壁（列 X=7）同样前放 1×2、后放 1×3 平板；后背壁（行 Z=7，列 X=4..6）横向嵌入 1 块 1×3 平板。",
+      "placeIds": [
+        "s29_l1_a1",
+        "s29_l1_a2",
+        "s29_l1_a3",
+        "s29_l1_a4",
+        "s29_l1_a5"
+      ]
+    },
+    {
+      "title": "铺入内部 4 条 1×3 光面内滑道",
+      "instruction": "在底层 U 型框包围的 3×4 中心区域（列 X=4..6，行 Z=3..6），从前往后横向并排铺满 4 块棕黄 1×3 光面砖，形成供黑色伸缩内臂顺滑抽拉的底滑道。",
+      "placeIds": [
+        "s29_t1",
+        "s29_t2",
+        "s29_t3",
+        "s29_t4"
+      ]
+    },
+    {
+      "title": "错缝叠拼第 2 层左右双壁（1×4 平板 ×2）",
+      "instruction": "开始叠第 1 圈交错 U 型环（L=2）：左右两壁前端（列 X=3 与列 X=7，行 Z=3..6）各纵向压上 1 块棕黄 1×4 平板，刚好跨过下层 1×2 与 1×3 的接缝！",
+      "placeIds": [
+        "s29_l2_b1",
+        "s29_l2_b4"
+      ]
+    },
+    {
+      "title": "错缝封住第 2 层后背壁（1×3 + 1×2）",
+      "instruction": "在后背壁（行 Z=7）左起（列 X=3..5）横向压 1 块 1×3 平板，右侧（列 X=6..7）横向压 1 块 1×2 平板，把下层两个后墙转角牢牢锁死！记住这个「下 5 块 + 上 4 块」黄金错缝公式，下一步连续叠 7 组！",
+      "placeIds": [
+        "s29_l2_b2",
+        "s29_l2_b3"
+      ]
+    }
+  ]
+}

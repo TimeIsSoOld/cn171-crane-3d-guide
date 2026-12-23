@@ -1,0 +1,365 @@
+{
+  "step": 39,
+  "title": "粘贴吊臂左侧与红钩贴纸 · 主吊臂扣合塔台底座",
+  "phaseName": "PHASE 06 // 液压杆、总装合体与贴纸",
+  "summary": "先在主吊臂左侧面粘贴 12 号长条机械贴纸、在红色吊钩左侧粘贴 1 号红白警示斜纹贴纸，随后将主吊臂尾端铰接支座垂直扣合到旋转塔台底座上。",
+  "zone": "turret_boom",
+  "gridSize": {
+    "w": 12,
+    "d": 26
+  },
+  "frontLabel": "▲ 红色吊钩前端",
+  "rearLabel": "塔台配重尾端 ▼",
+  "flipBottom": false,
+  "basePlacements": [
+    {
+      "color": "darkGrey",
+      "type": "turntable",
+      "w": 4,
+      "d": 4,
+      "x": 4,
+      "z": 17,
+      "layer": 0,
+      "rot": 0
+    },
+    {
+      "color": "darkGrey",
+      "type": "plate",
+      "w": 8,
+      "d": 11,
+      "x": 2,
+      "z": 14,
+      "layer": 1,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "brick",
+      "w": 2,
+      "d": 8,
+      "h": 2,
+      "x": 2,
+      "z": 15,
+      "layer": 2,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "brick",
+      "w": 2,
+      "d": 8,
+      "h": 2,
+      "x": 8,
+      "z": 15,
+      "layer": 2,
+      "rot": 0
+    },
+    {
+      "color": "darkGrey",
+      "type": "plate",
+      "w": 4,
+      "d": 7,
+      "x": 4,
+      "z": 15,
+      "layer": 2,
+      "rot": 0
+    },
+    {
+      "color": "darkTan",
+      "type": "curve",
+      "w": 8,
+      "d": 2,
+      "h": 2,
+      "x": 2,
+      "z": 23,
+      "layer": 2,
+      "rot": 2
+    },
+    {
+      "color": "tan",
+      "type": "plate",
+      "w": 6,
+      "d": 17,
+      "x": 3,
+      "z": 6,
+      "layer": 4,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "brick",
+      "w": 1,
+      "d": 17,
+      "h": 2,
+      "x": 3,
+      "z": 6,
+      "layer": 5,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "brick",
+      "w": 1,
+      "d": 17,
+      "h": 2,
+      "x": 8,
+      "z": 6,
+      "layer": 5,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "brick",
+      "w": 1,
+      "d": 17,
+      "h": 2,
+      "x": 3,
+      "z": 6,
+      "layer": 7,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "brick",
+      "w": 1,
+      "d": 17,
+      "h": 2,
+      "x": 8,
+      "z": 6,
+      "layer": 7,
+      "rot": 0
+    },
+    {
+      "color": "darkTan",
+      "type": "brick",
+      "w": 4,
+      "d": 2,
+      "h": 2,
+      "x": 4,
+      "z": 21,
+      "layer": 5,
+      "rot": 0
+    },
+    {
+      "color": "darkTan",
+      "type": "brick",
+      "w": 4,
+      "d": 2,
+      "h": 2,
+      "x": 4,
+      "z": 21,
+      "layer": 7,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "tile",
+      "w": 6,
+      "d": 17,
+      "x": 3,
+      "z": 6,
+      "layer": 9,
+      "rot": 0
+    },
+    {
+      "color": "black",
+      "type": "brick",
+      "w": 4,
+      "d": 15,
+      "h": 2,
+      "x": 4,
+      "z": 6,
+      "layer": 5,
+      "rot": 0
+    },
+    {
+      "color": "black",
+      "type": "tile",
+      "w": 4,
+      "d": 15,
+      "x": 4,
+      "z": 6,
+      "layer": 7,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "brick",
+      "w": 4,
+      "d": 2,
+      "h": 2,
+      "x": 4,
+      "z": 4,
+      "layer": 5,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "tile",
+      "w": 4,
+      "d": 2,
+      "x": 4,
+      "z": 4,
+      "layer": 7,
+      "rot": 0
+    },
+    {
+      "color": "darkTan",
+      "type": "plate",
+      "w": 2,
+      "d": 1,
+      "x": 5,
+      "z": 3,
+      "layer": 6,
+      "rot": 0
+    },
+    {
+      "color": "red",
+      "type": "plate",
+      "w": 2,
+      "d": 3,
+      "x": 5,
+      "z": 0,
+      "layer": 3,
+      "rot": 0
+    },
+    {
+      "color": "red",
+      "type": "slope",
+      "w": 2,
+      "d": 1,
+      "x": 5,
+      "z": 0,
+      "layer": 4,
+      "rot": 2
+    },
+    {
+      "color": "red",
+      "type": "hook",
+      "w": 2,
+      "d": 1,
+      "h": 2,
+      "x": 5,
+      "z": 2,
+      "layer": 4,
+      "rot": 0
+    },
+    {
+      "color": "red",
+      "type": "tile",
+      "w": 2,
+      "d": 2,
+      "x": 5,
+      "z": 1,
+      "layer": 6,
+      "rot": 0
+    }
+  ],
+  "bom": [
+    {
+      "key": "s39_s12",
+      "name": "12号 吊臂左侧机械长条贴纸",
+      "color": "sticker",
+      "type": "sticker",
+      "w": 1,
+      "d": 10,
+      "qty": 1
+    },
+    {
+      "key": "s39_s1",
+      "name": "1号 吊钩左侧红白警示斜纹贴纸",
+      "color": "red",
+      "type": "sticker",
+      "w": 1,
+      "d": 2,
+      "qty": 1
+    },
+    {
+      "key": "s39_h1",
+      "name": "【总成扣合】吊臂尾部双侧塔台铰接锁扣",
+      "color": "darkTan",
+      "type": "hook",
+      "w": 1,
+      "d": 2,
+      "qty": 2
+    }
+  ],
+  "placements": [
+    {
+      "id": "s39_p1",
+      "bomKey": "s39_s12",
+      "color": "sticker",
+      "type": "sticker",
+      "w": 1,
+      "d": 10,
+      "x": 2,
+      "z": 7,
+      "layer": 7,
+      "rot": 0,
+      "stickerText": "BOOM-12"
+    },
+    {
+      "id": "s39_p2",
+      "bomKey": "s39_s1",
+      "color": "red",
+      "type": "sticker",
+      "w": 1,
+      "d": 2,
+      "x": 4,
+      "z": 0,
+      "layer": 4,
+      "rot": 0,
+      "stickerText": "///"
+    },
+    {
+      "id": "s39_p3",
+      "bomKey": "s39_h1",
+      "color": "darkTan",
+      "type": "hook",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 2,
+      "z": 20,
+      "layer": 4,
+      "rot": 0
+    },
+    {
+      "id": "s39_p4",
+      "bomKey": "s39_h1",
+      "color": "darkTan",
+      "type": "hook",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 9,
+      "z": 20,
+      "layer": 4,
+      "rot": 0
+    }
+  ],
+  "microSteps": [
+    {
+      "title": "粘贴 12 号主吊臂左侧长条机械结构贴纸",
+      "instruction": "从贴纸板上取下【12号】长条棕黑机械细节贴纸，对准主吊臂外筒左侧平整外壁（靠近 3D 视口 L 左 标牌一侧，网格 X=3 列外侧、Z=8..17 行、L=7 层），前端斜切角朝向吊钩端，由前向后抚平压实。",
+      "placeIds": [
+        "s39_p1"
+      ]
+    },
+    {
+      "title": "粘贴 1 号红色吊钩左侧红白斜纹警示贴纸",
+      "instruction": "取下【1号】红白斜纹警示贴纸（///），对准最前端红色 C 型吊钩的左侧壁（X=5 列外侧、Z=1..2 行、L=4 层），沿吊钩折角边缘对齐贴紧。",
+      "placeIds": [
+        "s39_p2"
+      ]
+    },
+    {
+      "title": "将主吊臂尾端双侧支座扣入塔台底座铰接槽",
+      "instruction": "取出第 21~28 步拼好的「旋转塔台底座」（圆弧配重朝后 ▼），将主吊臂尾端底部左右 2 组铰接支座（X=3 列与 X=10 列、Z=21..22 行、L=4 层）垂直对准塔台后上方的铰接凹槽用力按入，确认吊臂可绕铰接轴上下抬升！",
+      "placeIds": [
+        "s39_p3",
+        "s39_p4"
+      ]
+    }
+  ]
+}

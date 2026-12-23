@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>第 33 步 · 主吊臂外筒顶端深棕收口环与光面压边（外筒完工） | CN171-11 3D 逐颗拼装</title>
+<link rel="stylesheet" href="./engine/ueg-builder.css" />
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="top-left">
+      <a class="nav-link-btn" href="./index.html" title="返回 45 步总控大厅">⊞ 总目录</a>
+      <button class="chip-btn" id="btnToggleBom" title="展开/收起本步零件清单">🧱 零件表</button>
+      <span class="step-tag-box" id="stepTagBox">STEP 33 / 45</span>
+      <div class="title-wrap">
+        <h1 id="stepTitleH1">主吊臂外筒顶端深棕收口环与光面压边（外筒完工）</h1>
+        <p id="stepPhaseP">PHASE 05 // 主吊臂外筒与伸缩内臂</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="chip-btn" id="btnBaseToggle">🧱 底座: 半透明</button>
+      <button class="chip-btn" id="btnGhostMicro">👻 旧小步半透</button>
+      <button class="chip-btn" id="btnReplay">▶ 重播落位</button>
+      <button class="chip-btn amber" id="btnRefImg">🖼️ 原图核对</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- 左侧：本步蓝色零件清单 -->
+    <aside class="bom-panel" id="bomPanel">
+      <div class="panel-head">
+        <span>PARTS BOM // 本步零件表</span>
+        <small id="bomSummary">0种 / 0颗</small>
+      </div>
+      <div class="bom-list" id="bomList"></div>
+    </aside>
+
+    <!-- 中间：3D 逐颗落位舞台 -->
+    <section class="stage-3d" id="stage3d">
+      <canvas id="canvas3d"></canvas>
+      <div class="brick-tooltip" id="brickTooltip"></div>
+
+      <div class="hud-overlay-top">
+        <div class="hud-pill"><span class="dot-cyan"></span><span>青色发光框 = 当前小步要拼的零件（单指旋转 · 双指缩放）</span></div>
+      </div>
+
+      <!-- 原图纸悬浮核对窗 -->
+      <div class="ref-drawer" id="refDrawer">
+        <div class="ref-head">
+          <span>原厂图纸核对 · STEP 33</span>
+          <div style="display:flex;gap:6px;">
+            <button class="chip-btn" id="btnEnhanceRef" style="height:26px;font-size:11px;">☀ 增强清晰度</button>
+            <button class="chip-btn" id="btnCloseRef" style="height:26px;font-size:11px;">✕ 关闭</button>
+          </div>
+        </div>
+        <div class="ref-body">
+          <img id="refStepImg" src="./steps/step_33.jpg" alt="Step 33 原图" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 右侧：当前微步骤口诀 + 2D 俯视网格雷达 + 小步时间轴 -->
+    <aside class="guide-panel">
+      <div class="guide-scroll">
+        <div class="micro-hero" id="microHero"></div>
+
+        <div class="radar-card">
+          <div class="radar-head">
+            <span>📡 2D 俯视网格定位图（1格 = 1凸点）</span>
+            <span style="color:#00d4ff;">青色块 = 当前落位</span>
+          </div>
+          <canvas id="gridMapCanvas"></canvas>
+        </div>
+
+        <div class="radar-card" style="padding-bottom:8px;">
+          <div class="radar-head">
+            <span>📋 本步微步骤拆解列表（点击任意小步切换）</span>
+            <span>共 3 小步</span>
+          </div>
+          <div class="micro-list" id="microTimeline"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="bottom-bar">
+    <button class="big-btn" id="btnPrevMicro">← 上一小步</button>
+    <div class="progress-center">
+      <div class="micro-prog-text" id="microProgText">小步进度 1 / 3</div>
+      <div class="micro-prog-bar"><div class="micro-prog-fill" id="microProgFill"></div></div>
+    </div>
+    <button class="big-btn primary" id="btnNextMicro">下一小步 →</button>
+  </footer>
+</div>
+
+<script>window.STEP_DATA = {"step":33,"title":"主吊臂外筒顶端深棕收口环与光面压边（外筒完工）","phaseName":"PHASE 05 // 主吊臂外筒与伸缩内臂","summary":"在主吊臂外筒最顶端（L=24..25）装上 3 块深棕 1×4 平板与 2 块深棕 1×4 光面压条，预留前端臂口卡位，主吊臂外筒独立模块完工！","zone":"boom_tower","gridSize":{"w":10,"d":10},"frontLabel":"▲ U型开口朝前","rearLabel":"U型封背朝后 ▼","flipBottom":false,"bom":[{"key":"s33_dtan_t1x4","color":"darkTan","type":"tile","w":1,"d":4,"qty":2,"name":"深棕 1×4 光面砖"},{"key":"s33_dtan_p1x4","color":"darkTan","type":"plate","w":1,"d":4,"qty":3,"name":"深棕 1×4 平板"}],"placements":[{"id":"s33_p1","bomKey":"s33_dtan_p1x4","color":"darkTan","type":"plate","w":1,"d":4,"x":2,"z":2,"layer":24,"rot":0},{"id":"s33_p2","bomKey":"s33_dtan_p1x4","color":"darkTan","type":"plate","w":1,"d":4,"x":2,"z":6,"layer":24,"rot":1},{"id":"s33_p3","bomKey":"s33_dtan_p1x4","color":"darkTan","type":"plate","w":1,"d":4,"x":6,"z":3,"layer":24,"rot":0},{"id":"s33_p4","bomKey":"s33_dtan_t1x4","color":"darkTan","type":"tile","w":1,"d":4,"x":2,"z":3,"layer":25,"rot":0},{"id":"s33_p5","bomKey":"s33_dtan_t1x4","color":"darkTan","type":"tile","w":1,"d":4,"x":3,"z":6,"layer":25,"rot":1}],"microSteps":[{"title":"铺装顶端第 24 层左壁与后壁 1×4 平板","instruction":"在筒顶（L=24）左壁前起（列 X=3，行 Z=3..6）压 1 块深棕 1×4 平板；后背壁左起（行 Z=7，列 X=3..6）横向压第 2 块深棕 1×4 平板。","placeIds":["s33_p1","s33_p2"]},{"title":"铺装顶端第 24 层右壁 1×4 平板（前尖留空 1 格）","instruction":"在右壁靠后（列 X=7，行 Z=4..7）纵向压第 3 块深棕 1×4 平板。注意核对原图：右壁最前端尖角（列 X=7，行 Z=3）故意留空 1 颗下层凸点，供第 37 步臂头护箍咬合！","placeIds":["s33_p3"]},{"title":"扣合最顶层 L 形双光面收口条","instruction":"在最顶层（L=25）：左壁后 4 格（列 X=3，行 Z=4..7）扣 1 块深棕 1×4 光面砖，后背壁右 4 格（行 Z=7，列 X=4..7）横向扣第 2 块深棕 1×4 光面砖拼成 L 形光滑封顶。外筒完工，先放一旁备用！","placeIds":["s33_p4","s33_p5"]}],"basePlacements":[{"color":"tan","type":"plate","w":1,"d":2,"x":2,"z":2,"layer":1,"rot":0},{"color":"tan","type":"plate","w":1,"d":3,"x":2,"z":4,"layer":1,"rot":0},{"color":"tan","type":"plate","w":1,"d":3,"x":3,"z":6,"layer":1,"rot":1},{"color":"tan","type":"plate","w":1,"d":3,"x":6,"z":4,"layer":1,"rot":0},{"color":"tan","type":"plate","w":1,"d":2,"x":6,"z":2,"layer":1,"rot":0},{"color":"tan","type":"tile","w":1,"d":3,"x":3,"z":2,"layer":1,"rot":1},{"color":"tan","type":"tile","w":1,"d":3,"x":3,"z":3,"layer":1,"rot":1},{"color":"tan","type":"tile","w":1,"d":3,"x":3,"z":4,"layer":1,"rot":1},{"color":"tan","type":"tile","w":1,"d":3,"x":3,"z":5,"layer":1,"rot":1},{"color":"tan","type":"plate","w":1,"d":4,"x":2,"z":2,"layer":2,"rot":0},{"color":"tan","type":"plate","w":1,"d":3,"x":2,"z":6,"layer":2,"rot":1},{"color":"tan","type":"plate","w":1,"d":2,"x":5,"z":6,"layer":2,"rot":1},{"color":"tan","type":"plate","w":1,"d":4,"x":6,"z":2,"layer":2,"rot":0},{"color":"tan","type":"plate","w":1,"d":2,"x":2,"z":2,"layer":3,"rot":0},{"color":"tan","type":"plate","w":1,"d":3,"x":2,"z":4,"layer":3,"rot":0},{"color":"tan","type":"plate","w":1,"d":3,"x":3,"z":6,"layer":3,"rot":1},{"color":"tan","type":"plate","w":1,"d":3,"x":6,"z":4,"layer":3,"rot":0},{"color":"tan","type":"plate","w":1,"d":2,"x":6,"z":2,"layer":3,"rot":0},{"color":"tan","type":"plate","w":1,"d":4,"x":2,"z":2,"layer":4,"rot":0},{"color":"tan","type":"plate","w":1,"d":3,"x":2,"z":6,"layer":4,"rot":1},{"color":"tan","type":"plate","w":1,"d":2,"x":5,"z":6,"layer":4,"rot":1},{"color":"tan","type":"plate","w":1,"d":4,"x":6,"z":2,"layer":4,"rot":0},{"color":"tan","type":"plate","w":1,"d":2,"x":2,"z":2,"layer":5,"rot":0},{"color":"tan","type":"plate","w":1,"d":3,"x":2,"z":4,"layer":5,"rot":0},{"color":"tan","type":"plate","w":1,"d":3,"x":3,"z":6,"layer":5,"rot":1},{"color":"tan","type":"plate","w":1,"d":3,"x":6,"z":4,"layer":5,"rot":0},{"color":"tan","type":"plate","w":1,"d":2,"x":6,"z":2,"layer":5,"rot":0},{"color":"tan","type":"plate","w":1,"d":4,"x":2,"z":2,"layer":6,"rot":0},{"color":"tan","type":"plate","w":1,"d":3,"x":2,"z":6,"layer":6,"rot":1},{"color":"tan","type":"plate","w":1,"d":2,"x":5,"z":6,"layer":6,"rot":1},{"color":"tan","type":"plate","w":1,"d":4,"x":6,"z":2,"layer":6,"rot":0},{"color":"tan","type":"plate","w":1,"d":2,"x":2,"z":2,"layer":7,"rot":0},{"color":"tan","type":"plate","w":1,"d":3,"x":2,"z":4,"layer":7,"rot":0},{"color":"tan","type":"plate","w":1,"d":3,"x":3,"z":6,"layer":7,"rot":1},{"color":"tan","type":"plate","w":1,"d":3,"x":6,"z":4,"layer":7,"rot":0},{"color":"tan","type":"plate","w":1,"d":2,"x":6,"z":2,"layer":7,"rot":0},{"color":"tan","type":"plate","w":1,"d":4,"x":2,"z":2,"layer":8,"rot":0},{"color":"tan","type":"plate","w":1,"d":3,"x":2,"z":6,"layer":8,"rot":1},{"color":"tan","type":"plate","w":1,"d":2,"x":5,"z":6,"layer":8,"rot":1},{"color":"tan","type":"plate","w":1,"d":4,"x":6,"z":2,"layer":8,"rot":0},{"color":"tan","type":"plate","w":1,"d":2,"x":2,"z":2,"layer":9,"rot":0},{"color":"tan","type":"plate","w":1,"d":3,"x":2,"z":4,"layer":9,"rot":0},{"color":"tan","type":"plate","w":1,"d":3,"x":3,"z":6,"layer":9,"rot":1},{"color":"tan","type":"plate","w":1,"d":3,"x":6,"z":4,"layer":9,"rot":0},{"color":"tan","type":"plate","w":1,"d":2,"x":6,"z":2,"layer":9,"rot":0},{"color":"tan","type":"plate","w":1,"d":4,"x":2,"z":2,"layer":10,"rot":0},{"color":"tan","type":"plate","w":1,"d":3,"x":2,"z":6,"layer":10,"rot":1},{"color":"tan","type":"plate","w":1,"d":2,"x":5,"z":6,"layer":10,"rot":1},{"color":"tan","type":"plate","w":1,"d":4,"x":6,"z":2,"layer":10,"rot":0},{"color":"tan","type":"plate","w":1,"d":2,"x":2,"z":2,"layer":11,"rot":0},{"color":"tan","type":"plate","w":1,"d":3,"x":2,"z":4,"layer":11,"rot":0},{"color":"tan","type":"plate","w":1,"d":3,"x":3,"z":6,"layer":11,"rot":1},{"color":"tan","type":"plate","w":1,"d":3,"x":6,"z":4,"layer":11,"rot":0},{"color":"tan","type":"plate","w":1,"d":2,"x":6,"z":2,"layer":11,"rot":0},{"color":"tan","type":"plate","w":1,"d":4,"x":2,"z":2,"layer":12,"rot":0},{"color":"tan","type":"plate","w":1,"d":3,"x":2,"z":6,"layer":12,"rot":1},{"color":"tan","type":"plate","w":1,"d":2,"x":5,"z":6,"layer":12,"rot":1},{"color":"tan","type":"plate","w":1,"d":4,"x":6,"z":2,"layer":12,"rot":0},{"color":"tan","type":"plate","w":1,"d":2,"x":2,"z":2,"layer":13,"rot":0},{"color":"tan","type":"plate","w":1,"d":3,"x":2,"z":4,"layer":13,"rot":0},{"color":"tan","type":"plate","w":1,"d":3,"x":3,"z":6,"layer":13,"rot":1},{"color":"tan","type":"plate","w":1,"d":3,"x":6,"z":4,"layer":13,"rot":0},{"color":"tan","type":"plate","w":1,"d":2,"x":6,"z":2,"layer":13,"rot":0},{"color":"tan","type":"plate","w":1,"d":4,"x":2,"z":2,"layer":14,"rot":0},{"color":"tan","type":"plate","w":1,"d":3,"x":2,"z":6,"layer":14,"rot":1},{"color":"tan","type":"plate","w":1,"d":2,"x":5,"z":6,"layer":14,"rot":1},{"color":"tan","type":"plate","w":1,"d":4,"x":6,"z":2,"layer":14,"rot":0},{"color":"tan","type":"plate","w":1,"d":2,"x":2,"z":2,"layer":15,"rot":0},{"color":"tan","type":"plate","w":1,"d":3,"x":2,"z":4,"layer":15,"rot":0},{"color":"tan","type":"plate","w":1,"d":3,"x":3,"z":6,"layer":15,"rot":1},{"color":"tan","type":"plate","w":1,"d":3,"x":6,"z":4,"layer":15,"rot":0},{"color":"tan","type":"plate","w":1,"d":2,"x":6,"z":2,"layer":15,"rot":0},{"color":"tan","type":"plate","w":1,"d":4,"x":2,"z":2,"layer":16,"rot":0},{"color":"tan","type":"plate","w":1,"d":3,"x":2,"z":6,"layer":16,"rot":1},{"color":"tan","type":"plate","w":1,"d":2,"x":5,"z":6,"layer":16,"rot":1},{"color":"tan","type":"plate","w":1,"d":4,"x":6,"z":2,"layer":16,"rot":0},{"color":"tan","type":"snot","w":1,"d":1,"h":1,"x":2,"z":2,"layer":17,"rot":1},{"color":"tan","type":"snot","w":1,"d":1,"h":1,"x":6,"z":2,"layer":17,"rot":3},{"color":"tan","type":"plate","w":1,"d":4,"x":2,"z":3,"layer":17,"rot":0},{"color":"tan","type":"plate","w":1,"d":4,"x":6,"z":3,"layer":17,"rot":0},{"color":"tan","type":"plate","w":1,"d":3,"x":3,"z":6,"layer":17,"rot":1},{"color":"darkTan","type":"plate","w":1,"d":2,"x":2,"z":2,"layer":18,"rot":0},{"color":"darkTan","type":"plate","w":1,"d":3,"x":2,"z":4,"layer":18,"rot":0},{"color":"darkTan","type":"plate","w":1,"d":3,"x":3,"z":6,"layer":18,"rot":1},{"color":"darkTan","type":"plate","w":1,"d":3,"x":6,"z":4,"layer":18,"rot":0},{"color":"darkTan","type":"plate","w":1,"d":2,"x":6,"z":2,"layer":18,"rot":0},{"color":"darkTan","type":"plate","w":1,"d":4,"x":2,"z":2,"layer":19,"rot":0},{"color":"darkTan","type":"plate","w":1,"d":3,"x":2,"z":6,"layer":19,"rot":1},{"color":"darkTan","type":"plate","w":1,"d":2,"x":5,"z":6,"layer":19,"rot":1},{"color":"darkTan","type":"plate","w":1,"d":4,"x":6,"z":2,"layer":19,"rot":0},{"color":"darkTan","type":"plate","w":1,"d":2,"x":2,"z":2,"layer":20,"rot":0},{"color":"darkTan","type":"plate","w":1,"d":3,"x":2,"z":4,"layer":20,"rot":0},{"color":"darkTan","type":"plate","w":1,"d":3,"x":3,"z":6,"layer":20,"rot":1},{"color":"darkTan","type":"plate","w":1,"d":3,"x":6,"z":4,"layer":20,"rot":0},{"color":"darkTan","type":"plate","w":1,"d":2,"x":6,"z":2,"layer":20,"rot":0},{"color":"darkTan","type":"plate","w":1,"d":4,"x":2,"z":2,"layer":21,"rot":0},{"color":"darkTan","type":"plate","w":1,"d":3,"x":2,"z":6,"layer":21,"rot":1},{"color":"darkTan","type":"plate","w":1,"d":2,"x":5,"z":6,"layer":21,"rot":1},{"color":"darkTan","type":"plate","w":1,"d":4,"x":6,"z":2,"layer":21,"rot":0},{"color":"darkTan","type":"plate","w":1,"d":2,"x":2,"z":2,"layer":22,"rot":0},{"color":"darkTan","type":"plate","w":1,"d":3,"x":2,"z":4,"layer":22,"rot":0},{"color":"darkTan","type":"plate","w":1,"d":3,"x":3,"z":6,"layer":22,"rot":1},{"color":"darkTan","type":"plate","w":1,"d":3,"x":6,"z":4,"layer":22,"rot":0},{"color":"darkTan","type":"plate","w":1,"d":2,"x":6,"z":2,"layer":22,"rot":0},{"color":"darkTan","type":"plate","w":1,"d":4,"x":2,"z":2,"layer":23,"rot":0},{"color":"darkTan","type":"plate","w":1,"d":3,"x":2,"z":6,"layer":23,"rot":1},{"color":"darkTan","type":"plate","w":1,"d":2,"x":5,"z":6,"layer":23,"rot":1},{"color":"darkTan","type":"plate","w":1,"d":4,"x":6,"z":2,"layer":23,"rot":0}]};</script>
+<script src="./three.min.js"></script>
+<script src="./OrbitControls.js"></script>
+<script src="./engine/ueg-builder.js"></script>
+</body>
+</html>

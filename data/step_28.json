@@ -1,0 +1,167 @@
+{
+  "step": 28,
+  "title": "塔台尾端双侧斜坡收口模块（塔台阶段完工）",
+  "phaseName": "PHASE 04 // 吊臂旋转塔台底座",
+  "summary": "按左右两个黄框镜像拼出 2 组「倒斜坡 + 阶梯砖 + 2×4 盖板」侧翼收口模块，嵌入中央 1×4 锁缝长条合成 5 格宽平台，阶段四圆满完工！",
+  "zone": "turret",
+  "gridSize": {
+    "w": 12,
+    "d": 14
+  },
+  "frontLabel": "▲ 吊臂开口前端",
+  "rearLabel": "塔台配重后端 ▼",
+  "flipBottom": false,
+  "bom": [
+    {
+      "key": "s28_tan_inv1x2",
+      "color": "tan",
+      "type": "inv_slope",
+      "w": 1,
+      "d": 2,
+      "qty": 2,
+      "name": "棕黄 1×2 倒斜坡砖"
+    },
+    {
+      "key": "s28_tan_step1x2",
+      "color": "tan",
+      "type": "step_brick",
+      "w": 1,
+      "d": 2,
+      "qty": 2,
+      "name": "棕黄 1×2 弧面阶梯砖"
+    },
+    {
+      "key": "s28_tan_p1x4",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 4,
+      "qty": 1,
+      "name": "棕黄 1×4 平板"
+    },
+    {
+      "key": "s28_tan_p2x4",
+      "color": "tan",
+      "type": "plate",
+      "w": 2,
+      "d": 4,
+      "qty": 2,
+      "name": "棕黄 2×4 平板"
+    }
+  ],
+  "placements": [
+    {
+      "id": "s28_p1",
+      "bomKey": "s28_tan_inv1x2",
+      "color": "tan",
+      "type": "inv_slope",
+      "w": 1,
+      "d": 2,
+      "x": 3,
+      "z": 10,
+      "layer": 9,
+      "rot": 0
+    },
+    {
+      "id": "s28_p2",
+      "bomKey": "s28_tan_step1x2",
+      "color": "tan",
+      "type": "step_brick",
+      "w": 1,
+      "d": 2,
+      "h": 2,
+      "x": 3,
+      "z": 12,
+      "layer": 8,
+      "rot": 2
+    },
+    {
+      "id": "s28_p3",
+      "bomKey": "s28_tan_p2x4",
+      "color": "tan",
+      "type": "plate",
+      "w": 2,
+      "d": 4,
+      "x": 3,
+      "z": 10,
+      "layer": 10,
+      "rot": 0
+    },
+    {
+      "id": "s28_p4",
+      "bomKey": "s28_tan_inv1x2",
+      "color": "tan",
+      "type": "inv_slope",
+      "w": 1,
+      "d": 2,
+      "x": 7,
+      "z": 10,
+      "layer": 9,
+      "rot": 0
+    },
+    {
+      "id": "s28_p5",
+      "bomKey": "s28_tan_step1x2",
+      "color": "tan",
+      "type": "step_brick",
+      "w": 1,
+      "d": 2,
+      "h": 2,
+      "x": 7,
+      "z": 12,
+      "layer": 8,
+      "rot": 2
+    },
+    {
+      "id": "s28_p6",
+      "bomKey": "s28_tan_p2x4",
+      "color": "tan",
+      "type": "plate",
+      "w": 2,
+      "d": 4,
+      "x": 6,
+      "z": 10,
+      "layer": 10,
+      "rot": 0
+    },
+    {
+      "id": "s28_p7",
+      "bomKey": "s28_tan_p1x4",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 4,
+      "x": 5,
+      "z": 10,
+      "layer": 10,
+      "rot": 0
+    }
+  ],
+  "microSteps": [
+    {
+      "title": "【左黄框】拼装左侧斜坡收口翼板",
+      "instruction": "前段放 1 颗棕黄 1×2 倒斜坡砖（斜面朝前下收），紧接其后放 1 颗 1×2 弧面阶梯砖排成 1×4 滑轨（列 X=4，行 Z=11..14），上方盖上 1 块棕黄 2×4 平板（向内侧悬挑 1 列至 X=5）。",
+      "placeIds": [
+        "s28_p1",
+        "s28_p2",
+        "s28_p3"
+      ]
+    },
+    {
+      "title": "【右黄框】镜像拼装右侧斜坡收口翼板",
+      "instruction": "按同样方法在右侧（列 X=8，行 Z=11..14）前放 1 颗 1×2 倒斜坡砖、后放 1 颗 1×2 弧面阶梯砖，上方扣上第 2 块棕黄 2×4 平板（向内悬挑至列 X=7）。",
+      "placeIds": [
+        "s28_p4",
+        "s28_p5",
+        "s28_p6"
+      ]
+    },
+    {
+      "title": "嵌入中央 1×4 平板合拢收尾",
+      "instruction": "在左右两块 2×4 平板中间留出的 1×4 纵向槽位（列 X=6，行 Z=11..14），压入 1 块棕黄 1×4 平板将整体锁成 5 格宽完整基座！下一步开启独立「主吊臂外筒」竖立叠拼。",
+      "placeIds": [
+        "s28_p7"
+      ]
+    }
+  ]
+}

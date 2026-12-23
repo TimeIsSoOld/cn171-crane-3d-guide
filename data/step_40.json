@@ -1,0 +1,366 @@
+{
+  "step": 40,
+  "title": "🔄 翻转至右侧 · 粘贴吊臂右侧 13 号与红钩 2 号贴纸",
+  "phaseName": "PHASE 06 // 液压杆、总装合体与贴纸",
+  "summary": "将已合体的塔台吊臂组件水平旋转 180° 至右侧面（塔台带深灰竖格栅一侧），粘贴对称的 13 号吊臂长条贴纸与 2 号吊钩红白斜纹贴纸。",
+  "zone": "turret_boom",
+  "gridSize": {
+    "w": 12,
+    "d": 26
+  },
+  "frontLabel": "▲ 红色吊钩前端",
+  "rearLabel": "塔台配重尾端 ▼",
+  "flipBottom": false,
+  "basePlacements": [
+    {
+      "color": "darkGrey",
+      "type": "turntable",
+      "w": 4,
+      "d": 4,
+      "x": 4,
+      "z": 17,
+      "layer": 0,
+      "rot": 0
+    },
+    {
+      "color": "darkGrey",
+      "type": "plate",
+      "w": 8,
+      "d": 11,
+      "x": 2,
+      "z": 14,
+      "layer": 1,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "brick",
+      "w": 2,
+      "d": 8,
+      "h": 2,
+      "x": 2,
+      "z": 15,
+      "layer": 2,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "brick",
+      "w": 2,
+      "d": 8,
+      "h": 2,
+      "x": 8,
+      "z": 15,
+      "layer": 2,
+      "rot": 0
+    },
+    {
+      "color": "darkGrey",
+      "type": "plate",
+      "w": 4,
+      "d": 7,
+      "x": 4,
+      "z": 15,
+      "layer": 2,
+      "rot": 0
+    },
+    {
+      "color": "darkTan",
+      "type": "curve",
+      "w": 8,
+      "d": 2,
+      "h": 2,
+      "x": 2,
+      "z": 23,
+      "layer": 2,
+      "rot": 2
+    },
+    {
+      "color": "tan",
+      "type": "plate",
+      "w": 6,
+      "d": 17,
+      "x": 3,
+      "z": 6,
+      "layer": 4,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "brick",
+      "w": 1,
+      "d": 17,
+      "h": 2,
+      "x": 3,
+      "z": 6,
+      "layer": 5,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "brick",
+      "w": 1,
+      "d": 17,
+      "h": 2,
+      "x": 8,
+      "z": 6,
+      "layer": 5,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "brick",
+      "w": 1,
+      "d": 17,
+      "h": 2,
+      "x": 3,
+      "z": 6,
+      "layer": 7,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "brick",
+      "w": 1,
+      "d": 17,
+      "h": 2,
+      "x": 8,
+      "z": 6,
+      "layer": 7,
+      "rot": 0
+    },
+    {
+      "color": "darkTan",
+      "type": "brick",
+      "w": 4,
+      "d": 2,
+      "h": 2,
+      "x": 4,
+      "z": 21,
+      "layer": 5,
+      "rot": 0
+    },
+    {
+      "color": "darkTan",
+      "type": "brick",
+      "w": 4,
+      "d": 2,
+      "h": 2,
+      "x": 4,
+      "z": 21,
+      "layer": 7,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "tile",
+      "w": 6,
+      "d": 17,
+      "x": 3,
+      "z": 6,
+      "layer": 9,
+      "rot": 0
+    },
+    {
+      "color": "black",
+      "type": "brick",
+      "w": 4,
+      "d": 15,
+      "h": 2,
+      "x": 4,
+      "z": 6,
+      "layer": 5,
+      "rot": 0
+    },
+    {
+      "color": "black",
+      "type": "tile",
+      "w": 4,
+      "d": 15,
+      "x": 4,
+      "z": 6,
+      "layer": 7,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "brick",
+      "w": 4,
+      "d": 2,
+      "h": 2,
+      "x": 4,
+      "z": 4,
+      "layer": 5,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "tile",
+      "w": 4,
+      "d": 2,
+      "x": 4,
+      "z": 4,
+      "layer": 7,
+      "rot": 0
+    },
+    {
+      "color": "darkTan",
+      "type": "plate",
+      "w": 2,
+      "d": 1,
+      "x": 5,
+      "z": 3,
+      "layer": 6,
+      "rot": 0
+    },
+    {
+      "color": "red",
+      "type": "plate",
+      "w": 2,
+      "d": 3,
+      "x": 5,
+      "z": 0,
+      "layer": 3,
+      "rot": 0
+    },
+    {
+      "color": "red",
+      "type": "slope",
+      "w": 2,
+      "d": 1,
+      "x": 5,
+      "z": 0,
+      "layer": 4,
+      "rot": 2
+    },
+    {
+      "color": "red",
+      "type": "hook",
+      "w": 2,
+      "d": 1,
+      "h": 2,
+      "x": 5,
+      "z": 2,
+      "layer": 4,
+      "rot": 0
+    },
+    {
+      "color": "red",
+      "type": "tile",
+      "w": 2,
+      "d": 2,
+      "x": 5,
+      "z": 1,
+      "layer": 6,
+      "rot": 0
+    },
+    {
+      "color": "sticker",
+      "type": "sticker",
+      "w": 1,
+      "d": 10,
+      "x": 2,
+      "z": 7,
+      "layer": 7,
+      "rot": 0,
+      "stickerText": "BOOM-12"
+    },
+    {
+      "color": "red",
+      "type": "sticker",
+      "w": 1,
+      "d": 2,
+      "x": 4,
+      "z": 0,
+      "layer": 4,
+      "rot": 0,
+      "stickerText": "///"
+    },
+    {
+      "color": "darkTan",
+      "type": "hook",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 2,
+      "z": 20,
+      "layer": 4,
+      "rot": 0
+    },
+    {
+      "color": "darkTan",
+      "type": "hook",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 9,
+      "z": 20,
+      "layer": 4,
+      "rot": 0
+    }
+  ],
+  "bom": [
+    {
+      "key": "s40_s13",
+      "name": "13号 吊臂右侧机械长条贴纸",
+      "color": "sticker",
+      "type": "sticker",
+      "w": 1,
+      "d": 10,
+      "qty": 1
+    },
+    {
+      "key": "s40_s2",
+      "name": "2号 吊钩右侧红白警示斜纹贴纸",
+      "color": "red",
+      "type": "sticker",
+      "w": 1,
+      "d": 2,
+      "qty": 1
+    }
+  ],
+  "placements": [
+    {
+      "id": "s40_p1",
+      "bomKey": "s40_s13",
+      "color": "sticker",
+      "type": "sticker",
+      "w": 1,
+      "d": 10,
+      "x": 9,
+      "z": 7,
+      "layer": 7,
+      "rot": 0,
+      "stickerText": "BOOM-13"
+    },
+    {
+      "id": "s40_p2",
+      "bomKey": "s40_s2",
+      "color": "red",
+      "type": "sticker",
+      "w": 1,
+      "d": 2,
+      "x": 7,
+      "z": 0,
+      "layer": 4,
+      "rot": 0,
+      "stickerText": "///"
+    }
+  ],
+  "microSteps": [
+    {
+      "title": "粘贴 13 号主吊臂右侧长条机械结构贴纸",
+      "instruction": "🔄 将塔台吊臂总成转到右侧（靠近 3D 视口 右 R 标牌、塔台侧面有深灰竖格栅的一侧），取下【13号】长条贴纸，贴在主吊臂外筒右侧外壁（X=10 列、Z=8..17 行、L=7 层），注意避开下方侧凸点连接位！",
+      "placeIds": [
+        "s40_p1"
+      ]
+    },
+    {
+      "title": "粘贴 2 号红色吊钩右侧红白斜纹警示贴纸",
+      "instruction": "取下【2号】红白斜纹警示贴纸（///），对准前端红色 C 型吊钩的右侧壁（X=8 列、Z=1..2 行、L=4 层）平整贴牢，与另一侧 1 号贴纸完全镜像对称。",
+      "placeIds": [
+        "s40_p2"
+      ]
+    }
+  ]
+}

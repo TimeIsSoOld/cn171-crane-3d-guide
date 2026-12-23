@@ -1,0 +1,458 @@
+{
+  "step": 34,
+  "title": "【新模块】黑色伸缩内臂双层长导轨与尾端限位块",
+  "phaseName": "PHASE 05 // 主吊臂外筒与伸缩内臂",
+  "summary": "切换至平放长网格（10×24）独立拼装黑色伸缩内臂：先按右下黄框拼出 2×4 棕黄尾端限位块，再在其上方搭出长 21 格、错缝咬合的左右双层黑色长导轨。",
+  "zone": "inner_boom",
+  "gridSize": {
+    "w": 10,
+    "d": 24
+  },
+  "frontLabel": "▲ 吊钩连接前端",
+  "rearLabel": "内臂限位尾端 ▼",
+  "flipBottom": false,
+  "bom": [
+    {
+      "key": "s34_tan_j2x1",
+      "color": "tan",
+      "type": "plate",
+      "w": 2,
+      "d": 1,
+      "qty": 4,
+      "name": "棕黄 1×2 单凸点转接板"
+    },
+    {
+      "key": "s34_tan_p1x2",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 2,
+      "qty": 2,
+      "name": "棕黄 1×2 平板"
+    },
+    {
+      "key": "s34_blk_p1x2",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 2,
+      "qty": 1,
+      "name": "纯黑 1×2 平板"
+    },
+    {
+      "key": "s34_tan_p1x3",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 3,
+      "qty": 2,
+      "name": "棕黄 1×3 平板"
+    },
+    {
+      "key": "s34_blk_tp3x2",
+      "color": "black",
+      "type": "t_plate",
+      "w": 3,
+      "d": 2,
+      "qty": 1,
+      "name": "纯黑 2×3 T形凸点板"
+    },
+    {
+      "key": "s34_blk_p2x3",
+      "color": "black",
+      "type": "plate",
+      "w": 3,
+      "d": 2,
+      "qty": 1,
+      "name": "纯黑 2×3 平板"
+    },
+    {
+      "key": "s34_tan_p2x4",
+      "color": "tan",
+      "type": "plate",
+      "w": 4,
+      "d": 2,
+      "qty": 1,
+      "name": "棕黄 2×4 平板"
+    },
+    {
+      "key": "s34_blk_p1x6",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 6,
+      "qty": 8,
+      "name": "纯黑 1×6 长条板"
+    },
+    {
+      "key": "s34_blk_p1x8",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 8,
+      "qty": 2,
+      "name": "纯黑 1×8 长条板"
+    },
+    {
+      "key": "s34_blk_p1x4",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 4,
+      "qty": 2,
+      "name": "纯黑 1×4 平板"
+    }
+  ],
+  "placements": [
+    {
+      "id": "s34_p1",
+      "bomKey": "s34_tan_p2x4",
+      "color": "tan",
+      "type": "plate",
+      "w": 4,
+      "d": 2,
+      "x": 3,
+      "z": 21,
+      "layer": 0,
+      "rot": 0
+    },
+    {
+      "id": "s34_p2",
+      "bomKey": "s34_tan_j2x1",
+      "color": "tan",
+      "type": "plate",
+      "w": 2,
+      "d": 1,
+      "x": 3,
+      "z": 21,
+      "layer": 1,
+      "rot": 0
+    },
+    {
+      "id": "s34_p3",
+      "bomKey": "s34_tan_j2x1",
+      "color": "tan",
+      "type": "plate",
+      "w": 2,
+      "d": 1,
+      "x": 5,
+      "z": 21,
+      "layer": 1,
+      "rot": 0
+    },
+    {
+      "id": "s34_p4",
+      "bomKey": "s34_tan_j2x1",
+      "color": "tan",
+      "type": "plate",
+      "w": 2,
+      "d": 1,
+      "x": 3,
+      "z": 22,
+      "layer": 1,
+      "rot": 0
+    },
+    {
+      "id": "s34_p5",
+      "bomKey": "s34_tan_j2x1",
+      "color": "tan",
+      "type": "plate",
+      "w": 2,
+      "d": 1,
+      "x": 5,
+      "z": 22,
+      "layer": 1,
+      "rot": 0
+    },
+    {
+      "id": "s34_p6",
+      "bomKey": "s34_blk_p2x3",
+      "color": "black",
+      "type": "plate",
+      "w": 3,
+      "d": 2,
+      "x": 3,
+      "z": 2,
+      "layer": 1,
+      "rot": 0
+    },
+    {
+      "id": "s34_p7",
+      "bomKey": "s34_blk_tp3x2",
+      "color": "black",
+      "type": "t_plate",
+      "w": 3,
+      "d": 2,
+      "x": 3,
+      "z": 2,
+      "layer": 2,
+      "rot": 0
+    },
+    {
+      "id": "s34_p8",
+      "bomKey": "s34_blk_p1x6",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 6,
+      "x": 3,
+      "z": 3,
+      "layer": 2,
+      "rot": 0
+    },
+    {
+      "id": "s34_p9",
+      "bomKey": "s34_blk_p1x6",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 6,
+      "x": 5,
+      "z": 3,
+      "layer": 2,
+      "rot": 0
+    },
+    {
+      "id": "s34_p10",
+      "bomKey": "s34_blk_p1x6",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 6,
+      "x": 3,
+      "z": 9,
+      "layer": 2,
+      "rot": 0
+    },
+    {
+      "id": "s34_p11",
+      "bomKey": "s34_blk_p1x6",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 6,
+      "x": 5,
+      "z": 9,
+      "layer": 2,
+      "rot": 0
+    },
+    {
+      "id": "s34_p12",
+      "bomKey": "s34_blk_p1x6",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 6,
+      "x": 3,
+      "z": 15,
+      "layer": 2,
+      "rot": 0
+    },
+    {
+      "id": "s34_p13",
+      "bomKey": "s34_blk_p1x6",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 6,
+      "x": 5,
+      "z": 15,
+      "layer": 2,
+      "rot": 0
+    },
+    {
+      "id": "s34_p14",
+      "bomKey": "s34_tan_p1x2",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 2,
+      "x": 3,
+      "z": 21,
+      "layer": 2,
+      "rot": 0
+    },
+    {
+      "id": "s34_p15",
+      "bomKey": "s34_tan_p1x2",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 2,
+      "x": 5,
+      "z": 21,
+      "layer": 2,
+      "rot": 0
+    },
+    {
+      "id": "s34_p16",
+      "bomKey": "s34_blk_p1x4",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 4,
+      "x": 3,
+      "z": 2,
+      "layer": 3,
+      "rot": 0
+    },
+    {
+      "id": "s34_p17",
+      "bomKey": "s34_blk_p1x2",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 2,
+      "x": 4,
+      "z": 2,
+      "layer": 3,
+      "rot": 0
+    },
+    {
+      "id": "s34_p18",
+      "bomKey": "s34_blk_p1x4",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 4,
+      "x": 5,
+      "z": 2,
+      "layer": 3,
+      "rot": 0
+    },
+    {
+      "id": "s34_p19",
+      "bomKey": "s34_blk_p1x8",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 8,
+      "x": 3,
+      "z": 6,
+      "layer": 3,
+      "rot": 0
+    },
+    {
+      "id": "s34_p20",
+      "bomKey": "s34_blk_p1x8",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 8,
+      "x": 5,
+      "z": 6,
+      "layer": 3,
+      "rot": 0
+    },
+    {
+      "id": "s34_p21",
+      "bomKey": "s34_blk_p1x6",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 6,
+      "x": 3,
+      "z": 14,
+      "layer": 3,
+      "rot": 0
+    },
+    {
+      "id": "s34_p22",
+      "bomKey": "s34_blk_p1x6",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 6,
+      "x": 5,
+      "z": 14,
+      "layer": 3,
+      "rot": 0
+    },
+    {
+      "id": "s34_p23",
+      "bomKey": "s34_tan_p1x3",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 3,
+      "x": 3,
+      "z": 20,
+      "layer": 3,
+      "rot": 0
+    },
+    {
+      "id": "s34_p24",
+      "bomKey": "s34_tan_p1x3",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 3,
+      "x": 5,
+      "z": 20,
+      "layer": 3,
+      "rot": 0
+    }
+  ],
+  "microSteps": [
+    {
+      "title": "【右下黄框】拼装棕黄尾端限位块与前端底托",
+      "instruction": "在尾端（行 Z=22..23，列 X=4..7）放 1 块棕黄 2×4 平板，上面按「田」字摆满 4 颗棕黄 1×2 单凸点转接板（实战技巧：利用单凸点将宽 4 格的防脱限位块居中转接给上方宽 3 格的双导轨！）；同时在最前端（行 Z=3..4，列 X=4..6）垫放 1 块纯黑 2×3 平板。",
+      "placeIds": [
+        "s34_p1",
+        "s34_p2",
+        "s34_p3",
+        "s34_p4",
+        "s34_p5",
+        "s34_p6"
+      ]
+    },
+    {
+      "title": "铺设下层导轨前端 T 形桥与首段 1×6 黑条",
+      "instruction": "在前端黑底托上方（L=2，行 Z=3..4，列 X=4..6）扣上 1 块纯黑 2×3 T形凸点板；紧接 T 形板两侧缺口往后（列 X=4 与列 X=6，行 Z=4..9，中间空出列 X=5 滑槽）各铺 1 条纯黑 1×6 长条板。",
+      "placeIds": [
+        "s34_p7",
+        "s34_p8",
+        "s34_p9"
+      ]
+    },
+    {
+      "title": "延伸下层左右双导轨至尾端限位座",
+      "instruction": "沿左右两列（列 X=4 与列 X=6，L=2）继续向后各接 2 条纯黑 1×6 长条板（行 Z=10..21），最尾端（行 Z=22..23）各接 1 块棕黄 1×2 平板，扣合在尾端限位块的单排转接凸点上。",
+      "placeIds": [
+        "s34_p10",
+        "s34_p11",
+        "s34_p12",
+        "s34_p13",
+        "s34_p14",
+        "s34_p15"
+      ]
+    },
+    {
+      "title": "压装上层前端 1×4 导轨与中缝 1×2 芯块",
+      "instruction": "开始铺第 3 层错缝加固导轨（L=3）：前端左右两列（列 X=4 与列 X=6，行 Z=3..6）各压 1 块纯黑 1×4 平板，正中前端（列 X=5，行 Z=3..4）纵向嵌入 1 块纯黑 1×2 平板把前端封实。",
+      "placeIds": [
+        "s34_p16",
+        "s34_p17",
+        "s34_p18"
+      ]
+    },
+    {
+      "title": "跨缝压装上层中段 2 条 1×8 超长黑条",
+      "instruction": "紧接 1×4 平板后方（列 X=4 与列 X=6，行 Z=7..14），左右对称压上 2 条纯黑 1×8 长条板，将下层导轨的所有接缝牢牢锁成笔直刚体！",
+      "placeIds": [
+        "s34_p19",
+        "s34_p20"
+      ]
+    },
+    {
+      "title": "压装上层后段 1×6 黑条与尾端棕黄 1×3 收尾",
+      "instruction": "继续往后（列 X=4 与列 X=6，行 Z=15..20）左右各压 1 条纯黑 1×6 长条板，最后在尾端（行 Z=21..23）各压 1 块棕黄 1×3 平板跨缝锁紧尾端！",
+      "placeIds": [
+        "s34_p21",
+        "s34_p22",
+        "s34_p23",
+        "s34_p24"
+      ]
+    }
+  ]
+}

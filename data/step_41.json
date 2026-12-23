@@ -1,0 +1,501 @@
+{
+  "step": 41,
+  "title": "组装第一组白色球头液压联动支杆并扣合侧面",
+  "phaseName": "PHASE 06 // 液压杆、总装合体与贴纸",
+  "summary": "用白色球头液压连杆、底座板与棕黄卡扣/光面砖（共 6 种 7 颗）拼装第一组液压举升支杆，跨接在主吊臂外筒中段侧凸点与塔台底座之间。",
+  "zone": "turret_boom",
+  "gridSize": {
+    "w": 12,
+    "d": 26
+  },
+  "frontLabel": "▲ 红色吊钩前端",
+  "rearLabel": "塔台配重尾端 ▼",
+  "flipBottom": false,
+  "basePlacements": [
+    {
+      "color": "darkGrey",
+      "type": "turntable",
+      "w": 4,
+      "d": 4,
+      "x": 4,
+      "z": 17,
+      "layer": 0,
+      "rot": 0
+    },
+    {
+      "color": "darkGrey",
+      "type": "plate",
+      "w": 8,
+      "d": 11,
+      "x": 2,
+      "z": 14,
+      "layer": 1,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "brick",
+      "w": 2,
+      "d": 8,
+      "h": 2,
+      "x": 2,
+      "z": 15,
+      "layer": 2,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "brick",
+      "w": 2,
+      "d": 8,
+      "h": 2,
+      "x": 8,
+      "z": 15,
+      "layer": 2,
+      "rot": 0
+    },
+    {
+      "color": "darkGrey",
+      "type": "plate",
+      "w": 4,
+      "d": 7,
+      "x": 4,
+      "z": 15,
+      "layer": 2,
+      "rot": 0
+    },
+    {
+      "color": "darkTan",
+      "type": "curve",
+      "w": 8,
+      "d": 2,
+      "h": 2,
+      "x": 2,
+      "z": 23,
+      "layer": 2,
+      "rot": 2
+    },
+    {
+      "color": "tan",
+      "type": "plate",
+      "w": 6,
+      "d": 17,
+      "x": 3,
+      "z": 6,
+      "layer": 4,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "brick",
+      "w": 1,
+      "d": 17,
+      "h": 2,
+      "x": 3,
+      "z": 6,
+      "layer": 5,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "brick",
+      "w": 1,
+      "d": 17,
+      "h": 2,
+      "x": 8,
+      "z": 6,
+      "layer": 5,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "brick",
+      "w": 1,
+      "d": 17,
+      "h": 2,
+      "x": 3,
+      "z": 6,
+      "layer": 7,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "brick",
+      "w": 1,
+      "d": 17,
+      "h": 2,
+      "x": 8,
+      "z": 6,
+      "layer": 7,
+      "rot": 0
+    },
+    {
+      "color": "darkTan",
+      "type": "brick",
+      "w": 4,
+      "d": 2,
+      "h": 2,
+      "x": 4,
+      "z": 21,
+      "layer": 5,
+      "rot": 0
+    },
+    {
+      "color": "darkTan",
+      "type": "brick",
+      "w": 4,
+      "d": 2,
+      "h": 2,
+      "x": 4,
+      "z": 21,
+      "layer": 7,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "tile",
+      "w": 6,
+      "d": 17,
+      "x": 3,
+      "z": 6,
+      "layer": 9,
+      "rot": 0
+    },
+    {
+      "color": "black",
+      "type": "brick",
+      "w": 4,
+      "d": 15,
+      "h": 2,
+      "x": 4,
+      "z": 6,
+      "layer": 5,
+      "rot": 0
+    },
+    {
+      "color": "black",
+      "type": "tile",
+      "w": 4,
+      "d": 15,
+      "x": 4,
+      "z": 6,
+      "layer": 7,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "brick",
+      "w": 4,
+      "d": 2,
+      "h": 2,
+      "x": 4,
+      "z": 4,
+      "layer": 5,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "tile",
+      "w": 4,
+      "d": 2,
+      "x": 4,
+      "z": 4,
+      "layer": 7,
+      "rot": 0
+    },
+    {
+      "color": "darkTan",
+      "type": "plate",
+      "w": 2,
+      "d": 1,
+      "x": 5,
+      "z": 3,
+      "layer": 6,
+      "rot": 0
+    },
+    {
+      "color": "red",
+      "type": "plate",
+      "w": 2,
+      "d": 3,
+      "x": 5,
+      "z": 0,
+      "layer": 3,
+      "rot": 0
+    },
+    {
+      "color": "red",
+      "type": "slope",
+      "w": 2,
+      "d": 1,
+      "x": 5,
+      "z": 0,
+      "layer": 4,
+      "rot": 2
+    },
+    {
+      "color": "red",
+      "type": "hook",
+      "w": 2,
+      "d": 1,
+      "h": 2,
+      "x": 5,
+      "z": 2,
+      "layer": 4,
+      "rot": 0
+    },
+    {
+      "color": "red",
+      "type": "tile",
+      "w": 2,
+      "d": 2,
+      "x": 5,
+      "z": 1,
+      "layer": 6,
+      "rot": 0
+    },
+    {
+      "color": "sticker",
+      "type": "sticker",
+      "w": 1,
+      "d": 10,
+      "x": 2,
+      "z": 7,
+      "layer": 7,
+      "rot": 0,
+      "stickerText": "BOOM-12"
+    },
+    {
+      "color": "red",
+      "type": "sticker",
+      "w": 1,
+      "d": 2,
+      "x": 4,
+      "z": 0,
+      "layer": 4,
+      "rot": 0,
+      "stickerText": "///"
+    },
+    {
+      "color": "darkTan",
+      "type": "hook",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 2,
+      "z": 20,
+      "layer": 4,
+      "rot": 0
+    },
+    {
+      "color": "darkTan",
+      "type": "hook",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 9,
+      "z": 20,
+      "layer": 4,
+      "rot": 0
+    },
+    {
+      "color": "sticker",
+      "type": "sticker",
+      "w": 1,
+      "d": 10,
+      "x": 9,
+      "z": 7,
+      "layer": 7,
+      "rot": 0,
+      "stickerText": "BOOM-13"
+    },
+    {
+      "color": "red",
+      "type": "sticker",
+      "w": 1,
+      "d": 2,
+      "x": 7,
+      "z": 0,
+      "layer": 4,
+      "rot": 0,
+      "stickerText": "///"
+    }
+  ],
+  "bom": [
+    {
+      "key": "s41_b1",
+      "name": "白色 1×2 球头底座平板",
+      "color": "white",
+      "type": "plate",
+      "w": 1,
+      "d": 2,
+      "qty": 1
+    },
+    {
+      "key": "s41_b2",
+      "name": "白色 1×2 球头液压连杆件",
+      "color": "white",
+      "type": "cylinder_rod",
+      "w": 1,
+      "d": 2,
+      "qty": 1
+    },
+    {
+      "key": "s41_b3",
+      "name": "棕黄 1×2 铰接卡扣板 (油缸两端)",
+      "color": "tan",
+      "type": "hook",
+      "w": 1,
+      "d": 2,
+      "qty": 2
+    },
+    {
+      "key": "s41_b4",
+      "name": "棕黄 2×4 平板 (油缸芯板)",
+      "color": "tan",
+      "type": "plate",
+      "w": 2,
+      "d": 4,
+      "qty": 1
+    },
+    {
+      "key": "s41_b5",
+      "name": "棕黄 2×4 光面砖 (油缸前盖)",
+      "color": "tan",
+      "type": "tile",
+      "w": 2,
+      "d": 4,
+      "qty": 1
+    },
+    {
+      "key": "s41_b6",
+      "name": "棕黄 2×2 光面砖 (油缸后盖)",
+      "color": "tan",
+      "type": "tile",
+      "w": 2,
+      "d": 2,
+      "qty": 1
+    }
+  ],
+  "placements": [
+    {
+      "id": "s41_p1",
+      "bomKey": "s41_b1",
+      "color": "white",
+      "type": "plate",
+      "w": 1,
+      "d": 2,
+      "x": 9,
+      "z": 10,
+      "layer": 4,
+      "rot": 0
+    },
+    {
+      "id": "s41_p2",
+      "bomKey": "s41_b2",
+      "color": "white",
+      "type": "cylinder_rod",
+      "w": 1,
+      "d": 2,
+      "x": 9,
+      "z": 10,
+      "layer": 5,
+      "rot": 0
+    },
+    {
+      "id": "s41_p3",
+      "bomKey": "s41_b3",
+      "color": "tan",
+      "type": "hook",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 9,
+      "z": 12,
+      "layer": 4,
+      "rot": 1
+    },
+    {
+      "id": "s41_p4",
+      "bomKey": "s41_b4",
+      "color": "tan",
+      "type": "plate",
+      "w": 2,
+      "d": 4,
+      "x": 9,
+      "z": 13,
+      "layer": 4,
+      "rot": 0
+    },
+    {
+      "id": "s41_p5",
+      "bomKey": "s41_b3",
+      "color": "tan",
+      "type": "hook",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 9,
+      "z": 17,
+      "layer": 4,
+      "rot": 1
+    },
+    {
+      "id": "s41_p6",
+      "bomKey": "s41_b5",
+      "color": "tan",
+      "type": "tile",
+      "w": 2,
+      "d": 4,
+      "x": 9,
+      "z": 12,
+      "layer": 5,
+      "rot": 0
+    },
+    {
+      "id": "s41_p7",
+      "bomKey": "s41_b6",
+      "color": "tan",
+      "type": "tile",
+      "w": 2,
+      "d": 2,
+      "x": 9,
+      "z": 16,
+      "layer": 5,
+      "rot": 0
+    }
+  ],
+  "microSteps": [
+    {
+      "title": "叠合白色 1×2 球头活塞前端组件",
+      "instruction": "按图纸黄框内的白色小框：将 1 块白色 1×2 球头液压连杆件叠压在 1 块白色 1×2 平板上方（网格 X=10 列、Z=11..12 行、L=4..5 层），使白色圆球头朝向后方塔台侧。",
+      "placeIds": [
+        "s41_p1",
+        "s41_p2"
+      ]
+    },
+    {
+      "title": "排布棕黄液压油缸底层 3 段骨架",
+      "instruction": "在桌面排好油缸底层（X=10..11 列、Z=13..18 行、L=4 层）：中间放 1 块棕黄 2×4 平板（Z=14..17 行），前端（Z=13 行）与后端（Z=18 行）各横向紧贴摆放 1 块棕黄 1×2 铰接卡扣板，注意两端 C 型卡爪均朝外侧！",
+      "placeIds": [
+        "s41_p3",
+        "s41_p4",
+        "s41_p5"
+      ]
+    },
+    {
+      "title": "加盖棕黄 2×4 光面砖锁紧前端卡扣",
+      "instruction": "取 1 块棕黄 2×4 光面砖，从前端卡扣板跨缝往后压在底层前 4 排凸点上（X=10..11 列、Z=13..16 行、L=5 层），把前端铰接卡扣与 2×4 芯板牢牢锁为一体。",
+      "placeIds": [
+        "s41_p6"
+      ]
+    },
+    {
+      "title": "加盖棕黄 2×2 光面砖并扣合至吊臂与塔台",
+      "instruction": "将棕黄 2×2 光面砖压在油缸后 2 排凸点上（X=10..11 列、Z=17..18 行、L=5 层）锁住尾端卡扣；随后把白色圆球用力按入油缸前端卡爪，尾端卡爪扣上塔台侧面连接杆，白色块背面凹孔对准主吊臂侧面中段凸点按紧！",
+      "placeIds": [
+        "s41_p7"
+      ]
+    }
+  ]
+}

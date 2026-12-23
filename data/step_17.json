@@ -1,0 +1,195 @@
+{
+  "step": 17,
+  "title": "车顶舱盖与左侧边条收尾（车身封顶完工）",
+  "phaseName": "PHASE 02 // 驾驶舱与车体封顶",
+  "summary": "对应第 17 步图纸，将左前传感器顶帽、左侧 1×2 光面封条及中央两组长条黑色顶盖模块扣入车顶（层 L=11..12），宣告车身主体正面封顶完工！",
+  "zone": "chassis",
+  "gridSize": {
+    "w": 16,
+    "d": 36
+  },
+  "frontLabel": "▲ 车头前端",
+  "rearLabel": "车尾后端 ▼",
+  "flipBottom": false,
+  "bom": [
+    {
+      "key": "blk_cap_1x1",
+      "name": "纯黑 1×1 圆柱顶帽",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 1,
+      "qty": 1
+    },
+    {
+      "key": "blk_tile_1x2",
+      "name": "纯黑 1×2 光面砖",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 2,
+      "qty": 2
+    },
+    {
+      "key": "blk_tile_2x2",
+      "name": "纯黑 2×2 光面砖",
+      "color": "black",
+      "type": "tile",
+      "w": 2,
+      "d": 2,
+      "qty": 1
+    },
+    {
+      "key": "blk_tile_2x4",
+      "name": "纯黑 2×4 光面砖",
+      "color": "black",
+      "type": "tile",
+      "w": 2,
+      "d": 4,
+      "qty": 2
+    },
+    {
+      "key": "blk_plate_2x4",
+      "name": "纯黑 2×4 平板",
+      "color": "black",
+      "type": "plate",
+      "w": 2,
+      "d": 4,
+      "qty": 2
+    }
+  ],
+  "placements": [
+    {
+      "id": "s17_blk_cap_1x1_1",
+      "bomKey": "blk_cap_1x1",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 1,
+      "h": 1,
+      "x": 3,
+      "z": 5,
+      "layer": 11,
+      "rot": 0
+    },
+    {
+      "id": "s17_blk_tile_1x2_1",
+      "bomKey": "blk_tile_1x2",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 3,
+      "z": 7,
+      "layer": 11,
+      "rot": 0
+    },
+    {
+      "id": "s17_blk_tile_1x2_2",
+      "bomKey": "blk_tile_1x2",
+      "color": "black",
+      "type": "tile",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 8,
+      "z": 7,
+      "layer": 11,
+      "rot": 1
+    },
+    {
+      "id": "s17_blk_plate_2x4_1",
+      "bomKey": "blk_plate_2x4",
+      "color": "black",
+      "type": "plate",
+      "w": 2,
+      "d": 4,
+      "h": 1,
+      "x": 5,
+      "z": 6,
+      "layer": 11,
+      "rot": 0
+    },
+    {
+      "id": "s17_blk_plate_2x4_2",
+      "bomKey": "blk_plate_2x4",
+      "color": "black",
+      "type": "plate",
+      "w": 2,
+      "d": 4,
+      "h": 1,
+      "x": 8,
+      "z": 8,
+      "layer": 11,
+      "rot": 0
+    },
+    {
+      "id": "s17_blk_tile_2x4_1",
+      "bomKey": "blk_tile_2x4",
+      "color": "black",
+      "type": "tile",
+      "w": 2,
+      "d": 4,
+      "h": 1,
+      "x": 5,
+      "z": 6,
+      "layer": 12,
+      "rot": 0
+    },
+    {
+      "id": "s17_blk_tile_2x2_1",
+      "bomKey": "blk_tile_2x2",
+      "color": "black",
+      "type": "tile",
+      "w": 2,
+      "d": 2,
+      "h": 1,
+      "x": 5,
+      "z": 10,
+      "layer": 12,
+      "rot": 0
+    },
+    {
+      "id": "s17_blk_tile_2x4_2",
+      "bomKey": "blk_tile_2x4",
+      "color": "black",
+      "type": "tile",
+      "w": 2,
+      "d": 4,
+      "h": 1,
+      "x": 8,
+      "z": 8,
+      "layer": 12,
+      "rot": 0
+    }
+  ],
+  "microSteps": [
+    {
+      "title": "扣入左前传感器顶帽与边条光面砖",
+      "instruction": "在层 L=11 左侧列 X=4：将 1 颗 1×1 顶帽扣在左前角行 Z=6 底座上，后方行 Z=8..9 扣上 1 块 1×2 光面砖；同时在天窗前沿列 X=9..10、行 Z=8 横扣第 2 块 1×2 光面砖。",
+      "placeIds": [
+        "s17_blk_cap_1x1_1",
+        "s17_blk_tile_1x2_1",
+        "s17_blk_tile_1x2_2"
+      ]
+    },
+    {
+      "title": "嵌入两组天窗长条承托底板",
+      "instruction": "在层 L=11 车顶中部纵向并排放入 2 块 2×4 纯黑平板：左块位于列 X=6..7、行 Z=7..10，右块嵌入天窗凹槽列 X=9..10、行 Z=9..12（恰好卡在左右两排小斜坡之间）。",
+      "placeIds": [
+        "s17_blk_plate_2x4_1",
+        "s17_blk_plate_2x4_2"
+      ]
+    },
+    {
+      "title": "加盖顶层光滑舱门盖板",
+      "instruction": "升至最高层 L=12：左侧沿列 X=6..7、行 Z=7..12 依次扣上 1 块 2×4 光面砖与 1 块 2×2 光面砖组成加长顶盖；右侧在列 X=9..10、行 Z=9..12 扣上第 2 块 2×4 光面砖，轻轻按实整车顶面。",
+      "placeIds": [
+        "s17_blk_tile_2x4_1",
+        "s17_blk_tile_2x2_1",
+        "s17_blk_tile_2x4_2"
+      ]
+    }
+  ]
+}

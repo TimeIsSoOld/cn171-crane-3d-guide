@@ -1,0 +1,582 @@
+{
+  "step": 13,
+  "title": "驾驶舱 4×6 封顶、机舱三联凸起散热块与左右棕黄光面检修盖",
+  "phaseName": "PHASE 02 // 驾驶舱与车体封顶",
+  "summary": "用 4×6 与 2×8 板正式封闭驾驶舱天窗，在机舱中部加高 3 组 2×3 散热凸台，并用棕黄光面砖将左右两组检修盖封平，共 18 种 26 颗零件。",
+  "zone": "chassis",
+  "gridSize": {
+    "w": 16,
+    "d": 36
+  },
+  "frontLabel": "▲ FRONT 车头",
+  "rearLabel": "REAR 车尾 ▼",
+  "flipBottom": false,
+  "bom": [
+    {
+      "key": "dg_plate_1x1",
+      "color": "darkGrey",
+      "type": "plate",
+      "w": 1,
+      "d": 1,
+      "qty": 1,
+      "name": "深灰 1×1 方板"
+    },
+    {
+      "key": "dg_tile_1x2",
+      "color": "darkGrey",
+      "type": "tile",
+      "w": 1,
+      "d": 2,
+      "qty": 1,
+      "name": "深灰 1×2 光面砖"
+    },
+    {
+      "key": "dg_plate_1x2",
+      "color": "darkGrey",
+      "type": "plate",
+      "w": 1,
+      "d": 2,
+      "qty": 2,
+      "name": "深灰 1×2 板"
+    },
+    {
+      "key": "dg_corner_2x2",
+      "color": "darkGrey",
+      "type": "corner",
+      "w": 2,
+      "d": 2,
+      "qty": 1,
+      "name": "深灰 2×2 L形缺角板"
+    },
+    {
+      "key": "dg_tile_2x2",
+      "color": "darkGrey",
+      "type": "tile",
+      "w": 2,
+      "d": 2,
+      "qty": 1,
+      "name": "深灰 2×2 光面方砖"
+    },
+    {
+      "key": "bk_plate_1x3",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 3,
+      "qty": 1,
+      "name": "纯黑 1×3 窗顶压板"
+    },
+    {
+      "key": "dg_plate_1x3",
+      "color": "darkGrey",
+      "type": "plate",
+      "w": 1,
+      "d": 3,
+      "qty": 4,
+      "name": "深灰 1×3 板"
+    },
+    {
+      "key": "dg_tile_1x4",
+      "color": "darkGrey",
+      "type": "tile",
+      "w": 1,
+      "d": 4,
+      "qty": 1,
+      "name": "深灰 1×4 光面压条"
+    },
+    {
+      "key": "tan_tile_1x4",
+      "color": "tan",
+      "type": "tile",
+      "w": 1,
+      "d": 4,
+      "qty": 2,
+      "name": "棕黄 1×4 光面盖条"
+    },
+    {
+      "key": "dg_plate_1x4",
+      "color": "darkGrey",
+      "type": "plate",
+      "w": 1,
+      "d": 4,
+      "qty": 1,
+      "name": "深灰 1×4 长条板"
+    },
+    {
+      "key": "dg_plate_2x3",
+      "color": "darkGrey",
+      "type": "plate",
+      "w": 2,
+      "d": 3,
+      "qty": 3,
+      "name": "深灰 2×3 机匣顶板"
+    },
+    {
+      "key": "tan_tile_2x4",
+      "color": "tan",
+      "type": "tile",
+      "w": 2,
+      "d": 4,
+      "qty": 2,
+      "name": "棕黄 2×4 光面检修盖"
+    },
+    {
+      "key": "dg_tile_2x4",
+      "color": "darkGrey",
+      "type": "tile",
+      "w": 2,
+      "d": 4,
+      "qty": 1,
+      "name": "深灰 2×4 光面天窗盖"
+    },
+    {
+      "key": "dg_plate_2x4",
+      "color": "darkGrey",
+      "type": "plate",
+      "w": 2,
+      "d": 4,
+      "qty": 1,
+      "name": "深灰 2×4 板"
+    },
+    {
+      "key": "dg_slope_2x4",
+      "color": "darkGrey",
+      "type": "slope",
+      "w": 2,
+      "d": 4,
+      "qty": 1,
+      "name": "深灰 2×4 前风挡斜坡件"
+    },
+    {
+      "key": "dg_plate_1x6",
+      "color": "darkGrey",
+      "type": "plate",
+      "w": 1,
+      "d": 6,
+      "qty": 1,
+      "name": "深灰 1×6 长条板"
+    },
+    {
+      "key": "dg_plate_2x8",
+      "color": "darkGrey",
+      "type": "plate",
+      "w": 2,
+      "d": 8,
+      "qty": 1,
+      "name": "深灰 2×8 舱顶长板"
+    },
+    {
+      "key": "dg_plate_4x6",
+      "color": "darkGrey",
+      "type": "plate",
+      "w": 4,
+      "d": 6,
+      "qty": 1,
+      "name": "深灰 4×6 驾驶舱主顶板"
+    }
+  ],
+  "placements": [
+    {
+      "id": "s13_1",
+      "bomKey": "dg_slope_2x4",
+      "color": "darkGrey",
+      "type": "slope",
+      "w": 2,
+      "d": 4,
+      "h": 1,
+      "x": 5,
+      "z": 4,
+      "layer": 10,
+      "rot": 1
+    },
+    {
+      "id": "s13_2",
+      "bomKey": "dg_plate_4x6",
+      "color": "darkGrey",
+      "type": "plate",
+      "w": 4,
+      "d": 6,
+      "h": 1,
+      "x": 5,
+      "z": 5,
+      "layer": 11,
+      "rot": 0
+    },
+    {
+      "id": "s13_3",
+      "bomKey": "dg_plate_2x8",
+      "color": "darkGrey",
+      "type": "plate",
+      "w": 2,
+      "d": 8,
+      "h": 1,
+      "x": 9,
+      "z": 4,
+      "layer": 11,
+      "rot": 0
+    },
+    {
+      "id": "s13_4",
+      "bomKey": "dg_plate_1x6",
+      "color": "darkGrey",
+      "type": "plate",
+      "w": 1,
+      "d": 6,
+      "h": 1,
+      "x": 4,
+      "z": 5,
+      "layer": 11,
+      "rot": 0
+    },
+    {
+      "id": "s13_5",
+      "bomKey": "dg_plate_2x4",
+      "color": "darkGrey",
+      "type": "plate",
+      "w": 2,
+      "d": 4,
+      "h": 1,
+      "x": 4,
+      "z": 3,
+      "layer": 11,
+      "rot": 1
+    },
+    {
+      "id": "s13_6",
+      "bomKey": "dg_plate_1x4",
+      "color": "darkGrey",
+      "type": "plate",
+      "w": 1,
+      "d": 4,
+      "h": 1,
+      "x": 11,
+      "z": 5,
+      "layer": 11,
+      "rot": 0
+    },
+    {
+      "id": "s13_7",
+      "bomKey": "dg_plate_1x2",
+      "color": "darkGrey",
+      "type": "plate",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 11,
+      "z": 9,
+      "layer": 11,
+      "rot": 0
+    },
+    {
+      "id": "s13_8",
+      "bomKey": "dg_plate_1x2",
+      "color": "darkGrey",
+      "type": "plate",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 3,
+      "z": 7,
+      "layer": 11,
+      "rot": 0
+    },
+    {
+      "id": "s13_9",
+      "bomKey": "dg_corner_2x2",
+      "color": "darkGrey",
+      "type": "corner",
+      "w": 2,
+      "d": 2,
+      "h": 1,
+      "x": 2,
+      "z": 9,
+      "layer": 11,
+      "rot": 0
+    },
+    {
+      "id": "s13_10",
+      "bomKey": "dg_plate_1x1",
+      "color": "darkGrey",
+      "type": "plate",
+      "w": 1,
+      "d": 1,
+      "h": 1,
+      "x": 8,
+      "z": 4,
+      "layer": 11,
+      "rot": 0
+    },
+    {
+      "id": "s13_11",
+      "bomKey": "dg_tile_2x4",
+      "color": "darkGrey",
+      "type": "tile",
+      "w": 2,
+      "d": 4,
+      "h": 1,
+      "x": 5,
+      "z": 11,
+      "layer": 11,
+      "rot": 1
+    },
+    {
+      "id": "s13_12",
+      "bomKey": "dg_tile_1x4",
+      "color": "darkGrey",
+      "type": "tile",
+      "w": 1,
+      "d": 4,
+      "h": 1,
+      "x": 5,
+      "z": 13,
+      "layer": 11,
+      "rot": 1
+    },
+    {
+      "id": "s13_13",
+      "bomKey": "dg_tile_2x2",
+      "color": "darkGrey",
+      "type": "tile",
+      "w": 2,
+      "d": 2,
+      "h": 1,
+      "x": 9,
+      "z": 12,
+      "layer": 11,
+      "rot": 0
+    },
+    {
+      "id": "s13_14",
+      "bomKey": "dg_tile_1x2",
+      "color": "darkGrey",
+      "type": "tile",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 3,
+      "z": 11,
+      "layer": 11,
+      "rot": 0
+    },
+    {
+      "id": "s13_15",
+      "bomKey": "bk_plate_1x3",
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 2,
+      "z": 14,
+      "layer": 11,
+      "rot": 1
+    },
+    {
+      "id": "s13_16",
+      "bomKey": "dg_plate_1x3",
+      "color": "darkGrey",
+      "type": "plate",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 13,
+      "z": 19,
+      "layer": 11,
+      "rot": 0
+    },
+    {
+      "id": "s13_17",
+      "bomKey": "dg_plate_1x3",
+      "color": "darkGrey",
+      "type": "plate",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 2,
+      "z": 19,
+      "layer": 11,
+      "rot": 0
+    },
+    {
+      "id": "s13_18",
+      "bomKey": "dg_plate_1x3",
+      "color": "darkGrey",
+      "type": "plate",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 11,
+      "z": 12,
+      "layer": 11,
+      "rot": 0
+    },
+    {
+      "id": "s13_19",
+      "bomKey": "dg_plate_1x3",
+      "color": "darkGrey",
+      "type": "plate",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 4,
+      "z": 11,
+      "layer": 11,
+      "rot": 0
+    },
+    {
+      "id": "s13_20",
+      "bomKey": "dg_plate_2x3",
+      "color": "darkGrey",
+      "type": "plate",
+      "w": 2,
+      "d": 3,
+      "h": 1,
+      "x": 3,
+      "z": 15,
+      "layer": 11,
+      "rot": 0
+    },
+    {
+      "id": "s13_21",
+      "bomKey": "dg_plate_2x3",
+      "color": "darkGrey",
+      "type": "plate",
+      "w": 2,
+      "d": 3,
+      "h": 1,
+      "x": 6,
+      "z": 15,
+      "layer": 11,
+      "rot": 0
+    },
+    {
+      "id": "s13_22",
+      "bomKey": "dg_plate_2x3",
+      "color": "darkGrey",
+      "type": "plate",
+      "w": 2,
+      "d": 3,
+      "h": 1,
+      "x": 10,
+      "z": 15,
+      "layer": 11,
+      "rot": 0
+    },
+    {
+      "id": "s13_23",
+      "bomKey": "tan_tile_2x4",
+      "color": "tan",
+      "type": "tile",
+      "w": 2,
+      "d": 4,
+      "h": 1,
+      "x": 4,
+      "z": 19,
+      "layer": 11,
+      "rot": 1
+    },
+    {
+      "id": "s13_24",
+      "bomKey": "tan_tile_1x4",
+      "color": "tan",
+      "type": "tile",
+      "w": 1,
+      "d": 4,
+      "h": 1,
+      "x": 4,
+      "z": 21,
+      "layer": 11,
+      "rot": 1
+    },
+    {
+      "id": "s13_25",
+      "bomKey": "tan_tile_2x4",
+      "color": "tan",
+      "type": "tile",
+      "w": 2,
+      "d": 4,
+      "h": 1,
+      "x": 9,
+      "z": 19,
+      "layer": 11,
+      "rot": 1
+    },
+    {
+      "id": "s13_26",
+      "bomKey": "tan_tile_1x4",
+      "color": "tan",
+      "type": "tile",
+      "w": 1,
+      "d": 4,
+      "h": 1,
+      "x": 9,
+      "z": 21,
+      "layer": 11,
+      "rot": 1
+    }
+  ],
+  "microSteps": [
+    {
+      "title": "封闭驾驶舱 4×6 主顶板与前风挡内嵌斜坡",
+      "instruction": "先将 1 块深灰 2×4 前风挡斜坡件嵌入驾驶舱前端窗槽（L=10，列 X=6..9，行 Z=5..6），再在第 11 层（L=11）扣上深灰 4×6 驾驶舱主顶板（列 X=6..9，行 Z=6..11）、右侧 2×8 舱顶长板与左侧 1×6 长条板完成驾驶舱封顶。",
+      "placeIds": [
+        "s13_1",
+        "s13_2",
+        "s13_3",
+        "s13_4"
+      ]
+    },
+    {
+      "title": "补齐驾驶舱顶四周阶梯边板",
+      "instruction": "继续在驾驶舱顶（L=11）：前缘横扣 1 块深灰 2×4 板（行 Z=4..5，列 X=5..8），左右侧沿配齐 1×4 条板、2 块 1×2 板、1 块 2×2 L形缺角板与 1 颗 1×1 方板。",
+      "placeIds": [
+        "s13_5",
+        "s13_6",
+        "s13_7",
+        "s13_8",
+        "s13_9",
+        "s13_10"
+      ]
+    },
+    {
+      "title": "铺设驾驶舱后沿 2×4 光面天窗盖与光面饰条",
+      "instruction": "在驾驶舱顶后段（L=11，列 X=4..11，行 Z=12..14）：横向压上 1 块深灰 2×4 光面天窗盖与 1 根 1×4 光面压条，两侧点缀 1 块 2×2 光面方砖与 1 块 1×2 光面砖。",
+      "placeIds": [
+        "s13_11",
+        "s13_12",
+        "s13_13",
+        "s13_14"
+      ]
+    },
+    {
+      "title": "扣合左窗顶纯黑 1×3 压条与右舷红线落位 1×3 板",
+      "instruction": "在左舱纯黑侧窗后上沿（L=11，列 X=3..5，行 Z=15）横向扣上 1 块纯黑 1×3 窗顶压板；再按原图右上方红线指引将 4 块深灰 1×3 板分别扣在右侧检修盖外侧锁边（列 X=14）与舱尾过渡处。",
+      "placeIds": [
+        "s13_15",
+        "s13_16",
+        "s13_17",
+        "s13_18",
+        "s13_19"
+      ]
+    },
+    {
+      "title": "加高机舱中段三联 2×3 散热凸台",
+      "instruction": "在机舱中部储气罐之间（L=11，行 Z=16..18）：从左至右横向间隔排布 3 块深灰 2×3 机匣顶板（列 X=4..5、X=7..8、X=11..12），还原原图中醒目的三联立体散热模块。",
+      "placeIds": [
+        "s13_20",
+        "s13_21",
+        "s13_22"
+      ]
+    },
+    {
+      "title": "封盖机舱后段左右两组棕黄光面检修舱盖",
+      "instruction": "在第 12 步铺好的两组棕黄底座正上方（L=11，行 Z=20..22）：左右两侧各用 1 块棕黄 2×4 光面检修盖配 1 根棕黄 1×4 光面盖条（每侧拼成 4×3 光面矩形，左列 X=5..8，右列 X=10..13）平整封顶。",
+      "placeIds": [
+        "s13_23",
+        "s13_24",
+        "s13_25",
+        "s13_26"
+      ]
+    }
+  ]
+}

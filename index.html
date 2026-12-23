@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>UEG // CN171-11 重型工程吊车 · 45 步独立 3D 逐颗拼装总控台</title>
+<style>
+  :root {
+    --bg: #040810; --panel: rgba(10, 18, 32, 0.88); --panel-2: rgba(16, 28, 48, 0.92);
+    --border: rgba(0, 212, 255, 0.24); --border-dim: rgba(148, 163, 184, 0.16);
+    --cyan: #00d4ff; --amber: #f59e0b; --green: #10b981; --text: #eef6ff; --muted: #8ca3bf;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    min-height: 100vh; background: var(--bg); color: var(--text); font-family: var(--sans);
+    background-image:
+      linear-gradient(rgba(0, 212, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 212, 255, 0.04) 1px, transparent 1px),
+      radial-gradient(ellipse at 50% 0%, rgba(0, 212, 255, 0.15), transparent 60%);
+    background-size: 28px 28px, 28px 28px, 100% 100%;
+    padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 24px);
+  }
+  .header {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(6, 12, 22, 0.92); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border); padding: 16px 24px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+  }
+  .brand-row { display: flex; align-items: center; gap: 12px; }
+  .badge {
+    background: linear-gradient(135deg, rgba(245,158,11,0.25), rgba(245,158,11,0.06));
+    border: 1px solid var(--amber); color: #fbbf24; font-family: var(--mono);
+    font-weight: 800; font-size: 12px; padding: 5px 11px; letter-spacing: 0.8px;
+    clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+  }
+  .brand-row h1 { font-size: 18px; font-weight: 800; }
+  .brand-row p { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+  .header-right { display: flex; align-items: center; gap: 12px; }
+  .stat-pill {
+    background: var(--panel-2); border: 1px solid var(--border-dim); border-radius: 9px;
+    padding: 7px 13px; font-family: var(--mono); font-size: 12px;
+  }
+  .stat-pill strong { color: var(--cyan); }
+  .resume-btn {
+    height: 42px; padding: 0 18px; border-radius: 9px; text-decoration: none;
+    background: linear-gradient(135deg, #00d4ff, #0284c7); color: #02131f;
+    font-weight: 800; font-size: 13.5px; display: inline-flex; align-items: center; gap: 7px;
+    box-shadow: 0 4px 18px rgba(0, 212, 255, 0.3);
+  }
+
+  .container { max-width: 1360px; margin: 0 auto; padding: 22px 20px 48px; }
+  .phase-sec { margin-bottom: 30px; }
+  .phase-banner {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  }
+  .phase-banner h2 { font-size: 16px; font-weight: 800; color: var(--cyan); display: flex; align-items: center; gap: 10px; }
+  .phase-banner span { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px;
+  }
+  .card {
+    background: var(--panel); border: 1px solid var(--border-dim); border-radius: 12px;
+    overflow: hidden; text-decoration: none; color: inherit; display: flex; flex-direction: column;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    position: relative;
+  }
+  .card:hover {
+    transform: translateY(-3px); border-color: var(--cyan);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 18px rgba(0, 212, 255, 0.16);
+  }
+  .card.is-done { border-color: rgba(16, 185, 129, 0.55); }
+  .thumb-wrap {
+    height: 150px; background: #02050a; overflow: hidden; position: relative;
+    border-bottom: 1px solid var(--border-dim);
+  }
+  .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; opacity: 0.88; }
+  .step-badge {
+    position: absolute; top: 9px; left: 9px;
+    background: rgba(4, 10, 20, 0.88); border: 1px solid var(--cyan); color: var(--cyan);
+    font-family: var(--mono); font-size: 11.5px; font-weight: 800; padding: 3px 8px; border-radius: 6px;
+  }
+  .done-badge {
+    position: absolute; top: 9px; right: 9px; display: none;
+    background: var(--green); color: #022c22; font-weight: 900; font-size: 11px;
+    padding: 3px 8px; border-radius: 6px;
+  }
+  .card.is-done .done-badge { display: inline-block; }
+  .card-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+  .card-title { font-size: 14.5px; font-weight: 800; color: #fff; line-height: 1.35; }
+  .card-desc { font-size: 12px; color: var(--muted); line-height: 1.5; flex: 1; }
+  .card-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 8px; border-top: 1px solid rgba(148,163,184,0.1);
+    font-family: var(--mono); font-size: 11px; color: #cbd5e1;
+  }
+  .card-meta strong { color: var(--amber); }
+</style>
+</head>
+<body>
+  <header class="header">
+    <div class="brand-row">
+      <span class="badge">UEG // CN171-11</span>
+      <div>
+        <h1>重型 10 轮工程吊车 · 45 步独立 3D 逐颗拼装总控台</h1>
+        <p>MODEL xc92063 · 共 45 个独立 3D 文件 · 累计 1292 颗零件 / 238 个逐块微步骤</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="stat-pill">已完成 <strong id="doneCount">0</strong> / 45 步</div>
+      <a class="resume-btn" id="btnResume" href="./step_01.html">▶ 开始 / 继续拼装</a>
+    </div>
+  </header>
+
+  <main class="container" id="mainContainer"></main>
+
+  <script>
+    const PHASES = [{"id":1,"code":"PHASE 01","name":"阶段一：重型底盘与下层骨架","range":[1,6]},{"id":2,"code":"PHASE 02","name":"阶段二：驾驶舱与车体封顶","range":[7,17]},{"id":3,"code":"PHASE 03","name":"阶段三：防撞杠与 5 轴 10 轮","range":[18,20]},{"id":4,"code":"PHASE 04","name":"阶段四：吊臂旋转塔台底座","range":[21,28]},{"id":5,"code":"PHASE 05","name":"阶段五：主吊臂外筒与伸缩内臂","range":[29,38]},{"id":6,"code":"PHASE 06","name":"阶段六：液压杆、总装合体与贴纸","range":[39,45]}];
+    const CARDS = [{"step":1,"title":"双层长条底板合体（整车地基）","phaseName":"PHASE 01 // 重型底盘与下层骨架","summary":"Codex CLI 透视校正 17×41 纯 2 层结构：下层 60 颗（含 5 道留边横缝）+ 上层 69 颗（1×8 中脊隔开双纵槽与双棕黄 2×6 横梁），共 25 种 129 颗零件。","bomKinds":25,"totalPieces":129,"microCount":12},{"step":2,"title":"底盘外框围边与车尾 2 组角件","phaseName":"PHASE 01 // 重型底盘与下层骨架","summary":"在第 2 层围出「前小凹槽 + 中段 6×8 实心平台 + 后大凹槽」，并扣合车尾 2 组黄框双层角件，共 17 种 60 颗零件。","bomKinds":17,"totalPieces":60,"microCount":9},{"step":3,"title":"车头前护杠与 7 组棕黄侧裙子件","phaseName":"PHASE 01 // 重型底盘与下层骨架","summary":"逐个预拼 7 组黄框独立外挂模块（车头 1→2 中央护杠、左右棕白弧形护角、中段 4×6 棕黄大侧裙、后段 L 形翼板与尾部小立柱），共 17 种 42 颗零件。","bomKinds":17,"totalPieces":42,"microCount":7},{"step":4,"title":"中段棕黄加强梁与侧边包边找平","phaseName":"PHASE 01 // 重型底盘与下层骨架","summary":"在第 3 层用棕黄光面装甲条为全车两侧包边，中段密集铺设 22 颗 1×2 转接板与光面舱盖，车尾用纯黑长条锁边，共 19 种 66 颗零件。","bomKinds":19,"totalPieces":66,"microCount":7},{"step":5,"title":"前后舱黑色围墙与 4 组加强条","phaseName":"PHASE 01 // 重型底盘与下层骨架","summary":"预拼 4 个黄框纯黑侧护墙与前角加厚块，沿前后舱砌起第 4 层纯黑主车墙，并在中段预埋浅灰管路卡座，共 17 种 65 颗零件。","bomKinds":17,"totalPieces":65,"microCount":8},{"step":6,"title":"车尾平台封盖与中部机械管路细节","phaseName":"PHASE 01 // 重型底盘与下层骨架","summary":"在第 5 层用 6 块纯黑 2×10 大板封平车尾平台并加高前舱围框，同时在中段装入 4 组机械阀块与喷嘴，共 14 种 41 颗零件。","bomKinds":14,"totalPieces":41,"microCount":8},{"step":7,"title":"车身两侧长护板与 6 组悬挑外挂模块","phaseName":"PHASE 02 // 驾驶舱与车体封顶","summary":"拼装 6 组黄框悬挑侧裙子件（含车头右角护翼、左舱凹槽黑弧形管轨、左右中后段加长悬挑装甲裙板），共 13 种 30 颗零件。","bomKinds":13,"totalPieces":30,"microCount":6},{"step":8,"title":"后半段甲板大顶板封盖、前舱围框与 3 组侧挂扣","phaseName":"PHASE 02 // 驾驶舱与车体封顶","summary":"用 6×8 大板与 4 根 2×10 长板封盖车体后半段甲板，同步加高车头驾驶舱口字形围框、左凹槽棕黄饰条及 3 组黄框侧扣件，共 21 种 65 颗零件。","bomKinds":21,"totalPieces":65,"microCount":10},{"step":9,"title":"中舱 8×8 封顶、后甲板光面砖铺装与两侧 18 连斜坡甲","phaseName":"PHASE 02 // 驾驶舱与车体封顶","summary":"用 8×8 大板封闭中段机舱，在后甲板大面积铺设 2×4/1×4/1×3 光面砖与中心旋转基座，沿车身两侧排布 18 颗斜坡装甲砖并立起尾部双竖挡板，共 23 种 88 颗零件。","bomKinds":23,"totalPieces":88,"microCount":11},{"step":10,"title":"车头前端散热格栅总成（1→2）与车底棕黄防撞护板","phaseName":"PHASE 02 // 驾驶舱与车体封顶","summary":"拼装两组黄框前脸模块：先做纯黑底板配 4 块棕黄格栅的车底前护板，再做双 2×2 侧凸点转接架配 6 块深灰格栅的车头正脸模块，共 5 种 15 颗零件。","bomKinds":5,"totalPieces":15,"microCount":4},{"step":11,"title":"车头斜坡前额与车顶中段两大黄框凸起装甲盖板","phaseName":"PHASE 02 // 驾驶舱与车体封顶","summary":"在驾驶舱内嵌仪表斜坡并塑造车头前额斜面，随后拼装左、右两大黄框 L 型凸起机舱装甲盖板（4×8 大板与 2×4 光面盖）扣合在车顶中前段，共 20 种 50 颗零件。","bomKinds":20,"totalPieces":50,"microCount":8},{"step":12,"title":"左舱纯黑斜角视窗、黄框侧格栅（1→2）、四圆储气罐与双棕黄检修底板","phaseName":"PHASE 02 // 驾驶舱与车体封顶","summary":"拼装左舱纯黑斜坡观察窗、右侧黄框 1→2 外挂格栅模块，并在中后段机舱顶面布置 4 颗圆形储气罐盖、中央双凸起机匣及左右棕黄 4×3 检修底板，共 20 种 58 颗零件。","bomKinds":20,"totalPieces":58,"microCount":9},{"step":13,"title":"驾驶舱 4×6 封顶、机舱三联凸起散热块与左右棕黄光面检修盖","phaseName":"PHASE 02 // 驾驶舱与车体封顶","summary":"用 4×6 与 2×8 板正式封闭驾驶舱天窗，在机舱中部加高 3 组 2×3 散热凸台，并用棕黄光面砖将左右两组检修盖封平，共 18 种 26 颗零件。","bomKinds":18,"totalPieces":26,"microCount":6},{"step":14,"title":"驾驶舱左右大型 6 连斜坡护甲模块与舱顶纯黑切角长饰条","phaseName":"PHASE 02 // 驾驶舱与车体封顶","summary":"拼装左、右两大黄框 6 连斜坡侧护甲总成（SNOT 转接架 + 12 颗 1×3 长斜坡 + 光面压条），并加装车顶两侧纯黑与深灰斜坡装饰长条，完成驾驶舱与车体封顶阶段，共 6 种 31 颗零件。","bomKinds":6,"totalPieces":31,"microCount":6},{"step":15,"title":"驾驶舱顶部封顶与侧边格栅细节","phaseName":"PHASE 02 // 驾驶舱与车体封顶","summary":"使用纯黑光面砖、斜坡砖与后部双层加强横梁封平驾驶舱顶部（行 Z=6..15, 列 X=4..13, 层 L=9..10），并在右侧肩部嵌入 3 块散热格栅砖。","bomKinds":14,"totalPieces":36,"microCount":7},{"step":16,"title":"车顶前段天窗雷达小斜坡与细节","phaseName":"PHASE 02 // 驾驶舱与车体封顶","summary":"在驾驶舱顶部（行 Z=6..12, 列 X=4..11, 层 L=10..11）用 4 块 L 形缺角板围出中央雷达天窗框，加装 4 颗小斜坡护角、5 条光面装甲与左侧传感器底座。","bomKinds":5,"totalPieces":16,"microCount":4},{"step":17,"title":"车顶舱盖与左侧边条收尾（车身封顶完工）","phaseName":"PHASE 02 // 驾驶舱与车体封顶","summary":"对应第 17 步图纸，将左前传感器顶帽、左侧 1×2 光面封条及中央两组长条黑色顶盖模块扣入车顶（层 L=11..12），宣告车身主体正面封顶完工！","bomKinds":5,"totalPieces":8,"microCount":3},{"step":18,"title":"车头重型弧形防撞杠","phaseName":"PHASE 03 // 防撞杠与 5 轴 10 轮","summary":"按黄框先单独拼出宽 13 格、深 3 格的纯黑弧形重型前防撞杠（9×3 底板层 + 两侧各 3 块弧形护角与中部光面装甲层），再整体居中扣合到车头最前端（行 Z=1..3, 列 X=2..14, 层 L=2..3）。","bomKinds":6,"totalPieces":18,"microCount":4},{"step":19,"title":"🔄 翻转车底 · 安装 10 组轮轴固定座","phaseName":"PHASE 03 // 防撞杠与 5 轴 10 轮","summary":"将整台车身平稳翻转使车底朝上（3D 视图已自动切为仰视车底视角），在车底 5 条轴线（行 Z=6, 12, 18, 24, 30）左右两侧对称装上 10 颗带孔轮轴座，并在中段侧凹槽装入 2 块限位板。","bomKinds":2,"totalPieces":12,"microCount":3},{"step":20,"title":"组装 5 轴 10 轮与车底护板（重型底盘完工）","phaseName":"PHASE 03 // 防撞杠与 5 轴 10 轮","summary":"穿入 5 根白色长车轴，将 10 个棕金轮毂嵌入 10 条重型黑色宽胎并插装到五轴两端，最后用 20 块 2×3 平板与 20 条 1×4 平板拼出 10 组车轴锁紧护板扣在车底（层 L=-3..-2），十轮重型运载底盘大功告成！","bomKinds":5,"totalPieces":65,"microCount":7},{"step":21,"title":"【新模块】塔台双层底座与圆形旋转转盘","phaseName":"PHASE 04 // 吊臂旋转塔台底座","summary":"先把拼好的十轮车体放一旁，开始独立拼装吊臂旋转塔台（12×14 专属网格）：底部正中装 4×4 圆形旋转转盘（层 L=0），上方叠合下层（L=1）与带侧边倒斜坡的上层（L=2）「前棕黄+后深灰」复合承重底板。","bomKinds":17,"totalPieces":38,"microCount":6},{"step":22,"title":"塔台第 1 层棕黄滑道与两侧装甲基座","phaseName":"PHASE 04 // 吊臂旋转塔台底座","summary":"在塔台双层底座上方（层 L=3）中央铺满棕黄光面砖滑道（供主吊臂顺畅俯仰），左右两侧筑起棕黄+纯黑装甲墙基与 2 颗内倾小斜坡，并在尾端铺好配重仓凸点平台。","bomKinds":11,"totalPieces":22,"microCount":4},{"step":23,"title":"塔台第 2 层液压支耳、侧窗条与圆角配重墙","phaseName":"PHASE 04 // 吊臂旋转塔台底座","summary":"升至塔台层 L=4，在左右两壁最前端装上 2 颗带前伸球头的液压连接砖，向后砌起棕黄侧墙与纯黑侧窗窄条，并在塔台尾端围起圆弧转角配重后墙。","bomKinds":9,"totalPieces":16,"microCount":4},{"step":24,"title":"塔台第 3 层侧翼装甲与配重尾墙加高","phaseName":"PHASE 04 // 吊臂旋转塔台底座","summary":"升至塔台层 L=5，沿左右两侧装甲墙与后端圆角配重墙再加高一层棕黄平板与圆角砖（压住第 23 步的黑色侧窗条顶沿），为第 25 步封盖塔台顶部装甲做好准备。","bomKinds":4,"totalPieces":10,"microCount":3},{"step":25,"title":"塔台第 4 层两侧平滑装甲与侧凸点挂座","phaseName":"PHASE 04 // 吊臂旋转塔台底座","summary":"在塔台第 4 层（L=6）两侧翼铺设棕黄光面装甲板，右侧凹槽嵌入 2 颗侧凸点转接砖（供下一步外挂设备箱），并将后端半圆配重墙同步加高一层。","bomKinds":7,"totalPieces":12,"microCount":4},{"step":26,"title":"塔台配重顶沿封口与右侧深棕格栅设备箱","phaseName":"PHASE 04 // 吊臂旋转塔台底座","summary":"先在塔台后端第 5 层（L=7）完成半圆顶沿收口，再按右侧黄框用 L 形板与 T 形板拼出 2×5 底托，铺满 5 块深棕格栅砖后挂装到塔台右侧外挂位。","bomKinds":6,"totalPieces":13,"microCount":4},{"step":27,"title":"塔台铰接鞍座与双级阶梯倾斜装甲","phaseName":"PHASE 04 // 吊臂旋转塔台底座","summary":"按左右两个黄框分别拼出「带双侧球头的铰接基座」与「6 颗弧面阶梯砖组成的倾斜装甲坡面」，前后错位扣合在塔台中后段上方（L=8..10）。","bomKinds":5,"totalPieces":13,"microCount":5},{"step":28,"title":"塔台尾端双侧斜坡收口模块（塔台阶段完工）","phaseName":"PHASE 04 // 吊臂旋转塔台底座","summary":"按左右两个黄框镜像拼出 2 组「倒斜坡 + 阶梯砖 + 2×4 盖板」侧翼收口模块，嵌入中央 1×4 锁缝长条合成 5 格宽平台，阶段四圆满完工！","bomKinds":4,"totalPieces":7,"microCount":3},{"step":29,"title":"【新模块】主吊臂外筒起始滑道座与首圈 U 型环","phaseName":"PHASE 05 // 主吊臂外筒与伸缩内臂","summary":"与原厂图纸视角 100% 一致，将主吊臂竖立在 10×10 网格中央（5×5 方柱，列 X=3..7，行 Z=3..7，开口朝前）：先铺底层 U 框与 4 条光面内滑道，再压缝叠上第 1 圈 U 型环。","bomKinds":4,"totalPieces":13,"microCount":4},{"step":30,"title":"主吊臂外筒主体 · 7 组双层错缝棕黄 U 型环（63 颗）","phaseName":"PHASE 05 // 主吊臂外筒与伸缩内臂","summary":"本步共 63 颗棕黄平板，严格对应原图黄框「×7」重复结构！已为您拆解为 7 个清晰微步骤，每小步用 9 颗零件（下层 5 颗 + 上层 4 颗压缝）稳步向上叠高 2 层（L=3 直达 L=16）。","bomKinds":3,"totalPieces":63,"microCount":7},{"step":31,"title":"主吊臂中段液压支耳过渡 U 型环（L=17）","phaseName":"PHASE 05 // 主吊臂外筒与伸缩内臂","summary":"在第 17 层叠装带左右外伸侧凸点的棕黄过渡 U 型环（共 5 颗），两侧外露凸点是后续安装白色液压举升缸的关键支耳！","bomKinds":3,"totalPieces":5,"microCount":3},{"step":32,"title":"主吊臂臂头 · 3 组深棕双层加强 U 型环（27 颗）","phaseName":"PHASE 05 // 主吊臂外筒与伸缩内臂","summary":"对应原图黄框「×3」，改用深棕色（darkTan）平板按相同双层交错公式继续往上叠高 3 组共 6 层（L=18..23），塑造吊臂前段重型深色加强箍。","bomKinds":3,"totalPieces":27,"microCount":3},{"step":33,"title":"主吊臂外筒顶端深棕收口环与光面压边（外筒完工）","phaseName":"PHASE 05 // 主吊臂外筒与伸缩内臂","summary":"在主吊臂外筒最顶端（L=24..25）装上 3 块深棕 1×4 平板与 2 块深棕 1×4 光面压条，预留前端臂口卡位，主吊臂外筒独立模块完工！","bomKinds":2,"totalPieces":5,"microCount":3},{"step":34,"title":"【新模块】黑色伸缩内臂双层长导轨与尾端限位块","phaseName":"PHASE 05 // 主吊臂外筒与伸缩内臂","summary":"切换至平放长网格（10×24）独立拼装黑色伸缩内臂：先按右下黄框拼出 2×4 棕黄尾端限位块，再在其上方搭出长 21 格、错缝咬合的左右双层黑色长导轨。","bomKinds":10,"totalPieces":24,"microCount":6},{"step":35,"title":"第三节细长伸缩芯杆与内臂光面滑条封顶","phaseName":"PHASE 05 // 主吊臂外筒与伸缩内臂","summary":"先按右侧大黄框拼出带前端挂钩卡口与尾端防脱凸块的细长伸缩芯杆，嵌入内臂中央凹槽后，在两侧导轨顶面铺满黑色光面滑条并扣上前端锁箍！","bomKinds":8,"totalPieces":24,"microCount":6},{"step":36,"title":"组装红色 C 型重型工程吊钩并挂接内臂前端","phaseName":"PHASE 05 // 主吊臂外筒与伸缩内臂","summary":"用蓝色零件框中的 5 种共 6 颗正红色积木，拼出带倒刺钩尖的 C 型重型工程吊钩，并卡扣挂接到黑色伸缩内臂最前端棕黄吊耳横杆上。","bomKinds":5,"totalPieces":6,"microCount":4},{"step":37,"title":"核心合体：黑色伸缩内臂穿入棕黄主吊臂外筒","phaseName":"PHASE 05 // 主吊臂外筒与伸缩内臂","summary":"本步无额外零散小件，是将前序完成的「黑色伸缩内臂+红色吊钩总成」沿导轨滑槽顺滑插入「棕黄主吊臂外筒总成」的核心机械合体步！","bomKinds":11,"totalPieces":24,"microCount":3},{"step":38,"title":"安装吊臂前端顶口限位锁梁与尾部双侧铰接支座","phaseName":"PHASE 05 // 主吊臂外筒与伸缩内臂","summary":"合体后在主吊臂外筒前端顶口加装 1×4 棕黄限位横梁与 2 块光面砖防止内臂脱出，并在尾端底部左右两侧装上 2 组铰接卡扣支座。","bomKinds":4,"totalPieces":7,"microCount":4},{"step":39,"title":"粘贴吊臂左侧与红钩贴纸 · 主吊臂扣合塔台底座","phaseName":"PHASE 06 // 液压杆、总装合体与贴纸","summary":"先在主吊臂左侧面粘贴 12 号长条机械贴纸、在红色吊钩左侧粘贴 1 号红白警示斜纹贴纸，随后将主吊臂尾端铰接支座垂直扣合到旋转塔台底座上。","bomKinds":3,"totalPieces":4,"microCount":3},{"step":40,"title":"🔄 翻转至右侧 · 粘贴吊臂右侧 13 号与红钩 2 号贴纸","phaseName":"PHASE 06 // 液压杆、总装合体与贴纸","summary":"将已合体的塔台吊臂组件水平旋转 180° 至右侧面（塔台带深灰竖格栅一侧），粘贴对称的 13 号吊臂长条贴纸与 2 号吊钩红白斜纹贴纸。","bomKinds":2,"totalPieces":2,"microCount":2},{"step":41,"title":"组装第一组白色球头液压联动支杆并扣合侧面","phaseName":"PHASE 06 // 液压杆、总装合体与贴纸","summary":"用白色球头液压连杆、底座板与棕黄卡扣/光面砖（共 6 种 7 颗）拼装第一组液压举升支杆，跨接在主吊臂外筒中段侧凸点与塔台底座之间。","bomKinds":6,"totalPieces":7,"microCount":4},{"step":42,"title":"🔄 翻转镜像拼装另一侧液压联动支杆（塔台吊臂完工）","phaseName":"PHASE 06 // 液压杆、总装合体与贴纸","summary":"用相同规格的 6 种 7 颗零件，镜像拼装第二组白色球头液压联动支杆并扣合到另一侧（X=2..3 列），完成双液压缸重型吊臂塔台总成！","bomKinds":6,"totalPieces":7,"microCount":4},{"step":43,"title":"终极总装合体：重型吊臂塔台垂直扣合 10 轮运载底盘","phaseName":"PHASE 06 // 液压杆、总装合体与贴纸","summary":"迎来最激动人心的终极合体！将第 21~42 步完成的「双液压伸缩吊臂旋转塔台总成」，对准第 1~20 步完成的「10 轮重型运载车底盘」后甲板中心转盘槽垂直扣合！","bomKinds":10,"totalPieces":13,"microCount":3},{"step":44,"title":"粘贴全车右侧 CN171-11、塔台 171 与配重警示贴纸","phaseName":"PHASE 06 // 液压杆、总装合体与贴纸","summary":"对照原图蓝色贴纸框与引线编号（3号 / 5号 / 8号 / 9号 / 10号，共 5 张），依次完成车头侧面 CN171-11、中部舱门与轮拱、塔台 171 编号及配重斜纹贴纸粘贴。","bomKinds":5,"totalPieces":5,"microCount":4},{"step":45,"title":"🔄 粘贴全车左侧 CN171-11 与配重贴纸（全车圆满竣工！）","phaseName":"PHASE 06 // 液压杆、总装合体与贴纸","summary":"最后一步！转向全车另一侧，对照原图蓝色贴纸框粘贴最后 4 张贴纸（11号 CN171-11 主涂装、6号黑色舱门贴、4号左轮拱斜纹贴、7号塔台尾部配重斜纹贴），UEG // CN171-11 重型工程吊车荣耀竣工！","bomKinds":4,"totalPieces":4,"microCount":3}];
+    const KEY = "ueg_cn171_45files_done";
+    const doneSet = new Set(JSON.parse(localStorage.getItem(KEY) || "[]"));
+
+    document.getElementById("doneCount").textContent = doneSet.size;
+    let nextStep = 1;
+    for (let s = 1; s <= 45; s++) { if (!doneSet.has(s)) { nextStep = s; break; } }
+    const nextStr = String(nextStep).padStart(2, "0");
+    const btnR = document.getElementById("btnResume");
+    btnR.href = "./step_" + nextStr + ".html";
+    btnR.textContent = doneSet.size === 0 ? "▶ 从第 01 步开始拼装" : ("▶ 继续第 " + nextStr + " 步");
+
+    const main = document.getElementById("mainContainer");
+    PHASES.forEach(ph => {
+      const sec = document.createElement("section");
+      sec.className = "phase-sec";
+      const inPhase = CARDS.filter(c => c.step >= ph.range[0] && c.step <= ph.range[1]);
+      const doneInPh = inPhase.filter(c => doneSet.has(c.step)).length;
+      sec.innerHTML = `
+        <div class="phase-banner">
+          <h2>${ph.code} · ${ph.name}</h2>
+          <span>已完成 ${doneInPh} / ${inPhase.length} 步</span>
+        </div>
+        <div class="grid">
+          ${inPhase.map(c => {
+            const ns = String(c.step).padStart(2, "0");
+            const isD = doneSet.has(c.step);
+            return `
+              <a class="card ${isD ? "is-done" : ""}" href="./step_${ns}.html">
+                <div class="thumb-wrap">
+                  <img src="./steps/step_${ns}.jpg" loading="lazy" alt="Step ${ns}" />
+                  <span class="step-badge">STEP ${ns}</span>
+                  <span class="done-badge">✓ 已完成</span>
+                </div>
+                <div class="card-body">
+                  <div class="card-title">${c.title}</div>
+                  <div class="card-desc">${c.summary}</div>
+                  <div class="card-meta">
+                    <span>${c.bomKinds} 种 / <strong>${c.totalPieces} 颗</strong>零件</span>
+                    <span style="color:#00d4ff;">拆为 ${c.microCount} 小步 →</span>
+                  </div>
+                </div>
+              </a>
+            `;
+          }).join("")}
+        </div>
+      `;
+      main.appendChild(sec);
+    });
+  </script>
+</body>
+</html>

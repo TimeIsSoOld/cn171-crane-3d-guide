@@ -1,0 +1,544 @@
+{
+  "step": 14,
+  "title": "驾驶舱左右大型 6 连斜坡护甲模块与舱顶纯黑切角长饰条",
+  "phaseName": "PHASE 02 // 驾驶舱与车体封顶",
+  "summary": "拼装左、右两大黄框 6 连斜坡侧护甲总成（SNOT 转接架 + 12 颗 1×3 长斜坡 + 光面压条），并加装车顶两侧纯黑与深灰斜坡装饰长条，完成驾驶舱与车体封顶阶段，共 6 种 31 颗零件。",
+  "zone": "chassis",
+  "gridSize": {
+    "w": 16,
+    "d": 36
+  },
+  "frontLabel": "▲ FRONT 车头",
+  "rearLabel": "REAR 车尾 ▼",
+  "flipBottom": false,
+  "bom": [
+    {
+      "key": "dg_slope_1x2",
+      "color": "darkGrey",
+      "type": "slope",
+      "w": 1,
+      "d": 2,
+      "qty": 3,
+      "name": "深灰 1×2 切角斜坡砖"
+    },
+    {
+      "key": "bk_slope_1x2",
+      "color": "black",
+      "type": "slope",
+      "w": 1,
+      "d": 2,
+      "qty": 6,
+      "name": "纯黑 1×2 侧沿斜坡饰砖"
+    },
+    {
+      "key": "dg_slope_1x3",
+      "color": "darkGrey",
+      "type": "slope",
+      "w": 1,
+      "d": 3,
+      "qty": 12,
+      "name": "深灰 1×3 长斜坡装甲砖"
+    },
+    {
+      "key": "dg_snot_2x2",
+      "color": "darkGrey",
+      "type": "snot",
+      "w": 2,
+      "d": 2,
+      "qty": 4,
+      "name": "深灰 2×2 侧挂转接架"
+    },
+    {
+      "key": "dg_tile_1x3",
+      "color": "darkGrey",
+      "type": "tile",
+      "w": 1,
+      "d": 3,
+      "qty": 4,
+      "name": "深灰 1×3 光面压条"
+    },
+    {
+      "key": "dg_slope_2x2",
+      "color": "darkGrey",
+      "type": "slope",
+      "w": 2,
+      "d": 2,
+      "qty": 2,
+      "name": "深灰 2×2 宽斜坡前角砖"
+    }
+  ],
+  "placements": [
+    {
+      "id": "s14_1",
+      "bomKey": "dg_snot_2x2",
+      "color": "darkGrey",
+      "type": "snot",
+      "w": 2,
+      "d": 2,
+      "h": 2,
+      "x": 0,
+      "z": 3,
+      "layer": 9,
+      "rot": 1
+    },
+    {
+      "id": "s14_2",
+      "bomKey": "dg_snot_2x2",
+      "color": "darkGrey",
+      "type": "snot",
+      "w": 2,
+      "d": 2,
+      "h": 2,
+      "x": 0,
+      "z": 5,
+      "layer": 9,
+      "rot": 1
+    },
+    {
+      "id": "s14_3",
+      "bomKey": "dg_slope_1x3",
+      "color": "darkGrey",
+      "type": "slope",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 0,
+      "z": 2,
+      "layer": 11,
+      "rot": 3
+    },
+    {
+      "id": "s14_4",
+      "bomKey": "dg_slope_1x3",
+      "color": "darkGrey",
+      "type": "slope",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 0,
+      "z": 3,
+      "layer": 11,
+      "rot": 3
+    },
+    {
+      "id": "s14_5",
+      "bomKey": "dg_slope_1x3",
+      "color": "darkGrey",
+      "type": "slope",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 0,
+      "z": 4,
+      "layer": 11,
+      "rot": 3
+    },
+    {
+      "id": "s14_6",
+      "bomKey": "dg_slope_1x3",
+      "color": "darkGrey",
+      "type": "slope",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 0,
+      "z": 5,
+      "layer": 11,
+      "rot": 3
+    },
+    {
+      "id": "s14_7",
+      "bomKey": "dg_slope_1x3",
+      "color": "darkGrey",
+      "type": "slope",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 0,
+      "z": 6,
+      "layer": 11,
+      "rot": 3
+    },
+    {
+      "id": "s14_8",
+      "bomKey": "dg_slope_1x3",
+      "color": "darkGrey",
+      "type": "slope",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 0,
+      "z": 7,
+      "layer": 11,
+      "rot": 3
+    },
+    {
+      "id": "s14_9",
+      "bomKey": "dg_tile_1x3",
+      "color": "darkGrey",
+      "type": "tile",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 2,
+      "z": 2,
+      "layer": 12,
+      "rot": 0
+    },
+    {
+      "id": "s14_10",
+      "bomKey": "dg_tile_1x3",
+      "color": "darkGrey",
+      "type": "tile",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 2,
+      "z": 5,
+      "layer": 12,
+      "rot": 0
+    },
+    {
+      "id": "s14_11",
+      "bomKey": "dg_snot_2x2",
+      "color": "darkGrey",
+      "type": "snot",
+      "w": 2,
+      "d": 2,
+      "h": 2,
+      "x": 14,
+      "z": 3,
+      "layer": 9,
+      "rot": 3
+    },
+    {
+      "id": "s14_12",
+      "bomKey": "dg_snot_2x2",
+      "color": "darkGrey",
+      "type": "snot",
+      "w": 2,
+      "d": 2,
+      "h": 2,
+      "x": 14,
+      "z": 5,
+      "layer": 9,
+      "rot": 3
+    },
+    {
+      "id": "s14_13",
+      "bomKey": "dg_slope_1x3",
+      "color": "darkGrey",
+      "type": "slope",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 13,
+      "z": 2,
+      "layer": 11,
+      "rot": 1
+    },
+    {
+      "id": "s14_14",
+      "bomKey": "dg_slope_1x3",
+      "color": "darkGrey",
+      "type": "slope",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 13,
+      "z": 3,
+      "layer": 11,
+      "rot": 1
+    },
+    {
+      "id": "s14_15",
+      "bomKey": "dg_slope_1x3",
+      "color": "darkGrey",
+      "type": "slope",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 13,
+      "z": 4,
+      "layer": 11,
+      "rot": 1
+    },
+    {
+      "id": "s14_16",
+      "bomKey": "dg_slope_1x3",
+      "color": "darkGrey",
+      "type": "slope",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 13,
+      "z": 5,
+      "layer": 11,
+      "rot": 1
+    },
+    {
+      "id": "s14_17",
+      "bomKey": "dg_slope_1x3",
+      "color": "darkGrey",
+      "type": "slope",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 13,
+      "z": 6,
+      "layer": 11,
+      "rot": 1
+    },
+    {
+      "id": "s14_18",
+      "bomKey": "dg_slope_1x3",
+      "color": "darkGrey",
+      "type": "slope",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 13,
+      "z": 7,
+      "layer": 11,
+      "rot": 1
+    },
+    {
+      "id": "s14_19",
+      "bomKey": "dg_tile_1x3",
+      "color": "darkGrey",
+      "type": "tile",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 13,
+      "z": 2,
+      "layer": 12,
+      "rot": 0
+    },
+    {
+      "id": "s14_20",
+      "bomKey": "dg_tile_1x3",
+      "color": "darkGrey",
+      "type": "tile",
+      "w": 1,
+      "d": 3,
+      "h": 1,
+      "x": 13,
+      "z": 5,
+      "layer": 12,
+      "rot": 0
+    },
+    {
+      "id": "s14_21",
+      "bomKey": "dg_slope_2x2",
+      "color": "darkGrey",
+      "type": "slope",
+      "w": 2,
+      "d": 2,
+      "h": 1,
+      "x": 9,
+      "z": 3,
+      "layer": 12,
+      "rot": 1
+    },
+    {
+      "id": "s14_22",
+      "bomKey": "bk_slope_1x2",
+      "color": "black",
+      "type": "slope",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 9,
+      "z": 5,
+      "layer": 12,
+      "rot": 1
+    },
+    {
+      "id": "s14_23",
+      "bomKey": "bk_slope_1x2",
+      "color": "black",
+      "type": "slope",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 9,
+      "z": 6,
+      "layer": 12,
+      "rot": 1
+    },
+    {
+      "id": "s14_24",
+      "bomKey": "bk_slope_1x2",
+      "color": "black",
+      "type": "slope",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 9,
+      "z": 7,
+      "layer": 12,
+      "rot": 1
+    },
+    {
+      "id": "s14_25",
+      "bomKey": "dg_slope_1x2",
+      "color": "darkGrey",
+      "type": "slope",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 9,
+      "z": 8,
+      "layer": 12,
+      "rot": 1
+    },
+    {
+      "id": "s14_26",
+      "bomKey": "dg_slope_1x2",
+      "color": "darkGrey",
+      "type": "slope",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 9,
+      "z": 9,
+      "layer": 12,
+      "rot": 1
+    },
+    {
+      "id": "s14_27",
+      "bomKey": "dg_slope_2x2",
+      "color": "darkGrey",
+      "type": "slope",
+      "w": 2,
+      "d": 2,
+      "h": 1,
+      "x": 4,
+      "z": 3,
+      "layer": 12,
+      "rot": 3
+    },
+    {
+      "id": "s14_28",
+      "bomKey": "bk_slope_1x2",
+      "color": "black",
+      "type": "slope",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 4,
+      "z": 5,
+      "layer": 12,
+      "rot": 3
+    },
+    {
+      "id": "s14_29",
+      "bomKey": "bk_slope_1x2",
+      "color": "black",
+      "type": "slope",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 4,
+      "z": 6,
+      "layer": 12,
+      "rot": 3
+    },
+    {
+      "id": "s14_30",
+      "bomKey": "bk_slope_1x2",
+      "color": "black",
+      "type": "slope",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 4,
+      "z": 7,
+      "layer": 12,
+      "rot": 3
+    },
+    {
+      "id": "s14_31",
+      "bomKey": "dg_slope_1x2",
+      "color": "darkGrey",
+      "type": "slope",
+      "w": 1,
+      "d": 2,
+      "h": 1,
+      "x": 4,
+      "z": 8,
+      "layer": 12,
+      "rot": 3
+    }
+  ],
+  "microSteps": [
+    {
+      "title": "左黄框子件（步1）：拼装驾驶舱左侧 6 连斜坡装甲排",
+      "instruction": "按原图左大黄框：先将 2 颗深灰 2×2 侧挂转接架并排定位在驾驶舱左外侧壁（L=9..10，列 X=1..2，行 Z=4..7），再在其上方（L=11，列 X=1..3，行 Z=3..8）一字并排扣满 6 颗深灰 1×3 长斜坡装甲砖，斜面统一朝左外侧（rot=3）。",
+      "placeIds": [
+        "s14_1",
+        "s14_2",
+        "s14_3",
+        "s14_4",
+        "s14_5",
+        "s14_6",
+        "s14_7",
+        "s14_8"
+      ]
+    },
+    {
+      "title": "左黄框子件（步2）：用 2 根 1×3 光面压条锁紧左护甲顶沿",
+      "instruction": "取 2 根深灰 1×3 光面压条首尾相接压在左侧 6 颗长斜坡砖的内侧顶排凸点上（L=12，列 X=3，行 Z=3..8），将 6 颗斜坡砖牢牢锁成一整块侧翼装甲。",
+      "placeIds": [
+        "s14_9",
+        "s14_10"
+      ]
+    },
+    {
+      "title": "右黄框子件（步1）：拼装驾驶舱右侧 6 连斜坡装甲排",
+      "instruction": "按原图右大黄框镜像制作右侧护甲：将 2 颗深灰 2×2 侧挂转接架固定在驾驶舱右外侧壁（L=9..10，列 X=15..16，行 Z=4..7），上方（L=11，列 X=14..16，行 Z=3..8）并排扣满剩余 6 颗深灰 1×3 长斜坡装甲砖，斜面统一朝右外侧（rot=1）。",
+      "placeIds": [
+        "s14_11",
+        "s14_12",
+        "s14_13",
+        "s14_14",
+        "s14_15",
+        "s14_16",
+        "s14_17",
+        "s14_18"
+      ]
+    },
+    {
+      "title": "右黄框子件（步2）：用 2 根 1×3 光面压条锁紧右护甲顶沿",
+      "instruction": "取剩余 2 根深灰 1×3 光面压条首尾相接压在右侧 6 颗长斜坡砖的内侧顶排凸点上（L=12，列 X=14，行 Z=3..8），完成左右对称重装侧护甲。",
+      "placeIds": [
+        "s14_19",
+        "s14_20"
+      ]
+    },
+    {
+      "title": "粉框细节①：加装驾驶舱右顶沿黑灰斜坡饰条",
+      "instruction": "对照原图左下粉框放大图：沿驾驶舱顶右侧肩线（L=12，列 X=10..11，行 Z=4..10），前端装 1 块深灰 2×2 宽斜坡前角砖，向后依次排列 3 颗纯黑 1×2 侧沿斜坡饰砖与 2 颗深灰 1×2 切角斜坡砖。",
+      "placeIds": [
+        "s14_21",
+        "s14_22",
+        "s14_23",
+        "s14_24",
+        "s14_25",
+        "s14_26"
+      ]
+    },
+    {
+      "title": "粉框细节②：加装驾驶舱左顶沿黑灰斜坡饰条",
+      "instruction": "对照原图中右粉框放大图：沿驾驶舱顶左侧肩线（L=12，列 X=5..6，行 Z=4..9），前端装 1 块深灰 2×2 宽斜坡前角砖，向后依次排列 3 颗纯黑 1×2 侧沿斜坡饰砖与 1 颗深灰 1×2 切角斜坡砖，车头驾驶舱完美收官！",
+      "placeIds": [
+        "s14_27",
+        "s14_28",
+        "s14_29",
+        "s14_30",
+        "s14_31"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "step": 19,
+  "title": "🔄 翻转车底 · 安装 10 组轮轴固定座",
+  "phaseName": "PHASE 03 // 防撞杠与 5 轴 10 轮",
+  "summary": "将整台车身平稳翻转使车底朝上（3D 视图已自动切为仰视车底视角），在车底 5 条轴线（行 Z=6, 12, 18, 24, 30）左右两侧对称装上 10 颗带孔轮轴座，并在中段侧凹槽装入 2 块限位板。",
+  "zone": "chassis",
+  "gridSize": {
+    "w": 16,
+    "d": 36
+  },
+  "frontLabel": "▲ 车头前端",
+  "rearLabel": "车尾后端 ▼",
+  "flipBottom": true,
+  "bom": [
+    {
+      "key": "dg_axle_holder_2x1",
+      "name": "深灰 2×1 带孔轮轴座",
+      "color": "darkGrey",
+      "type": "axle_holder",
+      "w": 2,
+      "d": 1,
+      "qty": 10
+    },
+    {
+      "key": "dg_limiter_2x2",
+      "name": "深灰 2×2 单凸点限位板",
+      "color": "darkGrey",
+      "type": "plate",
+      "w": 2,
+      "d": 2,
+      "qty": 2
+    }
+  ],
+  "placements": [
+    {
+      "id": "s19_dg_axle_holder_2x1_1",
+      "bomKey": "dg_axle_holder_2x1",
+      "color": "darkGrey",
+      "type": "axle_holder",
+      "w": 2,
+      "d": 1,
+      "h": 2,
+      "x": 3,
+      "z": 5,
+      "layer": -2,
+      "rot": 0
+    },
+    {
+      "id": "s19_dg_axle_holder_2x1_2",
+      "bomKey": "dg_axle_holder_2x1",
+      "color": "darkGrey",
+      "type": "axle_holder",
+      "w": 2,
+      "d": 1,
+      "h": 2,
+      "x": 11,
+      "z": 5,
+      "layer": -2,
+      "rot": 0
+    },
+    {
+      "id": "s19_dg_axle_holder_2x1_3",
+      "bomKey": "dg_axle_holder_2x1",
+      "color": "darkGrey",
+      "type": "axle_holder",
+      "w": 2,
+      "d": 1,
+      "h": 2,
+      "x": 3,
+      "z": 11,
+      "layer": -2,
+      "rot": 0
+    },
+    {
+      "id": "s19_dg_axle_holder_2x1_4",
+      "bomKey": "dg_axle_holder_2x1",
+      "color": "darkGrey",
+      "type": "axle_holder",
+      "w": 2,
+      "d": 1,
+      "h": 2,
+      "x": 11,
+      "z": 11,
+      "layer": -2,
+      "rot": 0
+    },
+    {
+      "id": "s19_dg_limiter_2x2_1",
+      "bomKey": "dg_limiter_2x2",
+      "color": "darkGrey",
+      "type": "plate",
+      "w": 2,
+      "d": 2,
+      "h": 1,
+      "x": 2,
+      "z": 14,
+      "layer": -1,
+      "rot": 0
+    },
+    {
+      "id": "s19_dg_limiter_2x2_2",
+      "bomKey": "dg_limiter_2x2",
+      "color": "darkGrey",
+      "type": "plate",
+      "w": 2,
+      "d": 2,
+      "h": 1,
+      "x": 12,
+      "z": 14,
+      "layer": -1,
+      "rot": 0
+    },
+    {
+      "id": "s19_dg_axle_holder_2x1_5",
+      "bomKey": "dg_axle_holder_2x1",
+      "color": "darkGrey",
+      "type": "axle_holder",
+      "w": 2,
+      "d": 1,
+      "h": 2,
+      "x": 3,
+      "z": 17,
+      "layer": -2,
+      "rot": 0
+    },
+    {
+      "id": "s19_dg_axle_holder_2x1_6",
+      "bomKey": "dg_axle_holder_2x1",
+      "color": "darkGrey",
+      "type": "axle_holder",
+      "w": 2,
+      "d": 1,
+      "h": 2,
+      "x": 11,
+      "z": 17,
+      "layer": -2,
+      "rot": 0
+    },
+    {
+      "id": "s19_dg_axle_holder_2x1_7",
+      "bomKey": "dg_axle_holder_2x1",
+      "color": "darkGrey",
+      "type": "axle_holder",
+      "w": 2,
+      "d": 1,
+      "h": 2,
+      "x": 3,
+      "z": 23,
+      "layer": -2,
+      "rot": 0
+    },
+    {
+      "id": "s19_dg_axle_holder_2x1_8",
+      "bomKey": "dg_axle_holder_2x1",
+      "color": "darkGrey",
+      "type": "axle_holder",
+      "w": 2,
+      "d": 1,
+      "h": 2,
+      "x": 11,
+      "z": 23,
+      "layer": -2,
+      "rot": 0
+    },
+    {
+      "id": "s19_dg_axle_holder_2x1_9",
+      "bomKey": "dg_axle_holder_2x1",
+      "color": "darkGrey",
+      "type": "axle_holder",
+      "w": 2,
+      "d": 1,
+      "h": 2,
+      "x": 3,
+      "z": 29,
+      "layer": -2,
+      "rot": 0
+    },
+    {
+      "id": "s19_dg_axle_holder_2x1_10",
+      "bomKey": "dg_axle_holder_2x1",
+      "color": "darkGrey",
+      "type": "axle_holder",
+      "w": 2,
+      "d": 1,
+      "h": 2,
+      "x": 11,
+      "z": 29,
+      "layer": -2,
+      "rot": 0
+    }
+  ],
+  "microSteps": [
+    {
+      "title": "安装第 1、2 轴（前转向双轴）左右轮轴座",
+      "instruction": "翻转整车使车底朝上。在第 1 轴（行 Z=6）与第 2 轴（行 Z=12）的左右两侧（左列 X=4..5，右列 X=12..13，车底层 L=-2）对称扣入 4 颗深灰 2×1 带孔轮轴座，确保左右轴孔严格对齐成一条横线。",
+      "placeIds": [
+        "s19_dg_axle_holder_2x1_1",
+        "s19_dg_axle_holder_2x1_2",
+        "s19_dg_axle_holder_2x1_3",
+        "s19_dg_axle_holder_2x1_4"
+      ]
+    },
+    {
+      "title": "扣入车底中段左右 2 块侧裙限位板",
+      "instruction": "在第 2 轴与第 3 轴之间的车身两侧凹槽（行 Z=15..16，左列 X=3..4、右列 X=13..14，层 L=-1）各扣入 1 块深灰 2×2 单凸点限位板，加固中段侧裙。",
+      "placeIds": [
+        "s19_dg_limiter_2x2_1",
+        "s19_dg_limiter_2x2_2"
+      ]
+    },
+    {
+      "title": "安装第 3、4、5 轴（中后驱动三轴）左右轮轴座",
+      "instruction": "继续在车底后半段第 3 轴（行 Z=18）、第 4 轴（行 Z=24）与第 5 轴（行 Z=30）的左右两侧（列 X=4..5 与列 X=12..13，层 L=-2）对称扣齐其余 6 颗深灰带孔轮轴座。",
+      "placeIds": [
+        "s19_dg_axle_holder_2x1_5",
+        "s19_dg_axle_holder_2x1_6",
+        "s19_dg_axle_holder_2x1_7",
+        "s19_dg_axle_holder_2x1_8",
+        "s19_dg_axle_holder_2x1_9",
+        "s19_dg_axle_holder_2x1_10"
+      ]
+    }
+  ]
+}

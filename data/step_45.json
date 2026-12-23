@@ -1,0 +1,693 @@
+{
+  "step": 45,
+  "title": "🔄 粘贴全车左侧 CN171-11 与配重贴纸（全车圆满竣工！）",
+  "phaseName": "PHASE 06 // 液压杆、总装合体与贴纸",
+  "summary": "最后一步！转向全车另一侧，对照原图蓝色贴纸框粘贴最后 4 张贴纸（11号 CN171-11 主涂装、6号黑色舱门贴、4号左轮拱斜纹贴、7号塔台尾部配重斜纹贴），UEG // CN171-11 重型工程吊车荣耀竣工！",
+  "zone": "chassis",
+  "gridSize": {
+    "w": 16,
+    "d": 36
+  },
+  "frontLabel": "▲ 车头前端 (驾驶舱)",
+  "rearLabel": "车尾后端 (配重端) ▼",
+  "flipBottom": false,
+  "basePlacements": [
+    {
+      "color": "black",
+      "type": "wheel",
+      "w": 3,
+      "d": 2,
+      "h": 3,
+      "x": 0,
+      "z": 4,
+      "layer": 0,
+      "rot": 1
+    },
+    {
+      "color": "black",
+      "type": "wheel",
+      "w": 3,
+      "d": 2,
+      "h": 3,
+      "x": 14,
+      "z": 4,
+      "layer": 0,
+      "rot": 1
+    },
+    {
+      "color": "white",
+      "type": "axle",
+      "w": 12,
+      "d": 1,
+      "x": 2,
+      "z": 5,
+      "layer": 1,
+      "rot": 0
+    },
+    {
+      "color": "black",
+      "type": "wheel",
+      "w": 3,
+      "d": 2,
+      "h": 3,
+      "x": 0,
+      "z": 9,
+      "layer": 0,
+      "rot": 1
+    },
+    {
+      "color": "black",
+      "type": "wheel",
+      "w": 3,
+      "d": 2,
+      "h": 3,
+      "x": 14,
+      "z": 9,
+      "layer": 0,
+      "rot": 1
+    },
+    {
+      "color": "white",
+      "type": "axle",
+      "w": 12,
+      "d": 1,
+      "x": 2,
+      "z": 10,
+      "layer": 1,
+      "rot": 0
+    },
+    {
+      "color": "black",
+      "type": "wheel",
+      "w": 3,
+      "d": 2,
+      "h": 3,
+      "x": 0,
+      "z": 18,
+      "layer": 0,
+      "rot": 1
+    },
+    {
+      "color": "black",
+      "type": "wheel",
+      "w": 3,
+      "d": 2,
+      "h": 3,
+      "x": 14,
+      "z": 18,
+      "layer": 0,
+      "rot": 1
+    },
+    {
+      "color": "white",
+      "type": "axle",
+      "w": 12,
+      "d": 1,
+      "x": 2,
+      "z": 19,
+      "layer": 1,
+      "rot": 0
+    },
+    {
+      "color": "black",
+      "type": "wheel",
+      "w": 3,
+      "d": 2,
+      "h": 3,
+      "x": 0,
+      "z": 23,
+      "layer": 0,
+      "rot": 1
+    },
+    {
+      "color": "black",
+      "type": "wheel",
+      "w": 3,
+      "d": 2,
+      "h": 3,
+      "x": 14,
+      "z": 23,
+      "layer": 0,
+      "rot": 1
+    },
+    {
+      "color": "white",
+      "type": "axle",
+      "w": 12,
+      "d": 1,
+      "x": 2,
+      "z": 24,
+      "layer": 1,
+      "rot": 0
+    },
+    {
+      "color": "black",
+      "type": "wheel",
+      "w": 3,
+      "d": 2,
+      "h": 3,
+      "x": 0,
+      "z": 28,
+      "layer": 0,
+      "rot": 1
+    },
+    {
+      "color": "black",
+      "type": "wheel",
+      "w": 3,
+      "d": 2,
+      "h": 3,
+      "x": 14,
+      "z": 28,
+      "layer": 0,
+      "rot": 1
+    },
+    {
+      "color": "white",
+      "type": "axle",
+      "w": 12,
+      "d": 1,
+      "x": 2,
+      "z": 29,
+      "layer": 1,
+      "rot": 0
+    },
+    {
+      "color": "black",
+      "type": "curve",
+      "w": 10,
+      "d": 2,
+      "h": 2,
+      "x": 3,
+      "z": 1,
+      "layer": 2,
+      "rot": 0
+    },
+    {
+      "color": "darkGrey",
+      "type": "plate",
+      "w": 12,
+      "d": 31,
+      "x": 2,
+      "z": 3,
+      "layer": 2,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 29,
+      "x": 2,
+      "z": 3,
+      "layer": 3,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 29,
+      "x": 13,
+      "z": 3,
+      "layer": 3,
+      "rot": 0
+    },
+    {
+      "color": "black",
+      "type": "brick",
+      "w": 10,
+      "d": 30,
+      "h": 2,
+      "x": 3,
+      "z": 3,
+      "layer": 3,
+      "rot": 0
+    },
+    {
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 29,
+      "x": 2,
+      "z": 4,
+      "layer": 4,
+      "rot": 0
+    },
+    {
+      "color": "black",
+      "type": "plate",
+      "w": 1,
+      "d": 29,
+      "x": 13,
+      "z": 4,
+      "layer": 4,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "brick",
+      "w": 1,
+      "d": 8,
+      "h": 2,
+      "x": 2,
+      "z": 4,
+      "layer": 5,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "brick",
+      "w": 1,
+      "d": 8,
+      "h": 2,
+      "x": 13,
+      "z": 4,
+      "layer": 5,
+      "rot": 0
+    },
+    {
+      "color": "black",
+      "type": "brick",
+      "w": 10,
+      "d": 7,
+      "h": 2,
+      "x": 3,
+      "z": 3,
+      "layer": 5,
+      "rot": 0
+    },
+    {
+      "color": "transBlue",
+      "type": "brick",
+      "w": 10,
+      "d": 3,
+      "h": 2,
+      "x": 3,
+      "z": 10,
+      "layer": 5,
+      "rot": 0
+    },
+    {
+      "color": "black",
+      "type": "brick",
+      "w": 10,
+      "d": 2,
+      "h": 2,
+      "x": 3,
+      "z": 13,
+      "layer": 5,
+      "rot": 0
+    },
+    {
+      "color": "black",
+      "type": "slope",
+      "w": 8,
+      "d": 3,
+      "x": 4,
+      "z": 3,
+      "layer": 7,
+      "rot": 0
+    },
+    {
+      "color": "black",
+      "type": "tile",
+      "w": 8,
+      "d": 8,
+      "x": 4,
+      "z": 6,
+      "layer": 7,
+      "rot": 0
+    },
+    {
+      "color": "black",
+      "type": "brick",
+      "w": 12,
+      "d": 18,
+      "h": 2,
+      "x": 2,
+      "z": 15,
+      "layer": 5,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "tile",
+      "w": 3,
+      "d": 4,
+      "x": 4,
+      "z": 15,
+      "layer": 7,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "tile",
+      "w": 3,
+      "d": 4,
+      "x": 9,
+      "z": 15,
+      "layer": 7,
+      "rot": 0
+    },
+    {
+      "color": "black",
+      "type": "tile",
+      "w": 12,
+      "d": 13,
+      "x": 2,
+      "z": 19,
+      "layer": 7,
+      "rot": 0
+    },
+    {
+      "color": "black",
+      "type": "plate",
+      "w": 12,
+      "d": 1,
+      "x": 2,
+      "z": 32,
+      "layer": 7,
+      "rot": 0
+    },
+    {
+      "color": "black",
+      "type": "tile",
+      "w": 10,
+      "d": 1,
+      "x": 3,
+      "z": 32,
+      "layer": 8,
+      "rot": 0
+    },
+    {
+      "color": "darkGrey",
+      "type": "turntable",
+      "w": 4,
+      "d": 4,
+      "x": 6,
+      "z": 21,
+      "layer": 8,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "plate",
+      "w": 8,
+      "d": 11,
+      "x": 4,
+      "z": 17,
+      "layer": 9,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "brick",
+      "w": 2,
+      "d": 9,
+      "h": 2,
+      "x": 4,
+      "z": 18,
+      "layer": 10,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "brick",
+      "w": 2,
+      "d": 9,
+      "h": 2,
+      "x": 10,
+      "z": 18,
+      "layer": 10,
+      "rot": 0
+    },
+    {
+      "color": "darkTan",
+      "type": "curve",
+      "w": 8,
+      "d": 2,
+      "h": 2,
+      "x": 4,
+      "z": 27,
+      "layer": 10,
+      "rot": 2
+    },
+    {
+      "color": "tan",
+      "type": "brick",
+      "w": 1,
+      "d": 5,
+      "h": 2,
+      "x": 3,
+      "z": 14,
+      "layer": 10,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "brick",
+      "w": 1,
+      "d": 5,
+      "h": 2,
+      "x": 12,
+      "z": 14,
+      "layer": 10,
+      "rot": 0
+    },
+    {
+      "color": "white",
+      "type": "cylinder_rod",
+      "w": 1,
+      "d": 2,
+      "x": 4,
+      "z": 12,
+      "layer": 12,
+      "rot": 0
+    },
+    {
+      "color": "white",
+      "type": "cylinder_rod",
+      "w": 1,
+      "d": 2,
+      "x": 11,
+      "z": 12,
+      "layer": 12,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "brick",
+      "w": 6,
+      "d": 14,
+      "h": 2,
+      "x": 5,
+      "z": 12,
+      "layer": 12,
+      "rot": 0
+    },
+    {
+      "color": "tan",
+      "type": "tile",
+      "w": 6,
+      "d": 14,
+      "x": 5,
+      "z": 12,
+      "layer": 14,
+      "rot": 0
+    },
+    {
+      "color": "black",
+      "type": "brick",
+      "w": 4,
+      "d": 6,
+      "h": 2,
+      "x": 6,
+      "z": 6,
+      "layer": 12,
+      "rot": 0
+    },
+    {
+      "color": "red",
+      "type": "hook",
+      "w": 2,
+      "d": 3,
+      "h": 3,
+      "x": 7,
+      "z": 3,
+      "layer": 10,
+      "rot": 0
+    },
+    {
+      "color": "sticker",
+      "type": "sticker",
+      "w": 1,
+      "d": 7,
+      "x": 14,
+      "z": 4,
+      "layer": 5,
+      "rot": 0,
+      "stickerText": "CN171-11"
+    },
+    {
+      "color": "black",
+      "type": "sticker",
+      "w": 1,
+      "d": 2,
+      "x": 14,
+      "z": 13,
+      "layer": 4,
+      "rot": 0,
+      "stickerText": "#5 DOOR"
+    },
+    {
+      "color": "gold",
+      "type": "sticker",
+      "w": 1,
+      "d": 2,
+      "x": 14,
+      "z": 16,
+      "layer": 3,
+      "rot": 0,
+      "stickerText": "///"
+    },
+    {
+      "color": "white",
+      "type": "sticker",
+      "w": 1,
+      "d": 3,
+      "x": 12,
+      "z": 22,
+      "layer": 10,
+      "rot": 0,
+      "stickerText": "171"
+    },
+    {
+      "color": "sticker",
+      "type": "sticker",
+      "w": 3,
+      "d": 1,
+      "x": 9,
+      "z": 29,
+      "layer": 10,
+      "rot": 0,
+      "stickerText": "///"
+    }
+  ],
+  "bom": [
+    {
+      "key": "s45_s11",
+      "name": "11号 车头左翼 CN171-11 主涂装贴纸",
+      "color": "sticker",
+      "type": "sticker",
+      "w": 1,
+      "d": 7,
+      "qty": 1
+    },
+    {
+      "key": "s45_s6",
+      "name": "6号 车身左侧中段黑色舱门细节贴纸",
+      "color": "black",
+      "type": "sticker",
+      "w": 1,
+      "d": 2,
+      "qty": 1
+    },
+    {
+      "key": "s45_s4",
+      "name": "4号 左中轮拱前黑棕斜纹警示贴纸",
+      "color": "gold",
+      "type": "sticker",
+      "w": 1,
+      "d": 2,
+      "qty": 1
+    },
+    {
+      "key": "s45_s7",
+      "name": "7号 塔台尾部左侧配重棕白斜纹贴纸",
+      "color": "sticker",
+      "type": "sticker",
+      "w": 3,
+      "d": 1,
+      "qty": 1
+    }
+  ],
+  "placements": [
+    {
+      "id": "s45_p1",
+      "bomKey": "s45_s11",
+      "color": "sticker",
+      "type": "sticker",
+      "w": 1,
+      "d": 7,
+      "x": 1,
+      "z": 4,
+      "layer": 5,
+      "rot": 0,
+      "stickerText": "CN171-11"
+    },
+    {
+      "id": "s45_p2",
+      "bomKey": "s45_s6",
+      "color": "black",
+      "type": "sticker",
+      "w": 1,
+      "d": 2,
+      "x": 1,
+      "z": 13,
+      "layer": 4,
+      "rot": 0,
+      "stickerText": "#6 DOOR"
+    },
+    {
+      "id": "s45_p3",
+      "bomKey": "s45_s4",
+      "color": "gold",
+      "type": "sticker",
+      "w": 1,
+      "d": 2,
+      "x": 1,
+      "z": 16,
+      "layer": 3,
+      "rot": 0,
+      "stickerText": "///"
+    },
+    {
+      "id": "s45_p4",
+      "bomKey": "s45_s7",
+      "color": "sticker",
+      "type": "sticker",
+      "w": 3,
+      "d": 1,
+      "x": 4,
+      "z": 29,
+      "layer": 10,
+      "rot": 0,
+      "stickerText": "///"
+    }
+  ],
+  "microSteps": [
+    {
+      "title": "粘贴 11 号车头左翼 CN171-11 主涂装长贴纸",
+      "instruction": "🔄 将整车水平旋转 180° 至左侧（靠近 3D 视口 L 左 标牌侧），取下原图【11号】（图纸右下角引线标号 11，与右侧 10 号镜像对称）CN171-11 长条主涂装贴纸，对准左前两轮上方的车头左翼倾斜装甲板（X=2 列、Z=5..11 行、L=5 层），国旗朝前、UEG 徽标在后平整贴紧。",
+      "placeIds": [
+        "s45_p1"
+      ]
+    },
+    {
+      "title": "粘贴左侧中段 6 号黑色舱门贴与 4 号轮拱警示斜纹贴",
+      "instruction": "在左侧第 2 轮与第 3 轮之间的下沿区域：先将【6号】黑色舱门细节贴纸贴在舱门凹槽处（X=2 列、Z=14..15 行、L=4 层）；再将【4号】小型黑棕斜纹警示贴（///）贴在左侧第 3 轮正前方的轮拱下沿（X=2 列、Z=17..18 行、L=3 层）。",
+      "placeIds": [
+        "s45_p2",
+        "s45_p3"
+      ]
+    },
+    {
+      "title": "粘贴塔台尾部 7 号配重斜纹贴 · 全车 45 步荣耀完工！",
+      "instruction": "取下最后一张【7号】宽幅棕白斜纹警示贴纸（///），贴在塔台尾部配重墙另一侧平整光面区（X=5..7 列、Z=30 行、L=10 层），与右侧 8 号贴纸左右对称。🏆 恭喜指挥官！UEG // CN171-11 重型工程吊车全部 45 步拼装圆满竣工，立即推动 10 轮底盘、旋转塔台并伸展吊臂体验吧！",
+      "placeIds": [
+        "s45_p4"
+      ]
+    }
+  ]
+}

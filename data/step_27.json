@@ -1,0 +1,272 @@
+{
+  "step": 27,
+  "title": "塔台铰接鞍座与双级阶梯倾斜装甲",
+  "phaseName": "PHASE 04 // 吊臂旋转塔台底座",
+  "summary": "按左右两个黄框分别拼出「带双侧球头的铰接基座」与「6 颗弧面阶梯砖组成的倾斜装甲坡面」，前后错位扣合在塔台中后段上方（L=8..10）。",
+  "zone": "turret",
+  "gridSize": {
+    "w": 12,
+    "d": 14
+  },
+  "frontLabel": "▲ 吊臂开口前端",
+  "rearLabel": "塔台配重后端 ▼",
+  "flipBottom": false,
+  "bom": [
+    {
+      "key": "s27_tan_p1x2",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 2,
+      "qty": 1,
+      "name": "棕黄 1×2 平板"
+    },
+    {
+      "key": "s27_tan_step1x2",
+      "color": "tan",
+      "type": "step_brick",
+      "w": 1,
+      "d": 2,
+      "qty": 6,
+      "name": "棕黄 1×2 弧面阶梯砖"
+    },
+    {
+      "key": "s27_tan_ball1x2",
+      "color": "tan",
+      "type": "snot",
+      "w": 2,
+      "d": 1,
+      "qty": 2,
+      "name": "棕黄 1×2 球头铰接板"
+    },
+    {
+      "key": "s27_tan_p1x3",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 3,
+      "qty": 2,
+      "name": "棕黄 1×3 平板"
+    },
+    {
+      "key": "s27_tan_p2x3",
+      "color": "tan",
+      "type": "plate",
+      "w": 3,
+      "d": 2,
+      "qty": 2,
+      "name": "棕黄 2×3 平板"
+    }
+  ],
+  "placements": [
+    {
+      "id": "s27_p1",
+      "bomKey": "s27_tan_p2x3",
+      "color": "tan",
+      "type": "plate",
+      "w": 3,
+      "d": 2,
+      "x": 4,
+      "z": 4,
+      "layer": 8,
+      "rot": 0
+    },
+    {
+      "id": "s27_p2",
+      "bomKey": "s27_tan_ball1x2",
+      "color": "tan",
+      "type": "snot",
+      "w": 2,
+      "d": 1,
+      "h": 1,
+      "x": 4,
+      "z": 4,
+      "layer": 9,
+      "rot": 1
+    },
+    {
+      "id": "s27_p3",
+      "bomKey": "s27_tan_p1x2",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 2,
+      "x": 5,
+      "z": 4,
+      "layer": 9,
+      "rot": 0
+    },
+    {
+      "id": "s27_p4",
+      "bomKey": "s27_tan_ball1x2",
+      "color": "tan",
+      "type": "snot",
+      "w": 2,
+      "d": 1,
+      "h": 1,
+      "x": 6,
+      "z": 4,
+      "layer": 9,
+      "rot": 3
+    },
+    {
+      "id": "s27_p5",
+      "bomKey": "s27_tan_p1x3",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 3,
+      "x": 4,
+      "z": 4,
+      "layer": 10,
+      "rot": 1
+    },
+    {
+      "id": "s27_p6",
+      "bomKey": "s27_tan_step1x2",
+      "color": "tan",
+      "type": "step_brick",
+      "w": 1,
+      "d": 2,
+      "h": 2,
+      "x": 4,
+      "z": 6,
+      "layer": 8,
+      "rot": 2
+    },
+    {
+      "id": "s27_p7",
+      "bomKey": "s27_tan_step1x2",
+      "color": "tan",
+      "type": "step_brick",
+      "w": 1,
+      "d": 2,
+      "h": 2,
+      "x": 5,
+      "z": 6,
+      "layer": 8,
+      "rot": 2
+    },
+    {
+      "id": "s27_p8",
+      "bomKey": "s27_tan_step1x2",
+      "color": "tan",
+      "type": "step_brick",
+      "w": 1,
+      "d": 2,
+      "h": 2,
+      "x": 6,
+      "z": 6,
+      "layer": 8,
+      "rot": 2
+    },
+    {
+      "id": "s27_p9",
+      "bomKey": "s27_tan_p1x3",
+      "color": "tan",
+      "type": "plate",
+      "w": 1,
+      "d": 3,
+      "x": 4,
+      "z": 5,
+      "layer": 10,
+      "rot": 1
+    },
+    {
+      "id": "s27_p10",
+      "bomKey": "s27_tan_p2x3",
+      "color": "tan",
+      "type": "plate",
+      "w": 3,
+      "d": 2,
+      "x": 4,
+      "z": 6,
+      "layer": 10,
+      "rot": 0
+    },
+    {
+      "id": "s27_p11",
+      "bomKey": "s27_tan_step1x2",
+      "color": "tan",
+      "type": "step_brick",
+      "w": 1,
+      "d": 2,
+      "h": 2,
+      "x": 4,
+      "z": 8,
+      "layer": 9,
+      "rot": 2
+    },
+    {
+      "id": "s27_p12",
+      "bomKey": "s27_tan_step1x2",
+      "color": "tan",
+      "type": "step_brick",
+      "w": 1,
+      "d": 2,
+      "h": 2,
+      "x": 5,
+      "z": 8,
+      "layer": 9,
+      "rot": 2
+    },
+    {
+      "id": "s27_p13",
+      "bomKey": "s27_tan_step1x2",
+      "color": "tan",
+      "type": "step_brick",
+      "w": 1,
+      "d": 2,
+      "h": 2,
+      "x": 6,
+      "z": 8,
+      "layer": 9,
+      "rot": 2
+    }
+  ],
+  "microSteps": [
+    {
+      "title": "【左黄框】拼装双侧球头铰接底座",
+      "instruction": "取 1 块棕黄 2×3 平板作底（列 X=5..7，行 Z=5..6），在其上方左右边缘各扣 1 块 1×2 球头铰接板（球头朝左右外侧伸出），正中间夹入 1 块 1×2 平板填平。",
+      "placeIds": [
+        "s27_p1",
+        "s27_p2",
+        "s27_p3",
+        "s27_p4"
+      ]
+    },
+    {
+      "title": "【左黄框】横向扣上 1×3 锁紧板",
+      "instruction": "在球头底座前排（行 Z=5，列 X=5..7）横向压上 1 块棕黄 1×3 平板，将左中右三块牢牢锁成一体，后排留出 1×3 凸点供右黄框搭接。",
+      "placeIds": [
+        "s27_p5"
+      ]
+    },
+    {
+      "title": "【右黄框】并排摆放第一级 3 颗阶梯砖",
+      "instruction": "将 3 颗棕黄 1×2 弧面阶梯砖并排对齐（列 X=5..7，行 Z=7..8，低阶朝前、高阶朝后），并在前侧台阶衔接位横向压入第 2 块 1×3 平板找平高度。",
+      "placeIds": [
+        "s27_p6",
+        "s27_p7",
+        "s27_p8",
+        "s27_p9"
+      ]
+    },
+    {
+      "title": "【右黄框】压上第 2 块 2×3 顶层连板",
+      "instruction": "将第 2 块棕黄 2×3 平板跨压在第一级阶梯模块上方（列 X=5..7，行 Z=7..8），使其与前方球头铰接底座连成平整台面。",
+      "placeIds": [
+        "s27_p10"
+      ]
+    },
+    {
+      "title": "【右黄框】安装尾端第二级 3 颗阶梯砖",
+      "instruction": "在后沿（列 X=5..7，行 Z=9..10）继续并排扣上剩余 3 颗棕黄 1×2 弧面阶梯砖（同样低阶朝前、高阶朝后），形成流畅的双级倾斜装甲坡面。",
+      "placeIds": [
+        "s27_p11",
+        "s27_p12",
+        "s27_p13"
+      ]
+    }
+  ]
+}

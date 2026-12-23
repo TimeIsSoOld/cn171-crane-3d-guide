@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>第 24 步 · 塔台第 3 层侧翼装甲与配重尾墙加高 | CN171-11 3D 逐颗拼装</title>
+<link rel="stylesheet" href="./engine/ueg-builder.css" />
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="top-left">
+      <a class="nav-link-btn" href="./index.html" title="返回 45 步总控大厅">⊞ 总目录</a>
+      <button class="chip-btn" id="btnToggleBom" title="展开/收起本步零件清单">🧱 零件表</button>
+      <span class="step-tag-box" id="stepTagBox">STEP 24 / 45</span>
+      <div class="title-wrap">
+        <h1 id="stepTitleH1">塔台第 3 层侧翼装甲与配重尾墙加高</h1>
+        <p id="stepPhaseP">PHASE 04 // 吊臂旋转塔台底座</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="chip-btn" id="btnBaseToggle">🧱 底座: 半透明</button>
+      <button class="chip-btn" id="btnGhostMicro">👻 旧小步半透</button>
+      <button class="chip-btn" id="btnReplay">▶ 重播落位</button>
+      <button class="chip-btn amber" id="btnRefImg">🖼️ 原图核对</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- 左侧：本步蓝色零件清单 -->
+    <aside class="bom-panel" id="bomPanel">
+      <div class="panel-head">
+        <span>PARTS BOM // 本步零件表</span>
+        <small id="bomSummary">0种 / 0颗</small>
+      </div>
+      <div class="bom-list" id="bomList"></div>
+    </aside>
+
+    <!-- 中间：3D 逐颗落位舞台 -->
+    <section class="stage-3d" id="stage3d">
+      <canvas id="canvas3d"></canvas>
+      <div class="brick-tooltip" id="brickTooltip"></div>
+
+      <div class="hud-overlay-top">
+        <div class="hud-pill"><span class="dot-cyan"></span><span>青色发光框 = 当前小步要拼的零件（单指旋转 · 双指缩放）</span></div>
+      </div>
+
+      <!-- 原图纸悬浮核对窗 -->
+      <div class="ref-drawer" id="refDrawer">
+        <div class="ref-head">
+          <span>原厂图纸核对 · STEP 24</span>
+          <div style="display:flex;gap:6px;">
+            <button class="chip-btn" id="btnEnhanceRef" style="height:26px;font-size:11px;">☀ 增强清晰度</button>
+            <button class="chip-btn" id="btnCloseRef" style="height:26px;font-size:11px;">✕ 关闭</button>
+          </div>
+        </div>
+        <div class="ref-body">
+          <img id="refStepImg" src="./steps/step_24.jpg" alt="Step 24 原图" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 右侧：当前微步骤口诀 + 2D 俯视网格雷达 + 小步时间轴 -->
+    <aside class="guide-panel">
+      <div class="guide-scroll">
+        <div class="micro-hero" id="microHero"></div>
+
+        <div class="radar-card">
+          <div class="radar-head">
+            <span>📡 2D 俯视网格定位图（1格 = 1凸点）</span>
+            <span style="color:#00d4ff;">青色块 = 当前落位</span>
+          </div>
+          <canvas id="gridMapCanvas"></canvas>
+        </div>
+
+        <div class="radar-card" style="padding-bottom:8px;">
+          <div class="radar-head">
+            <span>📋 本步微步骤拆解列表（点击任意小步切换）</span>
+            <span>共 3 小步</span>
+          </div>
+          <div class="micro-list" id="microTimeline"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="bottom-bar">
+    <button class="big-btn" id="btnPrevMicro">← 上一小步</button>
+    <div class="progress-center">
+      <div class="micro-prog-text" id="microProgText">小步进度 1 / 3</div>
+      <div class="micro-prog-bar"><div class="micro-prog-fill" id="microProgFill"></div></div>
+    </div>
+    <button class="big-btn primary" id="btnNextMicro">下一小步 →</button>
+  </footer>
+</div>
+
+<script>window.STEP_DATA = {"step":24,"title":"塔台第 3 层侧翼装甲与配重尾墙加高","phaseName":"PHASE 04 // 吊臂旋转塔台底座","summary":"升至塔台层 L=5，沿左右两侧装甲墙与后端圆角配重墙再加高一层棕黄平板与圆角砖（压住第 23 步的黑色侧窗条顶沿），为第 25 步封盖塔台顶部装甲做好准备。","zone":"turret","gridSize":{"w":12,"d":14},"frontLabel":"▲ 吊臂开口前端","rearLabel":"塔台配重后端 ▼","flipBottom":false,"bom":[{"key":"tan_plate_1x1","name":"棕黄 1×1 平板","color":"tan","type":"plate","w":1,"d":1,"qty":3},{"key":"tan_rcorner_2x2","name":"棕黄 2×2 圆角转角砖","color":"tan","type":"corner","w":2,"d":2,"qty":2},{"key":"tan_plate_1x3","name":"棕黄 1×3 平板","color":"tan","type":"plate","w":1,"d":3,"qty":2},{"key":"tan_plate_2x3","name":"棕黄 2×3 平板","color":"tan","type":"plate","w":2,"d":3,"qty":3}],"placements":[{"id":"s24_tan_plate_2x3_1","bomKey":"tan_plate_2x3","color":"tan","type":"plate","w":2,"d":3,"h":1,"x":2,"z":3,"layer":5,"rot":0},{"id":"s24_tan_plate_2x3_2","bomKey":"tan_plate_2x3","color":"tan","type":"plate","w":2,"d":3,"h":1,"x":2,"z":6,"layer":5,"rot":0},{"id":"s24_tan_plate_1x1_1","bomKey":"tan_plate_1x1","color":"tan","type":"plate","w":1,"d":1,"h":1,"x":9,"z":2,"layer":5,"rot":0},{"id":"s24_tan_plate_1x3_1","bomKey":"tan_plate_1x3","color":"tan","type":"plate","w":1,"d":3,"h":1,"x":8,"z":3,"layer":5,"rot":0},{"id":"s24_tan_plate_1x1_2","bomKey":"tan_plate_1x1","color":"tan","type":"plate","w":1,"d":1,"h":1,"x":9,"z":5,"layer":5,"rot":0},{"id":"s24_tan_plate_2x3_3","bomKey":"tan_plate_2x3","color":"tan","type":"plate","w":2,"d":3,"h":1,"x":8,"z":6,"layer":5,"rot":0},{"id":"s24_tan_rcorner_2x2_1","bomKey":"tan_rcorner_2x2","color":"tan","type":"corner","w":2,"d":2,"h":1,"x":2,"z":12,"layer":5,"rot":1},{"id":"s24_tan_rcorner_2x2_2","bomKey":"tan_rcorner_2x2","color":"tan","type":"corner","w":2,"d":2,"h":1,"x":8,"z":12,"layer":5,"rot":0},{"id":"s24_tan_plate_1x3_2","bomKey":"tan_plate_1x3","color":"tan","type":"plate","w":1,"d":3,"h":1,"x":4,"z":13,"layer":5,"rot":1},{"id":"s24_tan_plate_1x1_3","bomKey":"tan_plate_1x1","color":"tan","type":"plate","w":1,"d":1,"h":1,"x":7,"z":13,"layer":5,"rot":0}],"microSteps":[{"title":"加高左侧第 3 层双联棕黄侧墙","instruction":"在塔台左壁（层 L=5，列 X=3..4，行 Z=4..9，位于左前液压球头后方 1 格）纵向连续扣入 2 块 2×3 棕黄平板，将左侧黑色窗条上方压缝锁牢。","placeIds":["s24_tan_plate_2x3_1","s24_tan_plate_2x3_2"]},{"title":"加高右侧第 3 层操作室阶梯侧墙","instruction":"在塔台右壁（层 L=5）：前段沿凹口内侧列 X=9、行 Z=4..6 竖放 1 条 1×3 棕黄板，外侧列 X=10、行 Z=3 与行 Z=6 各补 1 颗 1×1 棕黄板；紧接其后在列 X=9..10、行 Z=7..9 扣入第 3 块 2×3 棕黄平板。","placeIds":["s24_tan_plate_1x1_1","s24_tan_plate_1x3_1","s24_tan_plate_1x1_2","s24_tan_plate_2x3_3"]},{"title":"加高尾端第 3 层 U 形圆角配重墙","instruction":"在塔台尾端（层 L=5，行 Z=13..14）：左右两角对称叠上 2 块 2×2 棕黄圆角转角砖（列 X=3..4 与列 X=9..10），后沿正中列 X=5..8 横向扣入 1 条 1×3 棕黄板与 1 颗 1×1 棕黄板，完成塔台前 4 步底座主体！","placeIds":["s24_tan_rcorner_2x2_1","s24_tan_rcorner_2x2_2","s24_tan_plate_1x3_2","s24_tan_plate_1x1_3"]}],"basePlacements":[{"color":"darkGrey","type":"turntable","w":4,"d":4,"h":1,"x":4,"z":5,"layer":0,"rot":0},{"color":"tan","type":"plate","w":1,"d":6,"h":1,"x":2,"z":0,"layer":1,"rot":1},{"color":"tan","type":"plate","w":2,"d":4,"h":1,"x":2,"z":1,"layer":1,"rot":1},{"color":"tan","type":"plate","w":1,"d":4,"h":1,"x":2,"z":3,"layer":1,"rot":1},{"color":"tan","type":"plate","w":1,"d":3,"h":1,"x":6,"z":1,"layer":1,"rot":0},{"color":"tan","type":"plate","w":1,"d":3,"h":1,"x":7,"z":1,"layer":1,"rot":0},{"color":"tan","type":"plate","w":2,"d":4,"h":1,"x":8,"z":0,"layer":1,"rot":0},{"color":"darkGrey","type":"plate","w":1,"d":6,"h":1,"x":3,"z":4,"layer":1,"rot":1},{"color":"darkGrey","type":"plate","w":1,"d":6,"h":1,"x":3,"z":5,"layer":1,"rot":0},{"color":"darkGrey","type":"plate","w":2,"d":6,"h":1,"x":4,"z":5,"layer":1,"rot":0},{"color":"darkGrey","type":"plate","w":2,"d":6,"h":1,"x":6,"z":5,"layer":1,"rot":0},{"color":"darkGrey","type":"plate","w":2,"d":3,"h":1,"x":4,"z":11,"layer":1,"rot":1},{"color":"darkGrey","type":"plate","w":1,"d":2,"h":1,"x":7,"z":11,"layer":1,"rot":0},{"color":"tan","type":"tile","w":2,"d":2,"h":1,"x":2,"z":0,"layer":2,"rot":0},{"color":"tan","type":"tile","w":2,"d":2,"h":1,"x":8,"z":0,"layer":2,"rot":0},{"color":"tan","type":"plate","w":2,"d":3,"h":1,"x":2,"z":2,"layer":2,"rot":0},{"color":"tan","type":"plate","w":2,"d":3,"h":1,"x":4,"z":0,"layer":2,"rot":0},{"color":"tan","type":"plate","w":1,"d":3,"h":1,"x":6,"z":0,"layer":2,"rot":0},{"color":"tan","type":"plate","w":1,"d":2,"h":1,"x":7,"z":0,"layer":2,"rot":0},{"color":"darkGrey","type":"plate","w":1,"d":3,"h":1,"x":7,"z":2,"layer":2,"rot":1},{"color":"darkGrey","type":"plate","w":2,"d":3,"h":1,"x":4,"z":3,"layer":2,"rot":1},{"color":"darkGrey","type":"plate","w":2,"d":2,"h":1,"x":7,"z":3,"layer":2,"rot":0},{"color":"darkGrey","type":"inv_slope","w":1,"d":2,"h":1,"x":2,"z":5,"layer":2,"rot":3},{"color":"darkGrey","type":"inv_slope","w":1,"d":2,"h":1,"x":2,"z":6,"layer":2,"rot":3},{"color":"darkGrey","type":"inv_slope","w":1,"d":2,"h":1,"x":2,"z":7,"layer":2,"rot":3},{"color":"darkGrey","type":"inv_slope","w":1,"d":2,"h":1,"x":2,"z":8,"layer":2,"rot":3},{"color":"darkGrey","type":"inv_slope","w":1,"d":2,"h":1,"x":8,"z":5,"layer":2,"rot":1},{"color":"darkGrey","type":"inv_slope","w":1,"d":2,"h":1,"x":8,"z":6,"layer":2,"rot":1},{"color":"darkGrey","type":"inv_slope","w":1,"d":2,"h":1,"x":8,"z":7,"layer":2,"rot":1},{"color":"darkGrey","type":"inv_slope","w":1,"d":2,"h":1,"x":8,"z":8,"layer":2,"rot":1},{"color":"darkGrey","type":"plate","w":2,"d":6,"h":1,"x":4,"z":5,"layer":2,"rot":0},{"color":"darkGrey","type":"plate","w":2,"d":6,"h":1,"x":6,"z":5,"layer":2,"rot":0},{"color":"darkGrey","type":"plate","w":2,"d":4,"h":1,"x":2,"z":9,"layer":2,"rot":0},{"color":"darkGrey","type":"plate","w":2,"d":3,"h":1,"x":8,"z":9,"layer":2,"rot":0},{"color":"darkGrey","type":"plate","w":1,"d":3,"h":1,"x":4,"z":11,"layer":2,"rot":1},{"color":"darkGrey","type":"plate","w":1,"d":1,"h":1,"x":7,"z":11,"layer":2,"rot":0},{"color":"darkGrey","type":"plate","w":1,"d":6,"h":1,"x":4,"z":12,"layer":2,"rot":1},{"color":"darkGrey","type":"plate","w":1,"d":6,"h":1,"x":3,"z":13,"layer":2,"rot":1},{"color":"tan","type":"tile","w":2,"d":4,"h":1,"x":4,"z":0,"layer":3,"rot":0},{"color":"tan","type":"tile","w":2,"d":4,"h":1,"x":6,"z":0,"layer":3,"rot":0},{"color":"tan","type":"tile","w":2,"d":4,"h":1,"x":4,"z":4,"layer":3,"rot":1},{"color":"tan","type":"tile","w":2,"d":4,"h":1,"x":4,"z":6,"layer":3,"rot":1},{"color":"tan","type":"tile","w":2,"d":4,"h":1,"x":4,"z":8,"layer":3,"rot":1},{"color":"tan","type":"plate","w":2,"d":4,"h":1,"x":2,"z":2,"layer":3,"rot":0},{"color":"tan","type":"corner","w":2,"d":2,"h":1,"x":8,"z":2,"layer":3,"rot":0},{"color":"tan","type":"corner","w":2,"d":2,"h":1,"x":8,"z":4,"layer":3,"rot":3},{"color":"black","type":"plate","w":2,"d":2,"h":1,"x":2,"z":6,"layer":3,"rot":0},{"color":"black","type":"plate","w":2,"d":2,"h":1,"x":8,"z":6,"layer":3,"rot":0},{"color":"black","type":"corner","w":2,"d":2,"h":1,"x":2,"z":8,"layer":3,"rot":1},{"color":"black","type":"corner","w":2,"d":2,"h":1,"x":8,"z":8,"layer":3,"rot":0},{"color":"tan","type":"tile","w":1,"d":4,"h":1,"x":2,"z":9,"layer":3,"rot":0},{"color":"tan","type":"tile","w":1,"d":4,"h":1,"x":9,"z":9,"layer":3,"rot":0},{"color":"tan","type":"plate","w":2,"d":3,"h":1,"x":3,"z":10,"layer":3,"rot":1},{"color":"tan","type":"tile","w":1,"d":2,"h":1,"x":6,"z":10,"layer":3,"rot":1},{"color":"black","type":"plate","w":1,"d":1,"h":1,"x":8,"z":10,"layer":3,"rot":0},{"color":"tan","type":"plate","w":1,"d":3,"h":1,"x":6,"z":11,"layer":3,"rot":1},{"color":"tan","type":"plate","w":2,"d":3,"h":1,"x":3,"z":12,"layer":3,"rot":1},{"color":"tan","type":"plate","w":2,"d":3,"h":1,"x":6,"z":12,"layer":3,"rot":1},{"color":"black","type":"slope","w":1,"d":1,"h":1,"x":3,"z":9,"layer":4,"rot":0},{"color":"black","type":"slope","w":1,"d":1,"h":1,"x":8,"z":9,"layer":4,"rot":0},{"color":"tan","type":"snot","w":2,"d":1,"h":1,"x":2,"z":2,"layer":4,"rot":2},{"color":"tan","type":"snot","w":2,"d":1,"h":1,"x":8,"z":2,"layer":4,"rot":2},{"color":"tan","type":"plate","w":2,"d":3,"h":1,"x":2,"z":3,"layer":4,"rot":0},{"color":"tan","type":"plate","w":1,"d":1,"h":1,"x":8,"z":3,"layer":4,"rot":0},{"color":"tan","type":"corner","w":2,"d":2,"h":1,"x":8,"z":4,"layer":4,"rot":3},{"color":"black","type":"plate","w":1,"d":4,"h":1,"x":2,"z":6,"layer":4,"rot":0},{"color":"tan","type":"plate","w":1,"d":3,"h":1,"x":3,"z":6,"layer":4,"rot":0},{"color":"black","type":"plate","w":1,"d":1,"h":1,"x":9,"z":6,"layer":4,"rot":0},{"color":"black","type":"plate","w":1,"d":4,"h":1,"x":9,"z":7,"layer":4,"rot":0},{"color":"tan","type":"plate","w":1,"d":2,"h":1,"x":8,"z":6,"layer":4,"rot":0},{"color":"tan","type":"plate","w":1,"d":1,"h":1,"x":8,"z":8,"layer":4,"rot":0},{"color":"tan","type":"corner","w":2,"d":2,"h":1,"x":2,"z":12,"layer":4,"rot":1},{"color":"tan","type":"corner","w":2,"d":2,"h":1,"x":8,"z":12,"layer":4,"rot":0},{"color":"tan","type":"plate","w":1,"d":3,"h":1,"x":4,"z":13,"layer":4,"rot":1},{"color":"tan","type":"plate","w":1,"d":1,"h":1,"x":7,"z":13,"layer":4,"rot":0},{"color":"tan","type":"plate","w":1,"d":2,"h":1,"x":5,"z":12,"layer":4,"rot":1}]};</script>
+<script src="./three.min.js"></script>
+<script src="./OrbitControls.js"></script>
+<script src="./engine/ueg-builder.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>第 38 步 · 安装吊臂前端顶口限位锁梁与尾部双侧铰接支座 | CN171-11 3D 逐颗拼装</title>
+<link rel="stylesheet" href="./engine/ueg-builder.css" />
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="top-left">
+      <a class="nav-link-btn" href="./index.html" title="返回 45 步总控大厅">⊞ 总目录</a>
+      <button class="chip-btn" id="btnToggleBom" title="展开/收起本步零件清单">🧱 零件表</button>
+      <span class="step-tag-box" id="stepTagBox">STEP 38 / 45</span>
+      <div class="title-wrap">
+        <h1 id="stepTitleH1">安装吊臂前端顶口限位锁梁与尾部双侧铰接支座</h1>
+        <p id="stepPhaseP">PHASE 05 // 主吊臂外筒与伸缩内臂</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="chip-btn" id="btnBaseToggle">🧱 底座: 半透明</button>
+      <button class="chip-btn" id="btnGhostMicro">👻 旧小步半透</button>
+      <button class="chip-btn" id="btnReplay">▶ 重播落位</button>
+      <button class="chip-btn amber" id="btnRefImg">🖼️ 原图核对</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- 左侧：本步蓝色零件清单 -->
+    <aside class="bom-panel" id="bomPanel">
+      <div class="panel-head">
+        <span>PARTS BOM // 本步零件表</span>
+        <small id="bomSummary">0种 / 0颗</small>
+      </div>
+      <div class="bom-list" id="bomList"></div>
+    </aside>
+
+    <!-- 中间：3D 逐颗落位舞台 -->
+    <section class="stage-3d" id="stage3d">
+      <canvas id="canvas3d"></canvas>
+      <div class="brick-tooltip" id="brickTooltip"></div>
+
+      <div class="hud-overlay-top">
+        <div class="hud-pill"><span class="dot-cyan"></span><span>青色发光框 = 当前小步要拼的零件（单指旋转 · 双指缩放）</span></div>
+      </div>
+
+      <!-- 原图纸悬浮核对窗 -->
+      <div class="ref-drawer" id="refDrawer">
+        <div class="ref-head">
+          <span>原厂图纸核对 · STEP 38</span>
+          <div style="display:flex;gap:6px;">
+            <button class="chip-btn" id="btnEnhanceRef" style="height:26px;font-size:11px;">☀ 增强清晰度</button>
+            <button class="chip-btn" id="btnCloseRef" style="height:26px;font-size:11px;">✕ 关闭</button>
+          </div>
+        </div>
+        <div class="ref-body">
+          <img id="refStepImg" src="./steps/step_38.jpg" alt="Step 38 原图" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 右侧：当前微步骤口诀 + 2D 俯视网格雷达 + 小步时间轴 -->
+    <aside class="guide-panel">
+      <div class="guide-scroll">
+        <div class="micro-hero" id="microHero"></div>
+
+        <div class="radar-card">
+          <div class="radar-head">
+            <span>📡 2D 俯视网格定位图（1格 = 1凸点）</span>
+            <span style="color:#00d4ff;">青色块 = 当前落位</span>
+          </div>
+          <canvas id="gridMapCanvas"></canvas>
+        </div>
+
+        <div class="radar-card" style="padding-bottom:8px;">
+          <div class="radar-head">
+            <span>📋 本步微步骤拆解列表（点击任意小步切换）</span>
+            <span>共 4 小步</span>
+          </div>
+          <div class="micro-list" id="microTimeline"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="bottom-bar">
+    <button class="big-btn" id="btnPrevMicro">← 上一小步</button>
+    <div class="progress-center">
+      <div class="micro-prog-text" id="microProgText">小步进度 1 / 4</div>
+      <div class="micro-prog-bar"><div class="micro-prog-fill" id="microProgFill"></div></div>
+    </div>
+    <button class="big-btn primary" id="btnNextMicro">下一小步 →</button>
+  </footer>
+</div>
+
+<script>window.STEP_DATA = {"step":38,"title":"安装吊臂前端顶口限位锁梁与尾部双侧铰接支座","phaseName":"PHASE 05 // 主吊臂外筒与伸缩内臂","summary":"合体后在主吊臂外筒前端顶口加装 1×4 棕黄限位横梁与 2 块光面砖防止内臂脱出，并在尾端底部左右两侧装上 2 组铰接卡扣支座。","zone":"boom_assy","gridSize":{"w":10,"d":26},"frontLabel":"▲ 红色吊钩前端","rearLabel":"吊臂铰接尾端 ▼","flipBottom":false,"basePlacements":[{"color":"tan","type":"plate","w":6,"d":6,"x":2,"z":6,"layer":0,"rot":0},{"color":"tan","type":"plate","w":6,"d":6,"x":2,"z":12,"layer":0,"rot":0},{"color":"tan","type":"plate","w":6,"d":6,"x":2,"z":18,"layer":0,"rot":0},{"color":"tan","type":"brick","w":1,"d":9,"h":2,"x":2,"z":6,"layer":1,"rot":0},{"color":"tan","type":"brick","w":1,"d":9,"h":2,"x":2,"z":15,"layer":1,"rot":0},{"color":"tan","type":"brick","w":1,"d":9,"h":2,"x":7,"z":6,"layer":1,"rot":0},{"color":"tan","type":"brick","w":1,"d":9,"h":2,"x":7,"z":15,"layer":1,"rot":0},{"color":"tan","type":"brick","w":1,"d":9,"h":2,"x":2,"z":6,"layer":3,"rot":0},{"color":"tan","type":"brick","w":1,"d":9,"h":2,"x":2,"z":15,"layer":3,"rot":0},{"color":"tan","type":"brick","w":1,"d":9,"h":2,"x":7,"z":6,"layer":3,"rot":0},{"color":"tan","type":"brick","w":1,"d":9,"h":2,"x":7,"z":15,"layer":3,"rot":0},{"color":"darkTan","type":"brick","w":4,"d":1,"h":2,"x":3,"z":23,"layer":1,"rot":0},{"color":"darkTan","type":"brick","w":4,"d":1,"h":2,"x":3,"z":23,"layer":3,"rot":0},{"color":"tan","type":"tile","w":1,"d":17,"x":2,"z":6,"layer":5,"rot":0},{"color":"tan","type":"tile","w":1,"d":13,"x":7,"z":10,"layer":5,"rot":0},{"color":"tan","type":"tile","w":6,"d":1,"x":2,"z":23,"layer":5,"rot":0},{"color":"tan","type":"tile","w":4,"d":13,"x":3,"z":10,"layer":5,"rot":0},{"color":"black","type":"brick","w":2,"d":8,"h":2,"x":3,"z":6,"layer":1,"rot":0},{"color":"black","type":"brick","w":2,"d":8,"h":2,"x":5,"z":6,"layer":1,"rot":0},{"color":"black","type":"brick","w":2,"d":8,"h":2,"x":3,"z":14,"layer":1,"rot":0},{"color":"black","type":"brick","w":2,"d":8,"h":2,"x":5,"z":14,"layer":1,"rot":0},{"color":"tan","type":"brick","w":4,"d":2,"h":2,"x":3,"z":4,"layer":1,"rot":0},{"color":"tan","type":"tile","w":4,"d":2,"x":3,"z":4,"layer":3,"rot":0},{"color":"darkTan","type":"plate","w":2,"d":1,"x":4,"z":3,"layer":2,"rot":0},{"color":"red","type":"plate","w":1,"d":3,"x":4,"z":0,"layer":0,"rot":0},{"color":"red","type":"slope","w":1,"d":1,"x":4,"z":0,"layer":1,"rot":2},{"color":"red","type":"hook","w":1,"d":1,"h":2,"x":4,"z":2,"layer":1,"rot":0},{"color":"red","type":"tile","w":1,"d":2,"x":4,"z":1,"layer":3,"rot":0}],"bom":[{"key":"s38_b1","name":"棕黄 1×4 平板 (前端防脱限位梁)","color":"tan","type":"plate","w":1,"d":4,"qty":1},{"key":"s38_b2","name":"棕黄 1×4 光面砖 (顶口封边压条)","color":"tan","type":"tile","w":1,"d":4,"qty":2},{"key":"s38_b3","name":"棕黄 1×2 铰接卡扣板 (尾端底支座)","color":"tan","type":"hook","w":1,"d":2,"qty":2},{"key":"s38_b4","name":"棕黄 1×2 光面砖 (铰接支座护盖)","color":"tan","type":"tile","w":1,"d":2,"qty":2}],"placements":[{"id":"s38_p1","bomKey":"s38_b1","color":"tan","type":"plate","w":1,"d":4,"x":3,"z":6,"layer":5,"rot":1},{"id":"s38_p2","bomKey":"s38_b2","color":"tan","type":"tile","w":1,"d":4,"x":3,"z":6,"layer":6,"rot":1},{"id":"s38_p3","bomKey":"s38_b2","color":"tan","type":"tile","w":1,"d":4,"x":7,"z":6,"layer":5,"rot":0},{"id":"s38_p4","bomKey":"s38_b3","color":"tan","type":"hook","w":1,"d":2,"h":1,"x":1,"z":22,"layer":-1,"rot":0},{"id":"s38_p5","bomKey":"s38_b4","color":"tan","type":"tile","w":1,"d":2,"x":1,"z":22,"layer":0,"rot":0},{"id":"s38_p6","bomKey":"s38_b3","color":"tan","type":"hook","w":1,"d":2,"h":1,"x":8,"z":22,"layer":-1,"rot":0},{"id":"s38_p7","bomKey":"s38_b4","color":"tan","type":"tile","w":1,"d":2,"x":8,"z":22,"layer":0,"rot":0}],"microSteps":[{"title":"横跨扣合外筒前端 1×4 棕黄防脱限位板","instruction":"取 1 块棕黄 1×4 平板，横向跨扣在主吊臂外筒最前端敞口顶沿（网格第 X=4..7 列、第 Z=7 行、L=5 层），刚好卡住内部黑色内臂的尾部限位阶梯，使内臂能伸缩但绝不会从前端滑落！","placeIds":["s38_p1"]},{"title":"铺平外筒前缘与右侧壁 2 块 1×4 光面砖","instruction":"取 2 块棕黄 1×4 光面砖：第 1 块横向叠盖在刚装好的 1×4 限位板上（X=4..7 列、Z=7 行、L=6 层）；第 2 块纵向扣在外筒右侧顶沿前段露出的 4 颗凸点上（X=8 列、Z=7..10 行、L=5 层），将外筒顶口彻底封平。","placeIds":["s38_p2","s38_p3"]},{"title":"拼装并挂接吊臂尾端底部左侧铰接支座","instruction":"按图纸左侧黄框：将 1 块棕黄 1×2 光面砖扣在 1 块棕黄 1×2 铰接卡扣板上方；微翻吊臂查看尾端底部左侧（X=2 列、Z=23..24 行、L=-1..0 层），将卡爪卡入外筒尾端左下侧凸出的连接球杆上，光面砖朝外侧。","placeIds":["s38_p4","s38_p5"]},{"title":"镜像挂接吊臂尾端底部右侧铰接支座","instruction":"按图纸右侧黄框：用剩下的 1 块棕黄 1×2 铰接卡扣板和 1 块棕黄 1×2 光面砖拼好右侧支座，对称卡装在外筒尾端右下侧连接杆上（X=9 列、Z=23..24 行、L=-1..0 层）。至此完整伸缩主吊臂总成完工！","placeIds":["s38_p6","s38_p7"]}]};</script>
+<script src="./three.min.js"></script>
+<script src="./OrbitControls.js"></script>
+<script src="./engine/ueg-builder.js"></script>
+</body>
+</html>

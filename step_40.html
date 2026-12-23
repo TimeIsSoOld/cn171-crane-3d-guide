@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>第 40 步 · 🔄 翻转至右侧 · 粘贴吊臂右侧 13 号与红钩 2 号贴纸 | CN171-11 3D 逐颗拼装</title>
+<link rel="stylesheet" href="./engine/ueg-builder.css" />
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="top-left">
+      <a class="nav-link-btn" href="./index.html" title="返回 45 步总控大厅">⊞ 总目录</a>
+      <button class="chip-btn" id="btnToggleBom" title="展开/收起本步零件清单">🧱 零件表</button>
+      <span class="step-tag-box" id="stepTagBox">STEP 40 / 45</span>
+      <div class="title-wrap">
+        <h1 id="stepTitleH1">🔄 翻转至右侧 · 粘贴吊臂右侧 13 号与红钩 2 号贴纸</h1>
+        <p id="stepPhaseP">PHASE 06 // 液压杆、总装合体与贴纸</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="chip-btn" id="btnBaseToggle">🧱 底座: 半透明</button>
+      <button class="chip-btn" id="btnGhostMicro">👻 旧小步半透</button>
+      <button class="chip-btn" id="btnReplay">▶ 重播落位</button>
+      <button class="chip-btn amber" id="btnRefImg">🖼️ 原图核对</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- 左侧：本步蓝色零件清单 -->
+    <aside class="bom-panel" id="bomPanel">
+      <div class="panel-head">
+        <span>PARTS BOM // 本步零件表</span>
+        <small id="bomSummary">0种 / 0颗</small>
+      </div>
+      <div class="bom-list" id="bomList"></div>
+    </aside>
+
+    <!-- 中间：3D 逐颗落位舞台 -->
+    <section class="stage-3d" id="stage3d">
+      <canvas id="canvas3d"></canvas>
+      <div class="brick-tooltip" id="brickTooltip"></div>
+
+      <div class="hud-overlay-top">
+        <div class="hud-pill"><span class="dot-cyan"></span><span>青色发光框 = 当前小步要拼的零件（单指旋转 · 双指缩放）</span></div>
+      </div>
+
+      <!-- 原图纸悬浮核对窗 -->
+      <div class="ref-drawer" id="refDrawer">
+        <div class="ref-head">
+          <span>原厂图纸核对 · STEP 40</span>
+          <div style="display:flex;gap:6px;">
+            <button class="chip-btn" id="btnEnhanceRef" style="height:26px;font-size:11px;">☀ 增强清晰度</button>
+            <button class="chip-btn" id="btnCloseRef" style="height:26px;font-size:11px;">✕ 关闭</button>
+          </div>
+        </div>
+        <div class="ref-body">
+          <img id="refStepImg" src="./steps/step_40.jpg" alt="Step 40 原图" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 右侧：当前微步骤口诀 + 2D 俯视网格雷达 + 小步时间轴 -->
+    <aside class="guide-panel">
+      <div class="guide-scroll">
+        <div class="micro-hero" id="microHero"></div>
+
+        <div class="radar-card">
+          <div class="radar-head">
+            <span>📡 2D 俯视网格定位图（1格 = 1凸点）</span>
+            <span style="color:#00d4ff;">青色块 = 当前落位</span>
+          </div>
+          <canvas id="gridMapCanvas"></canvas>
+        </div>
+
+        <div class="radar-card" style="padding-bottom:8px;">
+          <div class="radar-head">
+            <span>📋 本步微步骤拆解列表（点击任意小步切换）</span>
+            <span>共 2 小步</span>
+          </div>
+          <div class="micro-list" id="microTimeline"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="bottom-bar">
+    <button class="big-btn" id="btnPrevMicro">← 上一小步</button>
+    <div class="progress-center">
+      <div class="micro-prog-text" id="microProgText">小步进度 1 / 2</div>
+      <div class="micro-prog-bar"><div class="micro-prog-fill" id="microProgFill"></div></div>
+    </div>
+    <button class="big-btn primary" id="btnNextMicro">下一小步 →</button>
+  </footer>
+</div>
+
+<script>window.STEP_DATA = {"step":40,"title":"🔄 翻转至右侧 · 粘贴吊臂右侧 13 号与红钩 2 号贴纸","phaseName":"PHASE 06 // 液压杆、总装合体与贴纸","summary":"将已合体的塔台吊臂组件水平旋转 180° 至右侧面（塔台带深灰竖格栅一侧），粘贴对称的 13 号吊臂长条贴纸与 2 号吊钩红白斜纹贴纸。","zone":"turret_boom","gridSize":{"w":12,"d":26},"frontLabel":"▲ 红色吊钩前端","rearLabel":"塔台配重尾端 ▼","flipBottom":false,"basePlacements":[{"color":"darkGrey","type":"turntable","w":4,"d":4,"x":4,"z":17,"layer":0,"rot":0},{"color":"darkGrey","type":"plate","w":8,"d":11,"x":2,"z":14,"layer":1,"rot":0},{"color":"tan","type":"brick","w":2,"d":8,"h":2,"x":2,"z":15,"layer":2,"rot":0},{"color":"tan","type":"brick","w":2,"d":8,"h":2,"x":8,"z":15,"layer":2,"rot":0},{"color":"darkGrey","type":"plate","w":4,"d":7,"x":4,"z":15,"layer":2,"rot":0},{"color":"darkTan","type":"curve","w":8,"d":2,"h":2,"x":2,"z":23,"layer":2,"rot":2},{"color":"tan","type":"plate","w":6,"d":17,"x":3,"z":6,"layer":4,"rot":0},{"color":"tan","type":"brick","w":1,"d":17,"h":2,"x":3,"z":6,"layer":5,"rot":0},{"color":"tan","type":"brick","w":1,"d":17,"h":2,"x":8,"z":6,"layer":5,"rot":0},{"color":"tan","type":"brick","w":1,"d":17,"h":2,"x":3,"z":6,"layer":7,"rot":0},{"color":"tan","type":"brick","w":1,"d":17,"h":2,"x":8,"z":6,"layer":7,"rot":0},{"color":"darkTan","type":"brick","w":4,"d":2,"h":2,"x":4,"z":21,"layer":5,"rot":0},{"color":"darkTan","type":"brick","w":4,"d":2,"h":2,"x":4,"z":21,"layer":7,"rot":0},{"color":"tan","type":"tile","w":6,"d":17,"x":3,"z":6,"layer":9,"rot":0},{"color":"black","type":"brick","w":4,"d":15,"h":2,"x":4,"z":6,"layer":5,"rot":0},{"color":"black","type":"tile","w":4,"d":15,"x":4,"z":6,"layer":7,"rot":0},{"color":"tan","type":"brick","w":4,"d":2,"h":2,"x":4,"z":4,"layer":5,"rot":0},{"color":"tan","type":"tile","w":4,"d":2,"x":4,"z":4,"layer":7,"rot":0},{"color":"darkTan","type":"plate","w":2,"d":1,"x":5,"z":3,"layer":6,"rot":0},{"color":"red","type":"plate","w":2,"d":3,"x":5,"z":0,"layer":3,"rot":0},{"color":"red","type":"slope","w":2,"d":1,"x":5,"z":0,"layer":4,"rot":2},{"color":"red","type":"hook","w":2,"d":1,"h":2,"x":5,"z":2,"layer":4,"rot":0},{"color":"red","type":"tile","w":2,"d":2,"x":5,"z":1,"layer":6,"rot":0},{"color":"sticker","type":"sticker","w":1,"d":10,"x":2,"z":7,"layer":7,"rot":0,"stickerText":"BOOM-12"},{"color":"red","type":"sticker","w":1,"d":2,"x":4,"z":0,"layer":4,"rot":0,"stickerText":"///"},{"color":"darkTan","type":"hook","w":1,"d":2,"h":1,"x":2,"z":20,"layer":4,"rot":0},{"color":"darkTan","type":"hook","w":1,"d":2,"h":1,"x":9,"z":20,"layer":4,"rot":0}],"bom":[{"key":"s40_s13","name":"13号 吊臂右侧机械长条贴纸","color":"sticker","type":"sticker","w":1,"d":10,"qty":1},{"key":"s40_s2","name":"2号 吊钩右侧红白警示斜纹贴纸","color":"red","type":"sticker","w":1,"d":2,"qty":1}],"placements":[{"id":"s40_p1","bomKey":"s40_s13","color":"sticker","type":"sticker","w":1,"d":10,"x":9,"z":7,"layer":7,"rot":0,"stickerText":"BOOM-13"},{"id":"s40_p2","bomKey":"s40_s2","color":"red","type":"sticker","w":1,"d":2,"x":7,"z":0,"layer":4,"rot":0,"stickerText":"///"}],"microSteps":[{"title":"粘贴 13 号主吊臂右侧长条机械结构贴纸","instruction":"🔄 将塔台吊臂总成转到右侧（靠近 3D 视口 右 R 标牌、塔台侧面有深灰竖格栅的一侧），取下【13号】长条贴纸，贴在主吊臂外筒右侧外壁（X=10 列、Z=8..17 行、L=7 层），注意避开下方侧凸点连接位！","placeIds":["s40_p1"]},{"title":"粘贴 2 号红色吊钩右侧红白斜纹警示贴纸","instruction":"取下【2号】红白斜纹警示贴纸（///），对准前端红色 C 型吊钩的右侧壁（X=8 列、Z=1..2 行、L=4 层）平整贴牢，与另一侧 1 号贴纸完全镜像对称。","placeIds":["s40_p2"]}]};</script>
+<script src="./three.min.js"></script>
+<script src="./OrbitControls.js"></script>
+<script src="./engine/ueg-builder.js"></script>
+</body>
+</html>
